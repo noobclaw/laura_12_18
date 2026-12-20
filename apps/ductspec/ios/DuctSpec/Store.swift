@@ -6,7 +6,7 @@ let languageNames = ["English","简体中文","繁體中文","日本語","한국
 let sku = "com.lauraco.ductspec.pro_unlock"
 let defaults: [String:Double] = ["pressure":118,"suction":57,"liquidp":303.6,"liquid":90,"sht":12,"sct":10,"outdoor":95,"wet":67,"returnair":75,"supply":57,"flow":1200,"tons":3,"friction":0.08,"ratio":2,"width":20,"height":10,"diameter":16,"staticp":0.5,"elevation":0]
 let systems = ["°F / PSIG","°C / kPa","°C / bar"]
-let privacyURL = "https://256btc.com/privacy/ductspec/?lang="
+let privacyURL = "https://256btc.com/privacy/"
 let reportKeys = ["pressure","liquidp","suction","liquid","sh","sc","air","flow","staticp","diameter","width","height","speed","friction","vp","elevation"]
 
 struct Scale {

@@ -185,7 +185,7 @@ struct Dashboard:View {
                 }.scrollDismissesKeyboard(.interactively)
                 .background(Color.slate).presentationDetents([.medium,.large])
                 .sheet(isPresented:$web) {
-                    if let url = URL(string:privacyURL+s.lang) { Browser(url:url) }
+                    if let url = URL(string:privacyURL) { Browser(url:url) }
                 }
                 .alert(s.t("review"),isPresented:$review) {
                     Button(s.t("rate")) { requestReview() }

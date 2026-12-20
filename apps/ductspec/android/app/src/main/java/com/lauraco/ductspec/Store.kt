@@ -95,7 +95,7 @@ class Store(val host:Activity):PurchasesUpdatedListener {
     }
     fun notifyUser(key:String) = host.runOnUiThread { Toast.makeText(host,t(key),Toast.LENGTH_LONG).show() }
     fun link(terms:Boolean=false) {
-        val url = if(terms) "https://play.google.com/about/play-terms/" else "https://256btc.com/privacy/ductspec/?lang=$lang"
+        val url = if(terms) "https://play.google.com/about/play-terms/" else "https://256btc.com/privacy/"
         runCatching { CustomTabsIntent.Builder().build().launchUrl(host,Uri.parse(url)) }.onFailure { notifyUser("fileerror") }
     }
     fun review() {

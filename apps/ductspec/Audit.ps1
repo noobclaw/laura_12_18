@@ -130,7 +130,7 @@ try {
     }
     Assert-DuctSpec ($kotlin -match '(?s)val doc = PdfDocument\(\)\s*try\s*\{.*?\}\s*finally\s*\{\s*doc.close\(\)\s*\}') 'PDF close'
     foreach ($src in $swift,$kotlin) {
-        Assert-DuctSpec ($src.Contains('com.lauraco.ductspec.pro_unlock') -and !$src.Contains('19.99') -and $src.Contains('https://256btc.com/privacy/ductspec/?lang=')) 'Store configuration'
+        Assert-DuctSpec ($src.Contains('com.lauraco.ductspec.pro_unlock') -and !$src.Contains('19.99') -and $src.Contains('"https://256btc.com/privacy/"')) 'Store configuration'
     }
     Write-Output 'PASS BILLING-only source manifest, removal overlay, SDK/dependencies, PDF finally and store settings'
 
