@@ -1,0 +1,48 @@
+name: VoicePure
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  VoicePure:
+    type: application
+    platform: iOS
+    sources:
+      - path: VoicePure
+        excludes: [Info.plist, PrivacyInfo.xcprivacy]
+      - path: VoicePure/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.voicepure
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: VoicePure/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  VoicePureTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: VoicePureTests
+    dependencies:
+      - target: VoicePure
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.voicepure.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/VoicePure.app/VoicePure"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  VoicePure:
+    build:
+      targets:
+        VoicePure: all
+    test:
+      targets:
+        - VoicePureTests
