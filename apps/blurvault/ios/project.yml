@@ -1,0 +1,48 @@
+name: BlurVault
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  BlurVault:
+    type: application
+    platform: iOS
+    sources:
+      - path: BlurVault
+        excludes: [PrivacyInfo.xcprivacy, Info.plist]
+      - path: BlurVault/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.blurvault
+        INFOPLIST_FILE: BlurVault/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  BlurVaultTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BlurVaultTests
+    dependencies:
+      - target: BlurVault
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.blurvault.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BlurVault.app/BlurVault"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  BlurVault:
+    build:
+      targets:
+        BlurVault: all
+    test:
+      targets:
+        - BlurVaultTests
