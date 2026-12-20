@@ -126,7 +126,7 @@ try {
     Assert-RoofText 'android/app/build.gradle.kts' @('compileSdk = 36','targetSdk = 36','minSdk = 26','billing:7.','androidx.fragment:fragment-ktx:1.8.6',"applicationId = ""$bundle""",'enableSplit = false','src/permissions.xml')
     Assert-RoofText 'ios/project.yml' @("PRODUCT_BUNDLE_IDENTIFIER: $bundle",'TARGETED_DEVICE_FAMILY: "1"','iOS: "16.0"','RoofSeamTests','RoofSeam/Info.plist')
     foreach ($src in $swift,$kotlin) {
-        Assert-RoofCheck ($src.Contains("$bundle.pro_unlock") -and $src.Contains('https://256btc.com/privacy/roofseam/?lang=')) 'SKU and privacy URL'
+        Assert-RoofCheck ($src.Contains("$bundle.pro_unlock") -and $src.Contains('"https://256btc.com/privacy/"')) 'SKU and privacy URL'
     }
     Assert-RoofCheck ($kotlin -match 'PdfDocument\(\)\s+try\s*\{[\s\S]*?finally\s*\{\s*doc.close\(\)\s*\}') 'PDF finally'
     Write-Output 'PASS BILLING-only source grants, removal overlay, SDKs, SKU, URL, PDF cleanup and XcodeGen settings'

@@ -52,7 +52,7 @@ class Store(val host: Activity) : PurchasesUpdatedListener {
     fun openLink(url: String) {
         runCatching { host.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }.onFailure { notifyUser("fileerror") }
     }
-    fun privacy() = openLink("https://256btc.com/privacy/roofseam/?lang=$lang")
+    fun privacy() = openLink("https://256btc.com/privacy/")
 
 
     private val file = AtomicFile(File(host.noBackupFilesDir,"library.json"))

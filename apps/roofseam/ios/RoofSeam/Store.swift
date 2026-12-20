@@ -22,7 +22,7 @@ let sku = "com.lauraco.roofseam.pro_unlock"
     @Published var product: Product?
     private var damaged = false
     private let file = URL.applicationSupportDirectory.appending(path:"RoofSeam/library.json")
-    var privacy: URL { URL(string:"https://256btc.com/privacy/roofseam/?lang=" + lang)! }
+    var privacy: URL { URL(string:"https://256btc.com/privacy/")! }
     init() {
         let initial = Bundle.preferredLocalizations(from:languages).first ?? "en"
         let chosen = UserDefaults.standard.string(forKey:"lang") ?? initial
