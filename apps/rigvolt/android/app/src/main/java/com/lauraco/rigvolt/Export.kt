@@ -42,10 +42,12 @@ fun Store.report(r: Rig): List<String> = buildList {
     section(t("system"),r.runs)
     if(r.schedule.isNotEmpty()) section(t("schedule"),r.schedule)
 }
+internal fun reportPages(lines: List<String>) = lines.chunked(32)
+
 fun wiringPDF(lines: List<String>, voltage: Double, out: OutputStream) {
     val doc = PdfDocument()
     try {
-        lines.chunked(32).forEachIndexed { index,rows ->
+        reportPages(lines).forEachIndexed { index,rows ->
             val page=doc.startPage(PdfDocument.PageInfo.Builder(595,842,index+1).create())
             try {
                 val p=Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize=20f; typeface=Typeface.DEFAULT_BOLD }
