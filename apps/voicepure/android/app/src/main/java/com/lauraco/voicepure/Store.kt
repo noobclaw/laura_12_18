@@ -57,7 +57,7 @@ class Store(val host: Activity) : PurchasesUpdatedListener {
     fun openLink(url: String) {
         runCatching { host.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(url))) }.onFailure { notifyUser("fileerror") }
     }
-    fun privacy() = openLink("https://256btc.com/privacy/voicepure/?lang=$lang")
+    fun privacy() = openLink("https://256btc.com/privacy/")
 
 
     private val client=BillingClient.newBuilder(host).setListener(this)

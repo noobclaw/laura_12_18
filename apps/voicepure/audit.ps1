@@ -104,7 +104,7 @@ try {
     Confirm-Text "$src/MainActivity.kt" @('OpenDocument()','OpenMultipleDocuments()','ReviewManagerFactory')
     Confirm-Text 'ios/project.yml' @('iOS: "16.0"','TARGETED_DEVICE_FAMILY: "1"','PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.voicepure','VoicePureTests')
     foreach ($store in "$ios/Store.swift","$src/Store.kt") {
-        Confirm-Text $store @('com.lauraco.voicepure.pro_unlock','https://256btc.com/privacy/voicepure/?lang=')
+        Confirm-Text $store @('com.lauraco.voicepure.pro_unlock','"https://256btc.com/privacy/")')
     }
     Write-Output 'PASS BILLING-only source manifest, removal-only overlay, platform and store IDs'
     $workflows = '../../.github/workflows'
@@ -116,6 +116,19 @@ try {
     Confirm-Text "$workflows/voicepure-ci.yml" @('aapt" dump permissions','com.android.vending.BILLING','testDebugUnitTest','apps/voicepure/android','CODE_SIGNING_ALLOWED=NO test')
     Confirm-Text "$workflows/voicepure-ci.yml" @('branches: [app/voicepure]',"'apps/voicepure/**'",'.github/workflows/voicepure-ci.yml')
     $flight = Read-VoicePure "$workflows/voicepure-testflight.yml"
+    $project = Read-VoicePure 'ios/project.yml'
+    $target = [regex]::Match($project, '(?m)^  VoicePure:\r?\n(?:    .*\r?\n)+').Value
+    Assert-VoicePure ($target -cmatch '(?m)^        TARGETED_DEVICE_FAMILY: "1"\s*$') 'VoicePure app target must be iPhone only'
+    Assert-VoicePure (($project + $flight) -notmatch 'INFOPLIST_KEY_UISupportedInterfaceOrientations') 'Orientation override'
+    $plist = [xml](Read-VoicePure "$ios/Info.plist")
+    $orientations = @('UIInterfaceOrientationPortrait','UIInterfaceOrientationPortraitUpsideDown','UIInterfaceOrientationLandscapeLeft','UIInterfaceOrientationLandscapeRight')
+    $keys = @('UISupportedInterfaceOrientations','UISupportedInterfaceOrientations~ipad')
+    foreach ($key in $keys) {
+        $values = $plist.SelectNodes("/plist/dict/key[.='$key']/following-sibling::*[1][self::array]/string")
+        Assert-VoicePure ($values.Count -eq 4 -and !(Compare-Object $orientations $values.InnerText -CaseSensitive)) "Invalid $key"
+    }
+    Confirm-Text "$workflows/voicepure-testflight.yml" ($keys + $orientations + @('TARGETED_DEVICE_FAMILY=1','UIDeviceFamily'))
+    Write-Output 'PASS shared privacy links, iPhone target and all four orientations for both plist keys'
     Assert-VoicePure ($flight -match '(?m)^on:\s+  workflow_dispatch:' -and $flight -notmatch '(?m)^  push:') 'TestFlight must be manual'
     Confirm-Text "$workflows/voicepure-testflight.yml" @('if: ${{ inputs.upload }}','xcrun altool --upload-app','VoicePure.xcarchive','PrivacyInfo.xcprivacy')
     Write-Output 'PASS workflow triggers, paths, identities, asset and permission gates'
