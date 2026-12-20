@@ -1,0 +1,48 @@
+name: RoofSeam
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  RoofSeam:
+    type: application
+    platform: iOS
+    sources:
+      - path: RoofSeam
+        excludes: [PrivacyInfo.xcprivacy, Info.plist]
+      - path: RoofSeam/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.roofseam
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: RoofSeam/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  RoofSeamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RoofSeamTests
+    dependencies:
+      - target: RoofSeam
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.roofseam.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/RoofSeam.app/RoofSeam"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  RoofSeam:
+    build:
+      targets:
+        RoofSeam: all
+    test:
+      targets:
+        - RoofSeamTests

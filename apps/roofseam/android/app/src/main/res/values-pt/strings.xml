@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">Inclinação</string>
+    <string name="metal" formatted="false">Junta agrafada</string>
+    <string name="takeoff" formatted="false">Quantidades</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">Ajustes</string>
+    <string name="language" formatted="false">Idioma</string>
+    <string name="privacy" formatted="false">Privacidade</string>
+    <string name="units" formatted="false">Unidades</string>
+    <string name="restore" formatted="false">Restaurar compras</string>
+    <string name="rate" formatted="false">Avaliar RoofSeam</string>
+    <string name="share" formatted="false">Partilhar orçamento</string>
+    <string name="save" formatted="false">Salvar</string>
+    <string name="cancel" formatted="false">Cancelar</string>
+    <string name="edit" formatted="false">Editar dados</string>
+    <string name="angle" formatted="false">Ângulo</string>
+    <string name="slope" formatted="false">Fator de inclinação</string>
+    <string name="diagonal" formatted="false">Espigão / rincão</string>
+    <string name="live" formatted="false">Medir inclinação</string>
+    <string name="manual" formatted="false">Sem sensor. Use o controle.</string>
+    <string name="hold" formatted="false">Apoie na inclinação. Toque para fixar.</string>
+    <string name="planes" formatted="false">Águas</string>
+    <string name="building" formatted="false">Edifício</string>
+    <string name="addplane" formatted="false">Adicionar água</string>
+    <string name="remove" formatted="false">Remover água</string>
+    <string name="gable" formatted="false">Duas águas</string>
+    <string name="hip" formatted="false">Espigão</string>
+    <string name="valley" formatted="false">Rincão</string>
+    <string name="shed" formatted="false">Uma água</string>
+    <string name="dormer" formatted="false">Mansarda</string>
+    <string name="type" formatted="false">Tipo de teto</string>
+    <string name="eave" formatted="false">Largura do beiral</string>
+    <string name="run" formatted="false">Projeção</string>
+    <string name="rafter" formatted="false">Comprimento do caibro</string>
+    <string name="coverage" formatted="false">Largura útil</string>
+    <string name="gauge" formatted="false">Chapa</string>
+    <string name="steel24" formatted="false">Aço 24ga</string>
+    <string name="steel26" formatted="false">Aço 26ga</string>
+    <string name="aluminum" formatted="false">Alumínio 0.032″</string>
+    <string name="spacing" formatted="false">Passo dos clipes</string>
+    <string name="hem" formatted="false">Dobra</string>
+    <string name="elevation" formatted="false">Elevação</string>
+    <string name="panels" formatted="false">Painéis</string>
+    <string name="coil" formatted="false">Bobina</string>
+    <string name="cuts" formatted="false">Lista de cortes</string>
+    <string name="export" formatted="false">Exportar</string>
+    <string name="pair" formatted="false">Par</string>
+    <string name="length" formatted="false">Comprimento</string>
+    <string name="qty" formatted="false">Qtd.</string>
+    <string name="cuttype" formatted="false">Corte</string>
+    <string name="square" formatted="false">Reto</string>
+    <string name="tapered" formatted="false">Oblíquo</string>
+    <string name="trim" formatted="false">Arremates e fixações</string>
+    <string name="ridge" formatted="false">Cumeeira</string>
+    <string name="drip" formatted="false">Pingadeira</string>
+    <string name="rake" formatted="false">Arremate lateral</string>
+    <string name="flashing" formatted="false">Rincão W</string>
+    <string name="closure" formatted="false">Fecho Z</string>
+    <string name="clips" formatted="false">Clipes ocultos</string>
+    <string name="screws" formatted="false">Parafusos chatos</string>
+    <string name="shingles" formatted="false">Telhas asfálticas</string>
+    <string name="bundles" formatted="false">Pacotes</string>
+    <string name="underlay" formatted="false">Rolos de manta</string>
+    <string name="shield" formatted="false">Rolos impermeáveis</string>
+    <string name="starter" formatted="false">Faixa inicial</string>
+    <string name="nails" formatted="false">Pregos</string>
+    <string name="labor" formatted="false">Mão de obra</string>
+    <string name="tear" formatted="false">Remoção</string>
+    <string name="area" formatted="false">Área</string>
+    <string name="waste" formatted="false">Perdas</string>
+    <string name="auto_waste" formatted="false">Auto 10 / 15 %</string>
+    <string name="material" formatted="false">Material</string>
+    <string name="prices" formatted="false">Preços unitários</string>
+    <string name="total" formatted="false">Orçamento</string>
+    <string name="job" formatted="false">Projeto</string>
+    <string name="snapshot" formatted="false">Salvar versão</string>
+    <string name="diff" formatted="false">Alterações</string>
+    <string name="pdf" formatted="false">Proposta fixa PDF</string>
+    <string name="free" formatted="false">Grátis</string>
+    <string name="basic" formatted="false">2 águas · Cortes · Cartões</string>
+    <string name="unlimited" formatted="false">Águas e edifícios ilimitados</string>
+    <string name="buy" formatted="false">Desbloquear Pro vitalício</string>
+    <string name="terms" formatted="false">Compra única. Sem anúncios ou assinatura. Aplicam-se os termos da loja.</string>
+    <string name="forever" formatted="false">Pro vitalício ativo</string>
+    <string name="notfound" formatted="false">Nenhuma compra</string>
+    <string name="storeerror" formatted="false">Loja indisponível. Tente novamente.</string>
+    <string name="pending" formatted="false">Compra pendente</string>
+    <string name="fileerror" formatted="false">Falha ao salvar ou abrir. Confira o espaço.</string>
+    <string name="check" formatted="false">Confira medidas e fixações antes de cortar.</string>
+    <string name="setback" formatted="false">Recuo do espigão</string>
+    <string name="equalpitch" formatted="false">Inclinações iguais</string>
+    <string name="roofsq" formatted="false">Quadrados de telhado</string>
+    <string name="measured" formatted="false">Medido</string>
+</resources>

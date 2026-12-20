@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">Pendenza</string>
+    <string name="metal" formatted="false">Aggraffatura</string>
+    <string name="takeoff" formatted="false">Computo</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">Impostazioni</string>
+    <string name="language" formatted="false">Lingua</string>
+    <string name="privacy" formatted="false">Privacy</string>
+    <string name="units" formatted="false">Unità</string>
+    <string name="restore" formatted="false">Ripristina acquisti</string>
+    <string name="rate" formatted="false">Valuta RoofSeam</string>
+    <string name="share" formatted="false">Condividi preventivo</string>
+    <string name="save" formatted="false">Salva</string>
+    <string name="cancel" formatted="false">Annulla</string>
+    <string name="edit" formatted="false">Modifica</string>
+    <string name="angle" formatted="false">Angolo</string>
+    <string name="slope" formatted="false">Fattore falda</string>
+    <string name="diagonal" formatted="false">Displuvio / compluvio</string>
+    <string name="live" formatted="false">Misura inclinazione</string>
+    <string name="manual" formatted="false">Sensore assente. Usa il cursore.</string>
+    <string name="hold" formatted="false">Appoggia sulla falda. Tocca per bloccare.</string>
+    <string name="planes" formatted="false">Falde</string>
+    <string name="building" formatted="false">Edificio</string>
+    <string name="addplane" formatted="false">Aggiungi falda</string>
+    <string name="remove" formatted="false">Elimina falda</string>
+    <string name="gable" formatted="false">Capanna</string>
+    <string name="hip" formatted="false">Displuvio</string>
+    <string name="valley" formatted="false">Compluvio</string>
+    <string name="shed" formatted="false">Monofalda</string>
+    <string name="dormer" formatted="false">Abbaino</string>
+    <string name="type" formatted="false">Forma tetto</string>
+    <string name="eave" formatted="false">Larghezza gronda</string>
+    <string name="run" formatted="false">Proiezione</string>
+    <string name="rafter" formatted="false">Lunghezza puntone</string>
+    <string name="coverage" formatted="false">Larghezza utile</string>
+    <string name="gauge" formatted="false">Lamiera</string>
+    <string name="steel24" formatted="false">Acciaio 24ga</string>
+    <string name="steel26" formatted="false">Acciaio 26ga</string>
+    <string name="aluminum" formatted="false">Alluminio 0.032″</string>
+    <string name="spacing" formatted="false">Interasse staffe</string>
+    <string name="hem" formatted="false">Risvolto</string>
+    <string name="elevation" formatted="false">Prospetto</string>
+    <string name="panels" formatted="false">Pannelli</string>
+    <string name="coil" formatted="false">Bobina</string>
+    <string name="cuts" formatted="false">Lista tagli</string>
+    <string name="export" formatted="false">Esporta</string>
+    <string name="pair" formatted="false">Coppia</string>
+    <string name="length" formatted="false">Lunghezza</string>
+    <string name="qty" formatted="false">Qtà</string>
+    <string name="cuttype" formatted="false">Taglio</string>
+    <string name="square" formatted="false">Dritto</string>
+    <string name="tapered" formatted="false">Obliquo</string>
+    <string name="trim" formatted="false">Profili e fissaggi</string>
+    <string name="ridge" formatted="false">Colmo</string>
+    <string name="drip" formatted="false">Gocciolatoio</string>
+    <string name="rake" formatted="false">Bordo laterale</string>
+    <string name="flashing" formatted="false">Scossalina W</string>
+    <string name="closure" formatted="false">Chiusura Z</string>
+    <string name="clips" formatted="false">Staffe nascoste</string>
+    <string name="screws" formatted="false">Viti piatte</string>
+    <string name="shingles" formatted="false">Tegole bituminose</string>
+    <string name="bundles" formatted="false">Pacchi</string>
+    <string name="underlay" formatted="false">Rotoli sottotegola</string>
+    <string name="shield" formatted="false">Rotoli antigelo</string>
+    <string name="starter" formatted="false">Striscia iniziale</string>
+    <string name="nails" formatted="false">Chiodi</string>
+    <string name="labor" formatted="false">Manodopera</string>
+    <string name="tear" formatted="false">Rimozione</string>
+    <string name="area" formatted="false">Superficie</string>
+    <string name="waste" formatted="false">Sfrido</string>
+    <string name="auto_waste" formatted="false">Auto 10 / 15 %</string>
+    <string name="material" formatted="false">Materiale</string>
+    <string name="prices" formatted="false">Prezzi unitari</string>
+    <string name="total" formatted="false">Preventivo</string>
+    <string name="job" formatted="false">Progetto</string>
+    <string name="snapshot" formatted="false">Salva versione</string>
+    <string name="diff" formatted="false">Variazioni</string>
+    <string name="pdf" formatted="false">Offerta fissa PDF</string>
+    <string name="free" formatted="false">Gratis</string>
+    <string name="basic" formatted="false">2 falde · Tagli · Schede</string>
+    <string name="unlimited" formatted="false">Falde ed edifici illimitati</string>
+    <string name="buy" formatted="false">Sblocca Pro a vita</string>
+    <string name="terms" formatted="false">Acquisto unico. Nessuna pubblicità o abbonamento. Valgono i termini dello store.</string>
+    <string name="forever" formatted="false">Pro a vita attivo</string>
+    <string name="notfound" formatted="false">Nessun acquisto</string>
+    <string name="storeerror" formatted="false">Store non disponibile. Riprova.</string>
+    <string name="pending" formatted="false">Acquisto in attesa</string>
+    <string name="fileerror" formatted="false">Errore di salvataggio o apertura. Controlla lo spazio.</string>
+    <string name="check" formatted="false">Verifica misure e fissaggi prima del taglio.</string>
+    <string name="setback" formatted="false">Rientro displuvio</string>
+    <string name="equalpitch" formatted="false">Pendenze uguali</string>
+    <string name="roofsq" formatted="false">Quadrati di tetto</string>
+    <string name="measured" formatted="false">Misurato</string>
+</resources>

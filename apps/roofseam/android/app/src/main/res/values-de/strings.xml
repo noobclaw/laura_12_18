@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">Neigung</string>
+    <string name="metal" formatted="false">Stehfalz</string>
+    <string name="takeoff" formatted="false">Aufmaß</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">Einstellungen</string>
+    <string name="language" formatted="false">Sprache</string>
+    <string name="privacy" formatted="false">Datenschutz</string>
+    <string name="units" formatted="false">Einheiten</string>
+    <string name="restore" formatted="false">Käufe wiederherstellen</string>
+    <string name="rate" formatted="false">RoofSeam bewerten</string>
+    <string name="share" formatted="false">Kalkulation teilen</string>
+    <string name="save" formatted="false">Speichern</string>
+    <string name="cancel" formatted="false">Abbrechen</string>
+    <string name="edit" formatted="false">Bearbeiten</string>
+    <string name="angle" formatted="false">Winkel</string>
+    <string name="slope" formatted="false">Dachfaktor</string>
+    <string name="diagonal" formatted="false">Grat / Kehle</string>
+    <string name="live" formatted="false">Neigung messen</string>
+    <string name="manual" formatted="false">Kein Sensor. Regler verwenden.</string>
+    <string name="hold" formatted="false">Flach auflegen. Zum Fixieren tippen.</string>
+    <string name="planes" formatted="false">Dachflächen</string>
+    <string name="building" formatted="false">Gebäude</string>
+    <string name="addplane" formatted="false">Fläche hinzufügen</string>
+    <string name="remove" formatted="false">Fläche löschen</string>
+    <string name="gable" formatted="false">Satteldach</string>
+    <string name="hip" formatted="false">Gratschnitt</string>
+    <string name="valley" formatted="false">Kehlschnitt</string>
+    <string name="shed" formatted="false">Pultdach</string>
+    <string name="dormer" formatted="false">Gaube</string>
+    <string name="type" formatted="false">Dachform</string>
+    <string name="eave" formatted="false">Traufbreite</string>
+    <string name="run" formatted="false">Grundmaß</string>
+    <string name="rafter" formatted="false">Sparrenlänge</string>
+    <string name="coverage" formatted="false">Deckbreite</string>
+    <string name="gauge" formatted="false">Blech</string>
+    <string name="steel24" formatted="false">Stahl 24ga</string>
+    <string name="steel26" formatted="false">Stahl 26ga</string>
+    <string name="aluminum" formatted="false">Alu 0.032″</string>
+    <string name="spacing" formatted="false">Haftenabstand</string>
+    <string name="hem" formatted="false">Traufumschlag</string>
+    <string name="elevation" formatted="false">Profilansicht</string>
+    <string name="panels" formatted="false">Bahnen</string>
+    <string name="coil" formatted="false">Bandlänge</string>
+    <string name="cuts" formatted="false">Zuschnittliste</string>
+    <string name="export" formatted="false">Export</string>
+    <string name="pair" formatted="false">Paar</string>
+    <string name="length" formatted="false">Länge</string>
+    <string name="qty" formatted="false">Anz.</string>
+    <string name="cuttype" formatted="false">Schnitt</string>
+    <string name="square" formatted="false">Gerade</string>
+    <string name="tapered" formatted="false">Schräg</string>
+    <string name="trim" formatted="false">Profile und Befestigung</string>
+    <string name="ridge" formatted="false">First / Grat</string>
+    <string name="drip" formatted="false">Traufblech</string>
+    <string name="rake" formatted="false">Ortgang</string>
+    <string name="flashing" formatted="false">W-Kehlblech</string>
+    <string name="closure" formatted="false">Z-Profil</string>
+    <string name="clips" formatted="false">Hafte</string>
+    <string name="screws" formatted="false">Flachkopfschrauben</string>
+    <string name="shingles" formatted="false">Bitumenschindeln</string>
+    <string name="bundles" formatted="false">Schindelpakete</string>
+    <string name="underlay" formatted="false">Unterdeckrollen</string>
+    <string name="shield" formatted="false">Eisschutzrollen</string>
+    <string name="starter" formatted="false">Startstreifen</string>
+    <string name="nails" formatted="false">Dachnägel</string>
+    <string name="labor" formatted="false">Lohn</string>
+    <string name="tear" formatted="false">Rückbau</string>
+    <string name="area" formatted="false">Dachfläche</string>
+    <string name="waste" formatted="false">Verschnitt</string>
+    <string name="auto_waste" formatted="false">Auto 10 / 15 %</string>
+    <string name="material" formatted="false">Material</string>
+    <string name="prices" formatted="false">Einheitspreise</string>
+    <string name="total" formatted="false">Summe</string>
+    <string name="job" formatted="false">Projekt</string>
+    <string name="snapshot" formatted="false">Stand sichern</string>
+    <string name="diff" formatted="false">Änderungen</string>
+    <string name="pdf" formatted="false">Fixiertes Angebot PDF</string>
+    <string name="free" formatted="false">Kostenlos</string>
+    <string name="basic" formatted="false">2 Flächen · Zuschnitt · Karten</string>
+    <string name="unlimited" formatted="false">Unbegrenzte Flächen und Gebäude</string>
+    <string name="buy" formatted="false">Pro dauerhaft freischalten</string>
+    <string name="terms" formatted="false">Einmalkauf. Keine Werbung oder Abos. Store-Bedingungen gelten.</string>
+    <string name="forever" formatted="false">Pro dauerhaft aktiv</string>
+    <string name="notfound" formatted="false">Kein Kauf gefunden</string>
+    <string name="storeerror" formatted="false">Store nicht verfügbar. Erneut versuchen.</string>
+    <string name="pending" formatted="false">Kauf ausstehend</string>
+    <string name="fileerror" formatted="false">Speichern oder Öffnen fehlgeschlagen. Speicher prüfen.</string>
+    <string name="check" formatted="false">Maße und Befestigung vor Zuschnitt prüfen.</string>
+    <string name="setback" formatted="false">Gratversatz</string>
+    <string name="equalpitch" formatted="false">Gleiche Neigung</string>
+    <string name="roofsq" formatted="false">Dacheinheiten</string>
+    <string name="measured" formatted="false">Gemessen</string>
+</resources>

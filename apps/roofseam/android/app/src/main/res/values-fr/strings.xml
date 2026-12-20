@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">Pente</string>
+    <string name="metal" formatted="false">Joint debout</string>
+    <string name="takeoff" formatted="false">Métré</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">Réglages</string>
+    <string name="language" formatted="false">Langue</string>
+    <string name="privacy" formatted="false">Confidentialité</string>
+    <string name="units" formatted="false">Unités</string>
+    <string name="restore" formatted="false">Restaurer les achats</string>
+    <string name="rate" formatted="false">Noter RoofSeam</string>
+    <string name="share" formatted="false">Partager le devis</string>
+    <string name="save" formatted="false">Enregistrer</string>
+    <string name="cancel" formatted="false">Annuler</string>
+    <string name="edit" formatted="false">Modifier</string>
+    <string name="angle" formatted="false">Angle</string>
+    <string name="slope" formatted="false">Facteur de pente</string>
+    <string name="diagonal" formatted="false">Arêtier / noue</string>
+    <string name="live" formatted="false">Mesurer la pente</string>
+    <string name="manual" formatted="false">Capteur indisponible. Utilisez le curseur.</string>
+    <string name="hold" formatted="false">Posez le téléphone à plat sur la pente. Touchez pour figer.</string>
+    <string name="planes" formatted="false">Pans de toit</string>
+    <string name="building" formatted="false">Bâtiment</string>
+    <string name="addplane" formatted="false">Ajouter un pan</string>
+    <string name="remove" formatted="false">Retirer le pan</string>
+    <string name="gable" formatted="false">Pignon</string>
+    <string name="hip" formatted="false">Arêtier biais</string>
+    <string name="valley" formatted="false">Noue biaise</string>
+    <string name="shed" formatted="false">Monopente</string>
+    <string name="dormer" formatted="false">Lucarne</string>
+    <string name="type" formatted="false">Type de toit</string>
+    <string name="eave" formatted="false">Largeur égout</string>
+    <string name="run" formatted="false">Portée horizontale</string>
+    <string name="rafter" formatted="false">Longueur du chevron</string>
+    <string name="coverage" formatted="false">Largeur utile</string>
+    <string name="gauge" formatted="false">Tôle</string>
+    <string name="steel24" formatted="false">Acier 24ga</string>
+    <string name="steel26" formatted="false">Acier 26ga</string>
+    <string name="aluminum" formatted="false">Alu 0.032″</string>
+    <string name="spacing" formatted="false">Entraxe des pattes</string>
+    <string name="hem" formatted="false">Ourlet</string>
+    <string name="elevation" formatted="false">Élévation</string>
+    <string name="panels" formatted="false">Panneaux</string>
+    <string name="coil" formatted="false">Bobine</string>
+    <string name="cuts" formatted="false">Débit des bacs</string>
+    <string name="export" formatted="false">Exporter</string>
+    <string name="pair" formatted="false">Paire</string>
+    <string name="length" formatted="false">Longueur</string>
+    <string name="qty" formatted="false">Qté</string>
+    <string name="cuttype" formatted="false">Coupe</string>
+    <string name="square" formatted="false">Droite</string>
+    <string name="tapered" formatted="false">Biais</string>
+    <string name="trim" formatted="false">Finitions et fixations</string>
+    <string name="ridge" formatted="false">Faîtage</string>
+    <string name="drip" formatted="false">Larmier</string>
+    <string name="rake" formatted="false">Rive</string>
+    <string name="flashing" formatted="false">Noue W</string>
+    <string name="closure" formatted="false">Fermeture Z</string>
+    <string name="clips" formatted="false">Pattes cachées</string>
+    <string name="screws" formatted="false">Vis plates</string>
+    <string name="shingles" formatted="false">Bardeaux stratifiés</string>
+    <string name="bundles" formatted="false">Paquets</string>
+    <string name="underlay" formatted="false">Rouleaux de sous-couche</string>
+    <string name="shield" formatted="false">Rouleaux étanches</string>
+    <string name="starter" formatted="false">Bande de départ</string>
+    <string name="nails" formatted="false">Clous</string>
+    <string name="labor" formatted="false">Main-d’œuvre</string>
+    <string name="tear" formatted="false">Dépose</string>
+    <string name="area" formatted="false">Surface</string>
+    <string name="waste" formatted="false">Chutes</string>
+    <string name="auto_waste" formatted="false">Auto 10 / 15 %</string>
+    <string name="material" formatted="false">Matériau</string>
+    <string name="prices" formatted="false">Prix unitaires</string>
+    <string name="total" formatted="false">Estimation</string>
+    <string name="job" formatted="false">Projet</string>
+    <string name="snapshot" formatted="false">Enregistrer la version</string>
+    <string name="diff" formatted="false">Écarts</string>
+    <string name="pdf" formatted="false">Devis figé PDF</string>
+    <string name="free" formatted="false">Gratuit</string>
+    <string name="basic" formatted="false">2 pans · Débit · Cartes</string>
+    <string name="unlimited" formatted="false">Pans et bâtiments illimités</string>
+    <string name="buy" formatted="false">Débloquer Pro à vie</string>
+    <string name="terms" formatted="false">Achat unique sans pub ni abonnement. Conditions de la boutique applicables.</string>
+    <string name="forever" formatted="false">Pro à vie actif</string>
+    <string name="notfound" formatted="false">Aucun achat</string>
+    <string name="storeerror" formatted="false">Boutique indisponible. Réessayez.</string>
+    <string name="pending" formatted="false">Achat en attente</string>
+    <string name="fileerror" formatted="false">Échec de sauvegarde ou ouverture. Vérifiez le stockage.</string>
+    <string name="check" formatted="false">Vérifiez cotes et fixations avant découpe.</string>
+    <string name="setback" formatted="false">Retrait d’arêtier</string>
+    <string name="equalpitch" formatted="false">Pentes égales</string>
+    <string name="roofsq" formatted="false">Carrés de toit</string>
+    <string name="measured" formatted="false">Mesuré</string>
+</resources>

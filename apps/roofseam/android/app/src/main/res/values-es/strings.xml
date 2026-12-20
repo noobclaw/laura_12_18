@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">Pendiente</string>
+    <string name="metal" formatted="false">Junta alzada</string>
+    <string name="takeoff" formatted="false">Cómputo</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">Ajustes</string>
+    <string name="language" formatted="false">Idioma</string>
+    <string name="privacy" formatted="false">Privacidad</string>
+    <string name="units" formatted="false">Unidades</string>
+    <string name="restore" formatted="false">Restaurar compras</string>
+    <string name="rate" formatted="false">Valorar RoofSeam</string>
+    <string name="share" formatted="false">Compartir presupuesto</string>
+    <string name="save" formatted="false">Guardar</string>
+    <string name="cancel" formatted="false">Cancelar</string>
+    <string name="edit" formatted="false">Editar datos</string>
+    <string name="angle" formatted="false">Ángulo</string>
+    <string name="slope" formatted="false">Factor de pendiente</string>
+    <string name="diagonal" formatted="false">Limatesa / limahoya</string>
+    <string name="live" formatted="false">Medir inclinación</string>
+    <string name="manual" formatted="false">Sin sensor. Usa el deslizador.</string>
+    <string name="hold" formatted="false">Apoya el móvil en la pendiente. Toca para fijar.</string>
+    <string name="planes" formatted="false">Faldones</string>
+    <string name="building" formatted="false">Edificio</string>
+    <string name="addplane" formatted="false">Añadir faldón</string>
+    <string name="remove" formatted="false">Eliminar faldón</string>
+    <string name="gable" formatted="false">Dos aguas</string>
+    <string name="hip" formatted="false">Limatesa</string>
+    <string name="valley" formatted="false">Limahoya</string>
+    <string name="shed" formatted="false">Un agua</string>
+    <string name="dormer" formatted="false">Buhardilla</string>
+    <string name="type" formatted="false">Tipo de techo</string>
+    <string name="eave" formatted="false">Ancho de alero</string>
+    <string name="run" formatted="false">Proyección</string>
+    <string name="rafter" formatted="false">Largo de cabio</string>
+    <string name="coverage" formatted="false">Ancho útil</string>
+    <string name="gauge" formatted="false">Lámina</string>
+    <string name="steel24" formatted="false">Acero 24ga</string>
+    <string name="steel26" formatted="false">Acero 26ga</string>
+    <string name="aluminum" formatted="false">Aluminio 0.032″</string>
+    <string name="spacing" formatted="false">Paso de clips</string>
+    <string name="hem" formatted="false">Dobladillo</string>
+    <string name="elevation" formatted="false">Alzado</string>
+    <string name="panels" formatted="false">Paneles</string>
+    <string name="coil" formatted="false">Bobina total</string>
+    <string name="cuts" formatted="false">Lista de cortes</string>
+    <string name="export" formatted="false">Exportar</string>
+    <string name="pair" formatted="false">Par</string>
+    <string name="length" formatted="false">Longitud</string>
+    <string name="qty" formatted="false">Cant.</string>
+    <string name="cuttype" formatted="false">Corte</string>
+    <string name="square" formatted="false">Recto</string>
+    <string name="tapered" formatted="false">Oblicuo</string>
+    <string name="trim" formatted="false">Remates y fijaciones</string>
+    <string name="ridge" formatted="false">Cumbrera</string>
+    <string name="drip" formatted="false">Goterón</string>
+    <string name="rake" formatted="false">Remate lateral</string>
+    <string name="flashing" formatted="false">Limahoya W</string>
+    <string name="closure" formatted="false">Cierre Z</string>
+    <string name="clips" formatted="false">Clips ocultos</string>
+    <string name="screws" formatted="false">Tornillos planos</string>
+    <string name="shingles" formatted="false">Tejas asfálticas</string>
+    <string name="bundles" formatted="false">Paquetes</string>
+    <string name="underlay" formatted="false">Rollos de base</string>
+    <string name="shield" formatted="false">Rollos antihielo</string>
+    <string name="starter" formatted="false">Tira inicial</string>
+    <string name="nails" formatted="false">Clavos</string>
+    <string name="labor" formatted="false">Mano de obra</string>
+    <string name="tear" formatted="false">Retirada</string>
+    <string name="area" formatted="false">Superficie</string>
+    <string name="waste" formatted="false">Merma</string>
+    <string name="auto_waste" formatted="false">Auto 10 / 15 %</string>
+    <string name="material" formatted="false">Material</string>
+    <string name="prices" formatted="false">Precios unitarios</string>
+    <string name="total" formatted="false">Presupuesto</string>
+    <string name="job" formatted="false">Proyecto</string>
+    <string name="snapshot" formatted="false">Guardar versión</string>
+    <string name="diff" formatted="false">Cambios</string>
+    <string name="pdf" formatted="false">Oferta fija PDF</string>
+    <string name="free" formatted="false">Gratis</string>
+    <string name="basic" formatted="false">2 faldones · Cortes · Tarjetas</string>
+    <string name="unlimited" formatted="false">Faldones y edificios ilimitados</string>
+    <string name="buy" formatted="false">Desbloquear Pro de por vida</string>
+    <string name="terms" formatted="false">Pago único. Sin anuncios ni suscripción. Rigen las condiciones de la tienda.</string>
+    <string name="forever" formatted="false">Pro de por vida activo</string>
+    <string name="notfound" formatted="false">Sin compras</string>
+    <string name="storeerror" formatted="false">Tienda no disponible. Reintenta.</string>
+    <string name="pending" formatted="false">Compra pendiente</string>
+    <string name="fileerror" formatted="false">Error al guardar o abrir. Revisa el espacio.</string>
+    <string name="check" formatted="false">Verifica medidas y fijaciones antes de cortar.</string>
+    <string name="setback" formatted="false">Retiro de limatesa</string>
+    <string name="equalpitch" formatted="false">Pendientes iguales</string>
+    <string name="roofsq" formatted="false">Cuadrados de techo</string>
+    <string name="measured" formatted="false">Medido</string>
+</resources>
