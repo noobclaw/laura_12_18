@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RigVolt</string>
+    <string name="load_tab" formatted="false">负载与太阳能</string>
+    <string name="wire_tab" formatted="false">线缆与保险丝</string>
+    <string name="flow_tab" formatted="false">接线图</string>
+    <string name="system" formatted="false">系统接线图</string>
+    <string name="live" formatted="false">直流实时流向</string>
+    <string name="solar" formatted="false">太阳能阵列</string>
+    <string name="bank" formatted="false">电池组</string>
+    <string name="inverter" formatted="false">逆变器</string>
+    <string name="block" formatted="false">直流保险盒</string>
+    <string name="bus" formatted="false">直流母排</string>
+    <string name="circuits" formatted="false">回路</string>
+    <string name="gauge" formatted="false">线规</string>
+    <string name="fuse" formatted="false">保险丝额定值</string>
+    <string name="blocked" formatted="false">禁止为磷酸铁锂电池充电</string>
+    <string name="cold" formatted="false">低于 0°C 时需加热电芯或由 BMS 切断充电。</string>
+    <string name="protect" formatted="false">保险丝保护线缆，不保护电器！</string>
+    <string name="verify" formatted="false">仅供规划。请安装人员核对直流电压、分断能力、端子、光伏短路电流和低温开路电压。</string>
+    <string name="daily" formatted="false">每日用电</string>
+    <string name="loads" formatted="false">电器</string>
+    <string name="fridge" formatted="false">12V 冰箱</string>
+    <string name="starlink" formatted="false">Starlink Mini</string>
+    <string name="heater" formatted="false">柴油暖风机</string>
+    <string name="fan" formatted="false">车顶风扇</string>
+    <string name="laptop" formatted="false">笔记本 / USB</string>
+    <string name="cooktop" formatted="false">电磁炉</string>
+    <string name="cpap" formatted="false">CPAP</string>
+    <string name="pump" formatted="false">水泵</string>
+    <string name="custom" formatted="false">自定义</string>
+    <string name="name_label" formatted="false">名称</string>
+    <string name="hours" formatted="false">小时/天</string>
+    <string name="add" formatted="false">添加</string>
+    <string name="remove" formatted="false">删除</string>
+    <string name="days" formatted="false">续航天数</string>
+    <string name="temp" formatted="false">最低温度</string>
+    <string name="capacity" formatted="false">可用容量</string>
+    <string name="sun" formatted="false">峰值日照小时</string>
+    <string name="drive" formatted="false">每日驾驶小时</string>
+    <string name="charger" formatted="false">发电机 DC-DC</string>
+    <string name="current" formatted="false">电流</string>
+    <string name="one_way" formatted="false">单程长度</string>
+    <string name="round_trip" formatted="false">往返</string>
+    <string name="critical" formatted="false">3% 关键</string>
+    <string name="normal_run" formatted="false">10% 非关键</string>
+    <string name="marine" formatted="false">105°C 船用</string>
+    <string name="auto_wire" formatted="false">75°C 车用</string>
+    <string name="bundle" formatted="false">机舱 + 束线 (4–6)</string>
+    <string name="extra" formatted="false">保守加粗一档</string>
+    <string name="drop" formatted="false">压降</string>
+    <string name="loss" formatted="false">功率损耗</string>
+    <string name="limit" formatted="false">载流量</string>
+    <string name="unsafe_run" formatted="false">无适用单线或保险丝，请复核。</string>
+    <string name="save" formatted="false">保存回路</string>
+    <string name="schedule" formatted="false">接线清单</string>
+    <string name="parts" formatted="false">采购清单</string>
+    <string name="settings" formatted="false">设置</string>
+    <string name="language" formatted="false">语言</string>
+    <string name="privacy" formatted="false">隐私政策</string>
+    <string name="length" formatted="false">长度</string>
+    <string name="temperature" formatted="false">温度</string>
+    <string name="voltage" formatted="false">系统电压</string>
+    <string name="restore" formatted="false">恢复购买</string>
+    <string name="rate" formatted="false">评价 RigVolt</string>
+    <string name="share" formatted="false">分享配置卡</string>
+    <string name="done" formatted="false">完成</string>
+    <string name="expand" formatted="false">放大</string>
+    <string name="unlock" formatted="false">一次性购买</string>
+    <string name="benefits" formatted="false">无限保存回路，打印接线和采购清单。无订阅或广告。</string>
+    <string name="forever" formatted="false">已解锁专业版</string>
+    <string name="storeerror" formatted="false">商店不可用，请重试。</string>
+    <string name="notfound" formatted="false">未找到购买记录</string>
+    <string name="pending" formatted="false">购买待处理</string>
+    <string name="fileerror" formatted="false">操作失败</string>
+    <string name="pv_run" formatted="false">太阳能阵列 → MPPT</string>
+    <string name="controller_run" formatted="false">MPPT → 直流母排</string>
+    <string name="main_run" formatted="false">电池组 → 直流母排</string>
+    <string name="inverter_run" formatted="false">直流母排 → 逆变器</string>
+    <string name="block_run" formatted="false">直流母排 → 直流保险盒</string>
+    <string name="fridge_run" formatted="false">直流母排 → 12V 冰箱</string>
+    <string name="charger_run" formatted="false">发电机 DC-DC → 直流母排</string>
+</resources>

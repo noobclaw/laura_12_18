@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RigVolt</string>
+    <string name="load_tab" formatted="false">Carichi e solare</string>
+    <string name="wire_tab" formatted="false">Cavo e fusibile</string>
+    <string name="flow_tab" formatted="false">Schema</string>
+    <string name="system" formatted="false">Schema impianto</string>
+    <string name="live" formatted="false">FLUSSO CC</string>
+    <string name="solar" formatted="false">Pannelli</string>
+    <string name="bank" formatted="false">Batterie</string>
+    <string name="inverter" formatted="false">Inverter</string>
+    <string name="block" formatted="false">Fusibili CC</string>
+    <string name="bus" formatted="false">BARRA CC</string>
+    <string name="circuits" formatted="false">circuiti</string>
+    <string name="gauge" formatted="false">Sezione</string>
+    <string name="fuse" formatted="false">Fusibile</string>
+    <string name="blocked" formatted="false">Carica LiFePO₄ bloccata</string>
+    <string name="cold" formatted="false">Sotto 0°C riscalda le celle o usa il blocco BMS.</string>
+    <string name="protect" formatted="false">Il fusibile protegge il cavo, non il dispositivo!</string>
+    <string name="verify" formatted="false">Stima. Verifica tensione CC, potere di interruzione, morsetti, Isc e Voc a freddo con un tecnico.</string>
+    <string name="daily" formatted="false">Consumo giornaliero</string>
+    <string name="loads" formatted="false">Apparecchi</string>
+    <string name="fridge" formatted="false">Frigo 12V</string>
+    <string name="starlink" formatted="false">Starlink Mini</string>
+    <string name="heater" formatted="false">Stufa diesel</string>
+    <string name="fan" formatted="false">Ventola tetto</string>
+    <string name="laptop" formatted="false">Portatile / USB</string>
+    <string name="cooktop" formatted="false">Induzione</string>
+    <string name="cpap" formatted="false">CPAP</string>
+    <string name="pump" formatted="false">Pompa acqua</string>
+    <string name="custom" formatted="false">Personalizzato</string>
+    <string name="name_label" formatted="false">Nome</string>
+    <string name="hours" formatted="false">Ore/giorno</string>
+    <string name="add" formatted="false">Aggiungi</string>
+    <string name="remove" formatted="false">Rimuovi</string>
+    <string name="days" formatted="false">Giorni di autonomia</string>
+    <string name="temp" formatted="false">Temperatura minima</string>
+    <string name="capacity" formatted="false">Capacità disponibile</string>
+    <string name="sun" formatted="false">Ore di sole di picco</string>
+    <string name="drive" formatted="false">Ore di guida/giorno</string>
+    <string name="charger" formatted="false">Alternatore CC-CC</string>
+    <string name="current" formatted="false">Corrente</string>
+    <string name="one_way" formatted="false">Lunghezza andata</string>
+    <string name="round_trip" formatted="false">Andata e ritorno</string>
+    <string name="critical" formatted="false">3% critico</string>
+    <string name="normal_run" formatted="false">10% non critico</string>
+    <string name="marine" formatted="false">105°C marino</string>
+    <string name="auto_wire" formatted="false">75°C auto</string>
+    <string name="bundle" formatted="false">Motore + fascio (4–6)</string>
+    <string name="extra" formatted="false">Margine +1 AWG</string>
+    <string name="drop" formatted="false">Caduta di tensione</string>
+    <string name="loss" formatted="false">Perdita</string>
+    <string name="limit" formatted="false">Portata</string>
+    <string name="unsafe_run" formatted="false">Nessun cavo singolo o fusibile adatto. Verificare.</string>
+    <string name="save" formatted="false">Salva circuito</string>
+    <string name="schedule" formatted="false">Elenco cablaggi</string>
+    <string name="parts" formatted="false">Lista acquisti</string>
+    <string name="settings" formatted="false">Impostazioni</string>
+    <string name="language" formatted="false">Lingua</string>
+    <string name="privacy" formatted="false">Privacy</string>
+    <string name="length" formatted="false">Lunghezza</string>
+    <string name="temperature" formatted="false">Temperatura</string>
+    <string name="voltage" formatted="false">Tensione sistema</string>
+    <string name="restore" formatted="false">Ripristina acquisti</string>
+    <string name="rate" formatted="false">Valuta RigVolt</string>
+    <string name="share" formatted="false">Condividi scheda</string>
+    <string name="done" formatted="false">Fine</string>
+    <string name="expand" formatted="false">Espandi</string>
+    <string name="unlock" formatted="false">Acquisto unico</string>
+    <string name="benefits" formatted="false">Circuiti illimitati ed elenchi di cablaggio e acquisti stampabili. Senza abbonamento o pubblicità.</string>
+    <string name="forever" formatted="false">Pro attivo</string>
+    <string name="storeerror" formatted="false">Store non disponibile. Riprova.</string>
+    <string name="notfound" formatted="false">Nessun acquisto</string>
+    <string name="pending" formatted="false">Acquisto in attesa</string>
+    <string name="fileerror" formatted="false">Operazione non riuscita</string>
+    <string name="pv_run" formatted="false">Pannelli → MPPT</string>
+    <string name="controller_run" formatted="false">MPPT → BARRA CC</string>
+    <string name="main_run" formatted="false">Batterie → BARRA CC</string>
+    <string name="inverter_run" formatted="false">BARRA CC → Inverter</string>
+    <string name="block_run" formatted="false">BARRA CC → Fusibili CC</string>
+    <string name="fridge_run" formatted="false">BARRA CC → Frigo 12V</string>
+    <string name="charger_run" formatted="false">Alternatore CC-CC → BARRA CC</string>
+</resources>

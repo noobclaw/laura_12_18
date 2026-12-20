@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RigVolt</string>
+    <string name="load_tab" formatted="false">負荷と太陽光</string>
+    <string name="wire_tab" formatted="false">配線とヒューズ</string>
+    <string name="flow_tab" formatted="false">回路図</string>
+    <string name="system" formatted="false">システム回路図</string>
+    <string name="live" formatted="false">直流フロー</string>
+    <string name="solar" formatted="false">太陽光パネル</string>
+    <string name="bank" formatted="false">バッテリー</string>
+    <string name="inverter" formatted="false">インバーター</string>
+    <string name="block" formatted="false">直流ヒューズ</string>
+    <string name="bus" formatted="false">直流母線</string>
+    <string name="circuits" formatted="false">回路</string>
+    <string name="gauge" formatted="false">線径</string>
+    <string name="fuse" formatted="false">ヒューズ定格</string>
+    <string name="blocked" formatted="false">LiFePO₄ 充電禁止</string>
+    <string name="cold" formatted="false">0°C 未満では加温または BMS 遮断が必要です。</string>
+    <string name="protect" formatted="false">ヒューズは機器ではなく配線を保護します。</string>
+    <string name="verify" formatted="false">設計の目安です。直流電圧、遮断容量、端子、PV Isc と低温 Voc は施工者に確認してください。</string>
+    <string name="daily" formatted="false">1日の電力量</string>
+    <string name="loads" formatted="false">機器</string>
+    <string name="fridge" formatted="false">12V 冷蔵庫</string>
+    <string name="starlink" formatted="false">Starlink Mini</string>
+    <string name="heater" formatted="false">ディーゼル暖房</string>
+    <string name="fan" formatted="false">ルーフファン</string>
+    <string name="laptop" formatted="false">ノートPC / USB</string>
+    <string name="cooktop" formatted="false">IH コンロ</string>
+    <string name="cpap" formatted="false">CPAP</string>
+    <string name="pump" formatted="false">水ポンプ</string>
+    <string name="custom" formatted="false">カスタム</string>
+    <string name="name_label" formatted="false">名前</string>
+    <string name="hours" formatted="false">時間/日</string>
+    <string name="add" formatted="false">追加</string>
+    <string name="remove" formatted="false">削除</string>
+    <string name="days" formatted="false">自立日数</string>
+    <string name="temp" formatted="false">最低気温</string>
+    <string name="capacity" formatted="false">有効容量</string>
+    <string name="sun" formatted="false">ピーク日照時間</string>
+    <string name="drive" formatted="false">運転時間/日</string>
+    <string name="charger" formatted="false">走行充電 DC-DC</string>
+    <string name="current" formatted="false">電流</string>
+    <string name="one_way" formatted="false">片道の長さ</string>
+    <string name="round_trip" formatted="false">往復</string>
+    <string name="critical" formatted="false">3% 重要</string>
+    <string name="normal_run" formatted="false">10% 一般</string>
+    <string name="marine" formatted="false">105°C 船舶</string>
+    <string name="auto_wire" formatted="false">75°C 車両</string>
+    <string name="bundle" formatted="false">機関室 + 束線 (4–6)</string>
+    <string name="extra" formatted="false">安全側 +1 AWG</string>
+    <string name="drop" formatted="false">電圧降下</string>
+    <string name="loss" formatted="false">電力損失</string>
+    <string name="limit" formatted="false">許容電流</string>
+    <string name="unsafe_run" formatted="false">適合する単線またはヒューズなし。要確認。</string>
+    <string name="save" formatted="false">回路を保存</string>
+    <string name="schedule" formatted="false">配線表</string>
+    <string name="parts" formatted="false">購入リスト</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">言語</string>
+    <string name="privacy" formatted="false">プライバシー</string>
+    <string name="length" formatted="false">長さ</string>
+    <string name="temperature" formatted="false">温度</string>
+    <string name="voltage" formatted="false">システム電圧</string>
+    <string name="restore" formatted="false">購入を復元</string>
+    <string name="rate" formatted="false">RigVolt を評価</string>
+    <string name="share" formatted="false">仕様を共有</string>
+    <string name="done" formatted="false">完了</string>
+    <string name="expand" formatted="false">拡大</string>
+    <string name="unlock" formatted="false">買い切り</string>
+    <string name="benefits" formatted="false">回路の保存数が無制限。配線表と購入リストを印刷できます。定期課金・広告なし。</string>
+    <string name="forever" formatted="false">Pro 有効</string>
+    <string name="storeerror" formatted="false">ストアに接続できません。再試行してください。</string>
+    <string name="notfound" formatted="false">購入履歴なし</string>
+    <string name="pending" formatted="false">購入保留中</string>
+    <string name="fileerror" formatted="false">操作できませんでした</string>
+    <string name="pv_run" formatted="false">太陽光パネル → MPPT</string>
+    <string name="controller_run" formatted="false">MPPT → 直流母線</string>
+    <string name="main_run" formatted="false">バッテリー → 直流母線</string>
+    <string name="inverter_run" formatted="false">直流母線 → インバーター</string>
+    <string name="block_run" formatted="false">直流母線 → 直流ヒューズ</string>
+    <string name="fridge_run" formatted="false">直流母線 → 12V 冷蔵庫</string>
+    <string name="charger_run" formatted="false">走行充電 DC-DC → 直流母線</string>
+</resources>
