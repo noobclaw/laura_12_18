@@ -6,7 +6,7 @@ import StoreKit
 let modes = ["photos","pdf","scrub"]
 let styles = ["blackout","pixelate","blur","frost"]
 let ink = Color(rgb:0x0F172A), signal = Color(rgb:0xE11D48), teal = Color(rgb:0x0D9488)
-let border = Color(rgb:0xCBD5E1), paper = Color(rgb:0xF8FAFC), slate = Color(rgb:0x1E293B)
+let cardEdge = Color(rgb:0xCBD5E1), paper = Color(rgb:0xF8FAFC), slate = Color(rgb:0x1E293B)
 extension Color {
     init(rgb:Int) {
         self.init(red:Double(rgb >> 16)/255,green:Double((rgb >> 8) & 255)/255,blue:Double(rgb & 255)/255)

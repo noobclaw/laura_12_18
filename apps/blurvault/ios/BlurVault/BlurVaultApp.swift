@@ -32,7 +32,7 @@ struct VaultStatusPill:View {
     }
 }
 extension View {
-    func card(_ fill:Color = .white,_ edge:Color = border) -> some View {
+    func card(_ fill:Color = .white,_ edge:Color = cardEdge) -> some View {
         background(fill,in:RoundedRectangle(cornerRadius:9))
             .overlay(RoundedRectangle(cornerRadius:9).stroke(edge,lineWidth:1.5))
     }
@@ -45,7 +45,7 @@ struct SheetCanvas:View {
             Canvas { ctx,size in
                 for x in stride(from:2.0,to:size.width,by:11) {
                     for y in stride(from:2.0,to:size.height,by:11) {
-                        ctx.fill(Path(ellipseIn:CGRect(x:x,y:y,width:1.6,height:1.6)),with:.color(border))
+                        ctx.fill(Path(ellipseIn:CGRect(x:x,y:y,width:1.6,height:1.6)),with:.color(cardEdge))
                     }
                 }
             }
@@ -254,7 +254,7 @@ struct Bench:View {
                             Text(t(styles[i])).bold().lineLimit(1)
                         }.frame(maxWidth:.infinity,minHeight:48)
                             .foregroundColor(on ? signal:ink)
-                            .card(on ? Color(rgb:0xFFF1F3):.white,on ? signal:border)
+                            .card(on ? Color(rgb:0xFFF1F3):.white,on ? signal:cardEdge)
                     }
                 }
                 Button { work.draw(CGRect(x:0.26,y:0.46,width:0.48,height:0.08)) } label:{
