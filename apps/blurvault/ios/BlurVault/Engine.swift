@@ -113,19 +113,53 @@ enum Engine {
               let dest = CGImageDestinationCreateWithData(out,type.identifier as CFString,1,nil) else { throw Failure.invalid }
         CGImageDestinationAddImage(dest,cg,[kCGImageDestinationLossyCompressionQuality:0.95] as CFDictionary)
         guard CGImageDestinationFinalize(dest) else { throw Failure.invalid }
-        var data = out as Data
-        // ImageIO may synthesize an APP1 Exif block even for a fresh bitmap.
-        if !png {
-            var i = 2
-            while i+4 <= data.count && data[i]==255 && data[i+1] != 0xda {
-                let end = i+2+Int(data[i+2])*256+Int(data[i+3])
-                guard end >= i+4, end <= data.count else { throw Failure.invalid }
-                if [0xe1,0xed,0xfe].contains(data[i+1]) { data.removeSubrange(i..<end) }
-                else { i = end }
-            }
-        }
+        // ImageIO can synthesize metadata even when given only fresh pixels.
+        let data = try png ? scrubPNG(out as Data) : scrubJPEG(out as Data)
         guard try metadata(data).isEmpty else { throw Failure.verification }
         return data
+    }
+
+    private static func scrubJPEG(_ data: Data) throws -> Data {
+        guard data.starts(with: [0xff, 0xd8]) else { throw Failure.invalid }
+        var clean = Data(data.prefix(2))
+        var i = 2
+        while i+4 <= data.count {
+            guard data[i] == 0xff else { throw Failure.invalid }
+            let marker = data[i+1]
+            let end = i+2+Int(data[i+2])*256+Int(data[i+3])
+            guard end >= i+4, end <= data.count else { throw Failure.invalid }
+            if marker == 0xda {
+                // Preserve the scan header and compressed pixels verbatim.
+                clean.append(data[i...])
+                return clean
+            }
+            if !(0xe1...0xef).contains(marker) && marker != 0xfe {
+                clean.append(data[i..<end])
+            }
+            i = end
+        }
+        throw Failure.invalid
+    }
+
+    private static func scrubPNG(_ data: Data) throws -> Data {
+        guard data.starts(with: [137,80,78,71,13,10,26,10]) else { throw Failure.invalid }
+        let allowed: Set<String> = ["IHDR","PLTE","IDAT","IEND","tRNS","sRGB","gAMA"]
+        var clean = Data(data.prefix(8))
+        var i = 8
+        while i+12 <= data.count {
+            let length = data[i..<i+4].reduce(0) { ($0 << 8) | Int($1) }
+            guard length <= data.count-i-12 else { throw Failure.invalid }
+            let end = i+12+length
+            let type = String(decoding: data[i+4..<i+8], as: UTF8.self)
+            // Copy entire chunks so their original CRCs remain valid.
+            if allowed.contains(type) { clean.append(data[i..<end]) }
+            if type == "IEND" {
+                guard length == 0 else { throw Failure.invalid }
+                return clean
+            }
+            i = end
+        }
+        throw Failure.invalid
     }
 
     static func pageSize(_ page:PDFPage) throws -> CGSize {
