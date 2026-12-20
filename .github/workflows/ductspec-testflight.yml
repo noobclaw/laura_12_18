@@ -1,0 +1,164 @@
+name: DuctSpec TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the signed build to TestFlight
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  testflight:
+    name: iOS Release Archive, Sign & TestFlight Upload
+    if: github.ref == 'refs/heads/app/ductspec' && github.repository == 'noobclaw/laura_12_18'
+    runs-on: macos-15
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: apps/ductspec/ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          LATEST=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          echo "Selecting $LATEST"
+          sudo xcode-select -s "$LATEST/Contents/Developer"
+          xcodebuild -version
+
+      - name: Generate Xcode project & ensure Export Compliance, Version and Orientations
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          brew install xcodegen >/dev/null
+          xcodegen generate
+          python3 - <<'PY'
+          import os, plistlib
+          p = 'DuctSpec/Info.plist'
+          with open(p, 'rb') as f:
+              data = plistlib.load(f)
+          orients = [
+              'UIInterfaceOrientationPortrait',
+              'UIInterfaceOrientationPortraitUpsideDown',
+              'UIInterfaceOrientationLandscapeLeft',
+              'UIInterfaceOrientationLandscapeRight',
+          ]
+          data['CFBundleVersion'] = os.environ['BUILD_NUMBER']
+          data['ITSAppUsesNonExemptEncryption'] = False
+          data['UISupportedInterfaceOrientations'] = orients
+          data['UISupportedInterfaceOrientations~ipad'] = orients
+          with open(p, 'wb') as f:
+              plistlib.dump(data, f)
+          PY
+
+      - name: Import signing credentials
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          P12_B64: ${{ secrets.IOS_DEV_CERT_P12 }}
+          P12_PASS: ${{ secrets.IOS_CERT_PASSWORD }}
+        run: |
+          test -n "$ASC_KEY_P8"
+          test -n "$P12_B64"
+          umask 077
+          mkdir -p "$RUNNER_TEMP/asc"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc/AuthKey.p8"
+          printf '%s' "$P12_B64" | base64 -d > "$RUNNER_TEMP/asc/dev.p12"
+          keychain_password=$(openssl rand -hex 24)
+          security create-keychain -p "$keychain_password" build.keychain
+          security set-keychain-settings -lut 21600 build.keychain
+          security unlock-keychain -p "$keychain_password" build.keychain
+          security import "$RUNNER_TEMP/asc/dev.p12" -k build.keychain -P "$P12_PASS" -A -f pkcs12
+          security list-keychains -d user -s build.keychain login.keychain
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" build.keychain >/dev/null
+
+      - name: Archive and export signed IPA
+        env:
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          set -o pipefail
+          xcodebuild -project DuctSpec.xcodeproj -scheme DuctSpec -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/DuctSpec.xcarchive archive \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Development" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -40
+          python3 - <<'PY'
+          import os, plistlib
+          with open('build/ExportOptions.plist', 'wb') as f:
+              plistlib.dump({
+                  'method': 'app-store-connect',
+                  'signingStyle': 'automatic',
+                  'teamID': os.environ['TEAM_ID'],
+                  'manageAppVersionAndBuildNumber': False,
+                  'uploadSymbols': True,
+              }, f)
+          PY
+          xcodebuild -exportArchive -archivePath build/DuctSpec.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist -exportPath build/ipa \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -30
+          ls -la build/ipa
+
+      - name: Verify signed IPA package
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          IPA=$(ls build/ipa/*.ipa | head -1)
+          mkdir -p build/check && cd build/check && unzip -q "../../$IPA"
+          P=Payload/DuctSpec.app/Info.plist
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$P")" = com.lauraco.ductspec
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$P")" = "$BUILD_NUMBER"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$P")" = false
+          test -f Payload/DuctSpec.app/PrivacyInfo.xcprivacy
+          test -f Payload/DuctSpec.app/inter500.ttf
+          test -f Payload/DuctSpec.app/inter700.ttf
+          test -s Payload/DuctSpec.app/pt.csv
+          xcrun assetutil --info Payload/DuctSpec.app/Assets.car > assets.json
+          grep -q ductspec_brand assets.json
+          grep -q AppIcon assets.json
+          for l in en zh-Hant zh-Hans ja ko de fr es pt-BR it; do
+            test -s "Payload/DuctSpec.app/$l.lproj/InfoPlist.strings" && test -s "Payload/DuctSpec.app/$l.lproj/Localizable.strings" || { echo "missing $l.lproj"; exit 1; }
+          done
+          codesign -dvv Payload/DuctSpec.app 2>&1 | grep -E 'Identifier|TeamIdentifier|Authority' | head -5
+          echo "DuctSpec signed IPA package OK"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ductspec-ios-testflight-${{ github.run_number }}
+          path: apps/ductspec/ios/build/ipa/*.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload to TestFlight
+        if: ${{ inputs.upload }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: |
+          IPA=$(ls build/ipa/*.ipa | head -1)
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          cp "$RUNNER_TEMP/asc/AuthKey.p8" "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          set +e
+          out=$(xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1)
+          rc=$?
+          set -e
+          echo "$out"
+          if [ $rc -ne 0 ] || echo "$out" | grep -qE "ERROR:|Error:"; then
+            echo "TestFlight upload failed (if App Store Connect record com.lauraco.ductspec does not exist yet, create it in ASC once and re-run)." >&2
+            exit 1
+          fi
+
+      - name: Clean signing material
+        if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+        run: |
+          rm -f "$RUNNER_TEMP/asc/AuthKey.p8" "$RUNNER_TEMP/asc/dev.p12" "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          security delete-keychain build.keychain || true
