@@ -106,7 +106,7 @@ foreach ($p in 'gradlew','gradlew.bat','gradle/wrapper/gradle-wrapper.properties
 }
 Assert-RigVolt ($kotlin -match 'val doc = PdfDocument\(\)\s*try \{' -and $kotlin.Contains('finally { doc.close() }')) 'PDF cleanup'
 foreach ($source in $swift,$kotlin) {
-    Assert-RigVolt ($source.Contains($id+'.pro_unlock') -and $source.Contains('https://256btc.com/privacy/rigvolt/?lang=')) 'product and privacy URL'
+    Assert-RigVolt ($source.Contains($id+'.pro_unlock') -and $source.Contains('"https://256btc.com/privacy/"')) 'product and privacy URL'
 }
 Write-Output 'PASS BILLING-only source manifest, removal overlay, wrapper, SDKs, SKU and PDF cleanup'
 $project = Read-RigVolt "$root/ios/project.yml"
