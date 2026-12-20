@@ -1,0 +1,50 @@
+name: DuctSpec
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  DuctSpec:
+    type: application
+    platform: iOS
+    sources:
+      - path: DuctSpec
+        excludes: [Info.plist, PrivacyInfo.xcprivacy, pt.csv]
+      - path: DuctSpec/pt.csv
+        buildPhase: resources
+      - path: DuctSpec/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.ductspec
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: DuctSpec/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  DuctSpecTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: DuctSpecTests
+    dependencies:
+      - target: DuctSpec
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.ductspec.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/DuctSpec.app/DuctSpec"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  DuctSpec:
+    build:
+      targets:
+        DuctSpec: all
+    test:
+      targets:
+        - DuctSpecTests
