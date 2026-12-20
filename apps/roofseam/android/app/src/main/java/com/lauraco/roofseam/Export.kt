@@ -9,7 +9,32 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.UUID
 
-fun render(q:Revision,metric:Boolean,t:(String)->String,full:Boolean,prior:Revision?=null):Bitmap {
+internal data class QuoteLine(val label:String,val quantity:String,val price:String?)
+internal data class QuotePage(val heading:String,val lines:List<QuoteLine>,val totalLabel:String,val total:String)
+
+private fun quotePage(q:Revision,metric:Boolean,t:(String)->String,full:Boolean,prior:Revision?):QuotePage {
+    val heading=if(prior!=null) "Rev ${prior.number} -> Rev ${q.number}" else if(full) "Rev ${q.number}" else t("total")
+    val keys=if(prior!=null) (listOf("area","panels","bundles")+catalog).filter {
+        kotlin.math.abs(q.delta(prior,it))>1e-8 || q.cents(it)!=prior.cents(it)
+    } else if(full) q.keys else q.keys.take(6)
+    val lines=keys.map { k ->
+        val value=if(prior!=null) q.delta(prior,k) else q.quantities.getValue(k)
+        val price=if(full && k in catalog) usd(q.cents(k)-(prior?.cents(k) ?: 0L)) else null
+        QuoteLine(t(k),quantity(k,value,metric),price)
+    }
+    return QuotePage(heading,lines,t(if(prior==null) "total" else "diff")+" · USD",
+        usd(q.total-(prior?.total ?: 0L)))
+}
+
+internal fun quotePages(q:Revision,metric:Boolean,prior:Revision?=null,t:(String)->String) = buildList {
+    add(quotePage(q,metric,t,true,null))
+    if(prior!=null) add(quotePage(q,metric,t,true,prior))
+}
+
+fun render(q:Revision,metric:Boolean,t:(String)->String,full:Boolean,prior:Revision?=null):Bitmap =
+    renderPage(q,t,full,quotePage(q,metric,t,full,prior))
+
+private fun renderPage(q:Revision,t:(String)->String,full:Boolean,page:QuotePage):Bitmap {
     val bitmap=Bitmap.createBitmap(1080,1350,Bitmap.Config.ARGB_8888)
     val canvas=Canvas(bitmap)
     val paint=Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface=Typeface.DEFAULT_BOLD }
@@ -38,42 +63,36 @@ fun render(q:Revision,metric:Boolean,t:(String)->String,full:Boolean,prior:Revis
     },paint)
     for(i in -2..2) rect(119+18*i,65+21*kotlin.math.abs(i),3,70-21*kotlin.math.abs(i),0xffffab77.toInt())
     label("RoofSeam",205,65,55,dark,500)
-    val heading=if(prior!=null) "Rev ${prior.number} -> Rev ${q.number}" else if(full) "Rev ${q.number}" else t("total")
-    label(heading,695,75,30,red,359)
+    label(page.heading,695,75,30,red,359)
     label(q.name,66,182,46,dark,951)
     label(t(if(q.metal) "metal" else "shingles")+"   ·   "+t("waste")+" "+num(q.waste)+"%",66,260,33,blue,960)
     rect(46,344,988,756,Color.WHITE)
-    val keys=if(prior!=null) (listOf("area","panels","bundles")+catalog).filter {
-        kotlin.math.abs(q.delta(prior,it))>1e-8 || q.cents(it)!=prior.cents(it)
-    } else if(full) q.keys else q.keys.take(6)
-    val step=if(full) minOf(40,720/keys.size.coerceAtLeast(1)) else 116
+    val step=if(full) minOf(40,720/page.lines.size.coerceAtLeast(1)) else 116
     val font=if(full) 25 else 38
-    keys.forEachIndexed { i,k ->
+    page.lines.forEachIndexed { i,line ->
         val y=364+i*step
         rect(72,y+step-5,936,1,rule.toArgb())
-        label(t(k),78,y,font,dark,if(full) 436 else 530)
-        val value=if(prior!=null) q.delta(prior,k) else q.quantities.getValue(k)
-        label(quantity(k,value,metric),if(full) 523 else 618,y,font,blue,if(full) 251 else 390)
-        if(full && k in catalog) label(usd(q.cents(k)-(prior?.cents(k) ?: 0L)),781,y,font,dark,232)
+        label(line.label,78,y,font,dark,if(full) 436 else 530)
+        label(line.quantity,if(full) 523 else 618,y,font,blue,if(full) 251 else 390)
+        line.price?.let { label(it,781,y,font,dark,232) }
     }
-    label(t(if(prior==null) "total" else "diff")+" · USD",66,1140,36,dark,450)
-    label(usd(q.total-(prior?.total ?: 0L)),535,1128,54,moss.toArgb(),510)
+    label(page.totalLabel,66,1140,36,dark,450)
+    label(page.total,535,1128,54,moss.toArgb(),510)
     label(t("check"),66,1260,25,blue,960)
     return bitmap
 }
 
 fun document(q:Revision,metric:Boolean,prior:Revision?=null,t:(String)->String):ByteArray {
-    val bitmap=render(q,metric,t,true)
+    val pages=quotePages(q,metric,prior,t)
     val doc=PdfDocument()
     try {
-        fun addPage(index:Int,image:Bitmap) {
-            val page=doc.startPage(PdfDocument.PageInfo.Builder(540,675,index).create())
+        pages.forEachIndexed { index,content ->
+            val image=renderPage(q,t,true,content)
+            val page=doc.startPage(PdfDocument.PageInfo.Builder(540,675,index+1).create())
             try {
                 page.canvas.drawBitmap(image,null,Rect(0,0,540,675),null)
             } finally { doc.finishPage(page) }
         }
-        addPage(1,bitmap)
-        if(prior!=null) addPage(2,render(q,metric,t,true,prior))
         return ByteArrayOutputStream().use { out -> doc.writeTo(out); out.toByteArray() }
     } finally { doc.close() }
 }
