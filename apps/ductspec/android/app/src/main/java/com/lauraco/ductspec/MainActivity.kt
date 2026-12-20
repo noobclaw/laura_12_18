@@ -39,7 +39,7 @@ val copper = Color(0xFFF97316)
 val mint = Color(0xFF10B981)
 val soft = Color(0xFFA2B4CC)
 private val inter = FontFamily(Font(R.font.inter500,FontWeight.Medium),Font(R.font.inter700,FontWeight.Bold))
-private val theme = darkColorScheme(primary=light,background=slate,surface=panel,onSurface=Color.White)
+private val ductColorScheme = darkColorScheme(primary=light,background=slate,surface=panel,onSurface=Color.White)
 
 class MainActivity:ComponentActivity() {
     private lateinit var store:Store
@@ -63,7 +63,7 @@ class MainActivity:ComponentActivity() {
             }
         }
         setContent {
-            MaterialTheme(colorScheme=theme) {
+            MaterialTheme(colorScheme=ductColorScheme) {
                 ProvideTextStyle(TextStyle(fontFamily=inter,fontSize=15.sp,fontWeight=FontWeight.Medium,color=Color.White)) {
                     store.Dashboard()
                 }
