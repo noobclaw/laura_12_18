@@ -116,6 +116,14 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$P")" = com.lauraco.ductspec
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$P")" = "$BUILD_NUMBER"
           test "$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$P")" = false
+          python3 - "$P" <<'PY'
+          import plistlib, sys
+          with open(sys.argv[1], "rb") as f:
+              family = plistlib.load(f).get("UIDeviceFamily")
+          if family != [1]:
+              print(f"Expected UIDeviceFamily [1], got {family!r}", file=sys.stderr)
+              sys.exit(1)
+          PY
           test -f Payload/DuctSpec.app/PrivacyInfo.xcprivacy
           test -f Payload/DuctSpec.app/inter500.ttf
           test -f Payload/DuctSpec.app/inter700.ttf
