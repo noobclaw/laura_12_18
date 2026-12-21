@@ -1,0 +1,49 @@
+name: ShiftStub
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  ShiftStub:
+    type: application
+    platform: iOS
+    sources:
+      - path: ShiftStub
+        excludes: [Info.plist, PrivacyInfo.xcprivacy]
+      - path: ShiftStub/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.shiftstub
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: ShiftStub/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ShiftStubTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ShiftStubTests
+    dependencies:
+      - target: ShiftStub
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.shiftstub.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ShiftStub.app/ShiftStub"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  ShiftStub:
+    build:
+      targets:
+        ShiftStub: all
+    test:
+      targets:
+        - ShiftStubTests

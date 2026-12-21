@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">シフト</string>
+    <string name="paycheck" formatted="false">給与</string>
+    <string name="jobs" formatted="false">仕事</string>
+    <string name="hours" formatted="false">勤務時間</string>
+    <string name="gross" formatted="false">総支給額</string>
+    <string name="net" formatted="false">手取り見込</string>
+    <string name="regular" formatted="false">通常</string>
+    <string name="ot" formatted="false">残業</string>
+    <string name="night" formatted="false">夜勤手当</string>
+    <string name="breaktime" formatted="false">休憩</string>
+    <string name="recent" formatted="false">最近のシフト</string>
+    <string name="duplicate" formatted="false">前回を複製</string>
+    <string name="punchin" formatted="false">出勤</string>
+    <string name="punchout" formatted="false">退勤</string>
+    <string name="overnight" formatted="false">夜勤を追加</string>
+    <string name="nextday" formatted="false">+1日</string>
+    <string name="hrs" formatted="false">時間</string>
+    <string name="mins" formatted="false">分</string>
+    <string name="weekend" formatted="false">週末手当</string>
+    <string name="tips" formatted="false">チップ</string>
+    <string name="withheld" formatted="false">控除額</string>
+    <string name="empty" formatted="false">この期間のシフトはありません</string>
+    <string name="forecast" formatted="false">予定シフトを含める</string>
+    <string name="planned" formatted="false">予定シフト</string>
+    <string name="fourweeks" formatted="false">4週間 · 総額 / 手取り</string>
+    <string name="job" formatted="false">仕事</string>
+    <string name="shift" formatted="false">シフト</string>
+    <string name="name" formatted="false">仕事名</string>
+    <string name="date" formatted="false">日付</string>
+    <string name="start" formatted="false">開始</string>
+    <string name="end" formatted="false">終了</string>
+    <string name="pause" formatted="false">無給休憩（分）</string>
+    <string name="rate" formatted="false">時給</string>
+    <string name="threshold" formatted="false">基準時間</string>
+    <string name="flat" formatted="false">固定残業時給</string>
+    <string name="daily" formatted="false">毎日</string>
+    <string name="weekly" formatted="false">毎週</string>
+    <string name="biweekly" formatted="false">隔週</string>
+    <string name="semi" formatted="false">月2回</string>
+    <string name="monthly" formatted="false">毎月</string>
+    <string name="otrate" formatted="false">残業単価</string>
+    <string name="from" formatted="false">夜勤開始</string>
+    <string name="to" formatted="false">夜勤終了</string>
+    <string name="weekendrate" formatted="false">週末の時給加算</string>
+    <string name="recalculate" formatted="false">単価を変更すると過去のシフトも再計算されます。</string>
+    <string name="taxes" formatted="false">税金と控除</string>
+    <string name="tax" formatted="false">税率 (%)</string>
+    <string name="deduction" formatted="false">その他の控除 (%)</string>
+    <string name="save" formatted="false">保存</string>
+    <string name="delete" formatted="false">削除</string>
+    <string name="confirm" formatted="false">削除する</string>
+    <string name="done" formatted="false">完了</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">言語</string>
+    <string name="privacy" formatted="false">プライバシーポリシー</string>
+    <string name="offline" formatted="false">記録は端末に保存されます。ブラウザでプライバシーポリシーを開きます。</string>
+    <string name="currency" formatted="false">通貨</string>
+    <string name="weekstart" formatted="false">週の開始日</string>
+    <string name="period" formatted="false">給与期間</string>
+    <string name="backup" formatted="false">バックアップを保存</string>
+    <string name="restorefile" formatted="false">バックアップを復元</string>
+    <string name="replace" formatted="false">検証済みのバックアップで記録を置き換えますか？</string>
+    <string name="clear" formatted="false">サンプルを消去</string>
+    <string name="reset" formatted="false">サンプルを復元</string>
+    <string name="rateapp" formatted="false">ShiftStub を評価</string>
+    <string name="review" formatted="false">ストアでレビューしますか？</string>
+    <string name="share" formatted="false">共有</string>
+    <string name="hide" formatted="false">金額を隠す</string>
+    <string name="card" formatted="false">集計カードを共有</string>
+    <string name="pdf" formatted="false">勤務表・給与明細書 · PDF</string>
+    <string name="csv" formatted="false">全仕事と予定を書き出す · CSV</string>
+    <string name="importcsv" formatted="false">CSVを読み込む</string>
+    <string name="benefits" formatted="false">仕事数無制限、CSV入出力、PDF請求書、控除設定。買い切りで定期購入なし。</string>
+    <string name="unlock" formatted="false">Proを購入</string>
+    <string name="price" formatted="false">ストア価格を確認</string>
+    <string name="restorebuy" formatted="false">購入を復元</string>
+    <string name="forever" formatted="false">Pro永久版は有効です</string>
+    <string name="storeerror" formatted="false">ストアに接続できません。後でお試しください。</string>
+    <string name="pending" formatted="false">購入保留中</string>
+    <string name="notfound" formatted="false">購入が見つかりません</string>
+    <string name="invalid" formatted="false">入力内容またはファイル形式を確認してください。</string>
+    <string name="fileerror" formatted="false">読み書きできません。値と空き容量を確認してください。</string>
+</resources>
