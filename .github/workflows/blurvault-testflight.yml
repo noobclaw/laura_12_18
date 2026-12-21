@@ -116,6 +116,13 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$P")" = com.lauraco.blurvault
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$P")" = "$BUILD_NUMBER"
           test "$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$P")" = false
+          python3 - "$P" <<'PY'
+          import plistlib, sys
+          with open(sys.argv[1], "rb") as plist:
+              family = plistlib.load(plist).get("UIDeviceFamily")
+          if family != [1]:
+              sys.exit(f"Expected UIDeviceFamily [1], got {family!r}")
+          PY
           test -f Payload/BlurVault.app/PrivacyInfo.xcprivacy
           test -f Payload/BlurVault.app/inter500.ttf
           test -f Payload/BlurVault.app/inter700.ttf
