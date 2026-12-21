@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RentLedger</string>
+    <string name="rl_pro" formatted="false">RentLedger Pro</string>
+    <string name="rl_zelle" formatted="false">Zelle</string>
+    <string name="rl_roll" formatted="false">租金臺帳</string>
+    <string name="rl_expenses" formatted="false">支出</string>
+    <string name="rl_properties" formatted="false">房產</string>
+    <string name="rl_tax" formatted="false">稅務 PDF</string>
+    <string name="rl_settings" formatted="false">設定</string>
+    <string name="rl_share" formatted="false">分享</string>
+    <string name="rl_hide" formatted="false">隱藏地址和金額</string>
+    <string name="rl_month" formatted="false">月份</string>
+    <string name="rl_today" formatted="false">本月</string>
+    <string name="rl_offline" formatted="false">100% 離線</string>
+    <string name="rl_flow" formatted="false">現金流</string>
+    <string name="rl_noi" formatted="false">營運淨收入</string>
+    <string name="rl_vs" formatted="false">相較</string>
+    <string name="rl_property" formatted="false">房產</string>
+    <string name="rl_unit" formatted="false">單位</string>
+    <string name="rl_tenant" formatted="false">租戶</string>
+    <string name="rl_status" formatted="false">狀態</string>
+    <string name="rl_balance" formatted="false">餘額</string>
+    <string name="rl_payment" formatted="false">記錄收款</string>
+    <string name="rl_charge" formatted="false">應收項目</string>
+    <string name="rl_credit" formatted="false">可用預付</string>
+    <string name="rl_settled" formatted="false">已結清</string>
+    <string name="rl_paid" formatted="false">已付</string>
+    <string name="rl_prepaid" formatted="false">已預付</string>
+    <string name="rl_partial" formatted="false">部分支付</string>
+    <string name="rl_overdue" formatted="false">逾期</string>
+    <string name="rl_due" formatted="false">待付</string>
+    <string name="rl_rent" formatted="false">租金</string>
+    <string name="rl_water" formatted="false">水電費分攤</string>
+    <string name="rl_late" formatted="false">滯納金</string>
+    <string name="rl_opening" formatted="false">期初餘額</string>
+    <string name="rl_bank" formatted="false">銀行轉帳</string>
+    <string name="rl_check" formatted="false">支票</string>
+    <string name="rl_cash" formatted="false">現金</string>
+    <string name="rl_weekly" formatted="false">每週</string>
+    <string name="rl_fortnightly" formatted="false">每14天</string>
+    <string name="rl_monthly" formatted="false">每月</string>
+    <string name="rl_date" formatted="false">日期</string>
+    <string name="rl_amount" formatted="false">金額</string>
+    <string name="rl_expense" formatted="false">支出項目</string>
+    <string name="rl_advertising" formatted="false">廣告</string>
+    <string name="rl_insurance" formatted="false">保險</string>
+    <string name="rl_interest" formatted="false">房貸利息</string>
+    <string name="rl_repairs" formatted="false">維修</string>
+    <string name="rl_supplies" formatted="false">耗材</string>
+    <string name="rl_taxes" formatted="false">房產稅</string>
+    <string name="rl_utilities" formatted="false">水電瓦斯</string>
+    <string name="rl_management" formatted="false">管理費</string>
+    <string name="rl_other" formatted="false">其他</string>
+    <string name="rl_hoa" formatted="false">管委會費</string>
+    <string name="rl_total" formatted="false">合計</string>
+    <string name="rl_net" formatted="false">租賃淨收入</string>
+    <string name="rl_income" formatted="false">已收租金</string>
+    <string name="rl_deduct" formatted="false">可扣稅</string>
+    <string name="rl_nontax" formatted="false">不計稅</string>
+    <string name="rl_note" formatted="false">商家或備註</string>
+    <string name="rl_recurring" formatted="false">每月重複</string>
+    <string name="rl_post" formatted="false">登記本月固定支出</string>
+    <string name="rl_postrent" formatted="false">登記應收租金</string>
+    <string name="rl_add" formatted="false">新增單位</string>
+    <string name="rl_edit" formatted="false">編輯單位</string>
+    <string name="rl_ledger" formatted="false">明細帳</string>
+    <string name="rl_owner" formatted="false">房產持有比例 %</string>
+    <string name="rl_start" formatted="false">首次租金到期日</string>
+    <string name="rl_lease" formatted="false">租約到期</string>
+    <string name="rl_safety" formatted="false">瓦斯或安全證書到期</string>
+    <string name="rl_soon" formatted="false">30天內</string>
+    <string name="rl_auto" formatted="false">最早優先</string>
+    <string name="rl_priority" formatted="false">優先支付此項，再按時間順序抵扣</string>
+    <string name="rl_save" formatted="false">儲存</string>
+    <string name="rl_statement" formatted="false">租戶對帳單 PDF</string>
+    <string name="rl_annual" formatted="false">年度稅務彙總 PDF</string>
+    <string name="rl_language" formatted="false">語言</string>
+    <string name="rl_format" formatted="false">日期格式</string>
+    <string name="rl_currency" formatted="false">貨幣</string>
+    <string name="rl_privacy" formatted="false">隱私權政策</string>
+    <string name="rl_lock" formatted="false">應用程式鎖</string>
+    <string name="rl_face" formatted="false">解鎖本機租金臺帳。</string>
+    <string name="rl_locked" formatted="false">已鎖定，請稍後再試。</string>
+    <string name="rl_pin" formatted="false">輸入4位 PIN</string>
+    <string name="rl_setpin" formatted="false">設定4位 PIN</string>
+    <string name="rl_unlock" formatted="false">解鎖</string>
+    <string name="rl_csv" formatted="false">匯出完整臺帳 CSV</string>
+    <string name="rl_backup" formatted="false">可攜式備份</string>
+    <string name="rl_recover" formatted="false">驗證並還原備份</string>
+    <string name="rl_import" formatted="false">匯入 CSV</string>
+    <string name="rl_preview" formatted="false">匯入預覽</string>
+    <string name="rl_replace" formatted="false">儲存將以此已驗證備份取代所有現有記錄。</string>
+    <string name="rl_clear" formatted="false">清除示範單位及其記錄</string>
+    <string name="rl_reset" formatted="false">重設示範房產</string>
+    <string name="rl_demoonly" formatted="false">僅空白或純示範臺帳可重設。</string>
+    <string name="rl_photo" formatted="false">掃描並附加收據</string>
+    <string name="rl_sample" formatted="false">掃描範例收據</string>
+    <string name="rl_manual" formatted="false">請核對收據並輸入總額。</string>
+    <string name="rl_about" formatted="false">關於 RentLedger</string>
+    <string name="rl_rate" formatted="false">評價 RentLedger</string>
+    <string name="rl_review" formatted="false">願意在商店分享使用體驗嗎？</string>
+    <string name="rl_price" formatted="false">查看商店價格</string>
+    <string name="rl_restore" formatted="false">恢復購買</string>
+    <string name="rl_forever" formatted="false">已解鎖終身專業版</string>
+    <string name="rl_storeerror" formatted="false">商店無法使用，請稍後再試。</string>
+    <string name="rl_notfound" formatted="false">找不到購買記錄</string>
+    <string name="rl_pending" formatted="false">購買待處理</string>
+    <string name="rl_fileerror" formatted="false">無法讀取或儲存檔案。</string>
+    <string name="rl_invalid" formatted="false">請檢查金額、日期及必填欄位。</string>
+    <string name="rl_free" formatted="false">永久免費 · 2個單位、明細帳、固定支出、收據辨識、備份及無限次 CSV 匯出。</string>
+    <string name="rl_benefits" formatted="false">一次購買終身使用 · 無限房產與單位、批次匯入 CSV、共有人分攤、租戶對帳單和年度 Schedule E PDF。</string>
+    <string name="rl_pitch" formatted="false">100% 離線房東記帳 — 記錄 Zelle、轉帳或支票，不用登入銀行，無月費，不會自動寄信給租戶。</string>
+    <string name="rl_notice" formatted="false">記錄與收據僅存於本機，除非您匯出。完整政策會在瀏覽器開啟。</string>
+</resources>

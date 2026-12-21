@@ -1,0 +1,8 @@
+**/build/
+**/.gradle/
+**/local.properties
+**/key.properties
+*.jks
+*.xcodeproj/
+*.xcresult/
+.DS_Store

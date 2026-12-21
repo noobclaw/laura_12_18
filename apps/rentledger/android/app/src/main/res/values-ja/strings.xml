@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RentLedger</string>
+    <string name="rl_pro" formatted="false">RentLedger Pro</string>
+    <string name="rl_zelle" formatted="false">Zelle</string>
+    <string name="rl_roll" formatted="false">家賃台帳</string>
+    <string name="rl_expenses" formatted="false">経費</string>
+    <string name="rl_properties" formatted="false">物件</string>
+    <string name="rl_tax" formatted="false">税務 PDF</string>
+    <string name="rl_settings" formatted="false">設定</string>
+    <string name="rl_share" formatted="false">共有</string>
+    <string name="rl_hide" formatted="false">住所と金額を隠す</string>
+    <string name="rl_month" formatted="false">月</string>
+    <string name="rl_today" formatted="false">今月</string>
+    <string name="rl_offline" formatted="false">100% オフライン</string>
+    <string name="rl_flow" formatted="false">キャッシュフロー</string>
+    <string name="rl_noi" formatted="false">純営業収益</string>
+    <string name="rl_vs" formatted="false">対</string>
+    <string name="rl_property" formatted="false">物件</string>
+    <string name="rl_unit" formatted="false">部屋</string>
+    <string name="rl_tenant" formatted="false">入居者</string>
+    <string name="rl_status" formatted="false">状態</string>
+    <string name="rl_balance" formatted="false">残高</string>
+    <string name="rl_payment" formatted="false">入金記録</string>
+    <string name="rl_charge" formatted="false">請求</string>
+    <string name="rl_credit" formatted="false">預り金</string>
+    <string name="rl_settled" formatted="false">精算済</string>
+    <string name="rl_paid" formatted="false">支払済</string>
+    <string name="rl_prepaid" formatted="false">前払</string>
+    <string name="rl_partial" formatted="false">一部入金</string>
+    <string name="rl_overdue" formatted="false">期限超過</string>
+    <string name="rl_due" formatted="false">未払い</string>
+    <string name="rl_rent" formatted="false">家賃</string>
+    <string name="rl_water" formatted="false">水道光熱費の分担</string>
+    <string name="rl_late" formatted="false">延滞料</string>
+    <string name="rl_opening" formatted="false">開始残高</string>
+    <string name="rl_bank" formatted="false">銀行振込</string>
+    <string name="rl_check" formatted="false">小切手</string>
+    <string name="rl_cash" formatted="false">現金</string>
+    <string name="rl_weekly" formatted="false">毎週</string>
+    <string name="rl_fortnightly" formatted="false">14日ごと</string>
+    <string name="rl_monthly" formatted="false">毎月</string>
+    <string name="rl_date" formatted="false">日付</string>
+    <string name="rl_amount" formatted="false">金額</string>
+    <string name="rl_expense" formatted="false">経費登録</string>
+    <string name="rl_advertising" formatted="false">広告費</string>
+    <string name="rl_insurance" formatted="false">保険料</string>
+    <string name="rl_interest" formatted="false">ローン利息</string>
+    <string name="rl_repairs" formatted="false">修繕費</string>
+    <string name="rl_supplies" formatted="false">消耗品</string>
+    <string name="rl_taxes" formatted="false">固定資産税</string>
+    <string name="rl_utilities" formatted="false">水道光熱費</string>
+    <string name="rl_management" formatted="false">管理費</string>
+    <string name="rl_other" formatted="false">その他</string>
+    <string name="rl_hoa" formatted="false">管理組合費</string>
+    <string name="rl_total" formatted="false">合計</string>
+    <string name="rl_net" formatted="false">賃貸純収入</string>
+    <string name="rl_income" formatted="false">家賃収入</string>
+    <string name="rl_deduct" formatted="false">控除対象</string>
+    <string name="rl_nontax" formatted="false">課税対象外</string>
+    <string name="rl_note" formatted="false">取引先・メモ</string>
+    <string name="rl_recurring" formatted="false">毎月繰り返す</string>
+    <string name="rl_post" formatted="false">今月の定期経費を計上</string>
+    <string name="rl_postrent" formatted="false">家賃請求を計上</string>
+    <string name="rl_add" formatted="false">部屋を追加</string>
+    <string name="rl_edit" formatted="false">部屋の編集</string>
+    <string name="rl_ledger" formatted="false">明細台帳</string>
+    <string name="rl_owner" formatted="false">持分比率 %</string>
+    <string name="rl_start" formatted="false">初回支払日</string>
+    <string name="rl_lease" formatted="false">契約満了</string>
+    <string name="rl_safety" formatted="false">ガス・安全証明期限</string>
+    <string name="rl_soon" formatted="false">30日以内</string>
+    <string name="rl_auto" formatted="false">古い順</string>
+    <string name="rl_priority" formatted="false">この請求を優先し残りは古い順に充当</string>
+    <string name="rl_save" formatted="false">保存</string>
+    <string name="rl_statement" formatted="false">入居者明細 PDF</string>
+    <string name="rl_annual" formatted="false">年間税務資料 PDF</string>
+    <string name="rl_language" formatted="false">言語</string>
+    <string name="rl_format" formatted="false">日付形式</string>
+    <string name="rl_currency" formatted="false">通貨</string>
+    <string name="rl_privacy" formatted="false">プライバシーポリシー</string>
+    <string name="rl_lock" formatted="false">アプリロック</string>
+    <string name="rl_face" formatted="false">端末の家賃台帳を開きます。</string>
+    <string name="rl_locked" formatted="false">ロック中です。後で再試行してください。</string>
+    <string name="rl_pin" formatted="false">4桁のPINを入力</string>
+    <string name="rl_setpin" formatted="false">4桁のPINを設定</string>
+    <string name="rl_unlock" formatted="false">ロック解除</string>
+    <string name="rl_csv" formatted="false">全台帳をCSV出力</string>
+    <string name="rl_backup" formatted="false">バックアップ作成</string>
+    <string name="rl_recover" formatted="false">検証して復元</string>
+    <string name="rl_import" formatted="false">CSV取込</string>
+    <string name="rl_preview" formatted="false">取込プレビュー</string>
+    <string name="rl_replace" formatted="false">保存すると全データを検証済みバックアップで置換します。</string>
+    <string name="rl_clear" formatted="false">デモ物件と関連記録を削除</string>
+    <string name="rl_reset" formatted="false">デモを初期化</string>
+    <string name="rl_demoonly" formatted="false">空またはデモ専用の台帳で実行してください。</string>
+    <string name="rl_photo" formatted="false">領収書を読取・添付</string>
+    <string name="rl_sample" formatted="false">サンプルを読取</string>
+    <string name="rl_manual" formatted="false">領収書を確認し合計を入力してください。</string>
+    <string name="rl_about" formatted="false">RentLedgerについて</string>
+    <string name="rl_rate" formatted="false">RentLedgerを評価</string>
+    <string name="rl_review" formatted="false">ストアで感想を共有しますか？</string>
+    <string name="rl_price" formatted="false">ストア価格を確認</string>
+    <string name="rl_restore" formatted="false">購入を復元</string>
+    <string name="rl_forever" formatted="false">永久版Pro有効</string>
+    <string name="rl_storeerror" formatted="false">ストアに接続できません。後で再試行してください。</string>
+    <string name="rl_notfound" formatted="false">購入履歴なし</string>
+    <string name="rl_pending" formatted="false">購入保留中</string>
+    <string name="rl_fileerror" formatted="false">ファイルを読込または保存できません。</string>
+    <string name="rl_invalid" formatted="false">金額・日付・必須項目を確認してください。</string>
+    <string name="rl_free" formatted="false">永久無料 · 2部屋、明細、定期経費、領収書OCR、バックアップ、無制限CSV出力。</string>
+    <string name="rl_benefits" formatted="false">買い切り · 物件と部屋は無制限、CSV一括取込、共有者配分、入居者明細と年間Schedule EのPDF。</string>
+    <string name="rl_pitch" formatted="false">100% オフラインの賃貸会計。Zelle・振込・小切手を記録。銀行ログイン、月額料金、入居者への自動メールはありません。</string>
+    <string name="rl_notice" formatted="false">記録と領収書は出力するまで端末内だけに保存されます。全文はブラウザで開きます。</string>
+</resources>
