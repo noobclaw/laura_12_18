@@ -55,7 +55,6 @@ dependencies {
     implementation("androidx.fragment:fragment-ktx:1.8.6")
     implementation("androidx.browser:browser:1.8.0")
     implementation("com.google.android.play:review:2.0.2")
-    testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("com.google.zxing:core:3.5.3")
 
     testImplementation("junit:junit:4.13.2")
