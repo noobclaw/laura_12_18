@@ -5,7 +5,7 @@ ShiftStub stores the timecard locally. The iPhone project requires XcodeGen and 
 ## Running and checking
 
 - In `ios`, run `xcodegen generate`, open `ShiftStub.xcodeproj`, choose the ShiftStub scheme and run on an iPhone. Use Product → Test for XCTest.
-- In `android`, run `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:bundleRelease`. The PDF test uses Robolectric native graphics on the JVM.
+- In `android`, run `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:bundleRelease`. The JVM test serializes the shared report layout with a test-only Kotlin PDF writer. Android exports use `PdfDocument`.
 - Run `powershell -NoProfile -ExecutionPolicy Bypass -File apps/shiftstub/Audit.ps1` from the repository root for source and asset checks.
 - CI runs on `noobclaw/laura_12_18` branch `app/shiftstub`. Set the Android upload secrets named in the signing step. The release AAB stays in Actions artifacts.
 - Configure the one-time product `com.lauraco.shiftstub.pro_unlock` for both stores. TestFlight runs only by manual dispatch on the same branch. It uses the ASC API key, Apple team and P12 secrets in the workflow. Disable the upload input to verify an archive without submitting it.

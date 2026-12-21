@@ -15,7 +15,7 @@ function Assert-ShiftStub($condition, [string]$message) {
 }
 function Get-ShiftPath([string]$name) {
     $p = Join-Path $root $name
-    Assert-ShiftStub ([IO.File]::Exists($p) -and (Get-Item -LiteralPath $p).Length -gt 0) "Missing or empty $name"
+    Assert-ShiftStub ([IO.File]::Exists($p) -and ([IO.FileInfo]::new($p)).Length -gt 0) "Missing or empty $name"
     [void]$checked.Add($name)
     return $p
 }
