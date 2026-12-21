@@ -116,6 +116,15 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$P")" = com.lauraco.roofseam
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$P")" = "$BUILD_NUMBER"
           test "$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$P")" = false
+          python3 - "$P" <<'PY'
+          import plistlib
+          import sys
+
+          with open(sys.argv[1], "rb") as plist:
+              family = plistlib.load(plist).get("UIDeviceFamily")
+          if family != [1]:
+              sys.exit(f"Expected UIDeviceFamily [1], got {family!r}")
+          PY
           test -f Payload/RoofSeam.app/PrivacyInfo.xcprivacy
           test -f Payload/RoofSeam.app/inter500.ttf
           test -f Payload/RoofSeam.app/inter700.ttf
