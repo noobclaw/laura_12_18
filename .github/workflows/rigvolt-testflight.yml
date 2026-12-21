@@ -112,6 +112,7 @@ jobs:
           IPA=$(ls build/ipa/*.ipa | head -1)
           mkdir -p build/check && cd build/check && unzip -q "../../$IPA"
           P=Payload/RigVolt.app/Info.plist
+          python3 -c 'import plistlib, sys; P = sys.argv[1]; sys.exit(0 if plistlib.load(open(P, "rb")).get("UIDeviceFamily") == [1] else "Expected UIDeviceFamily == [1] (iPhone only)")' "$P"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$P")" = com.lauraco.rigvolt
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$P")" = "$BUILD_NUMBER"
           test "$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$P")" = false
