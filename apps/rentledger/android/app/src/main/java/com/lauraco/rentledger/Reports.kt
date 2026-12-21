@@ -134,48 +134,69 @@ fun Book.annual(year:String,t:(String)->String,owners:Boolean) = buildList<List<
             if(e.deductible) e.note else t("nonTax")+" "+e.note))
     }
 }
+// Keep wrapping and pagination independent of the platform's font metrics and canvas.
+internal fun layoutPdf(
+    rows:List<List<String>>,
+    fit:(String,Int,Float)->Int,
+    startPage:(Int,String)->Unit,
+    drawText:(String,Float,Float)->Unit,
+    drawRule:(Float)->Unit
+) {
+    var count=0
+    var y=612f
+    for(row in rows) {
+        val width=728f/row.size
+        val lines=row.map { cell ->
+            cell.split('\n').flatMap { part ->
+                buildList {
+                    var at=0
+                    do {
+                        val length=fit(part,at,width-10).coerceAtLeast(1)
+                        val end=minOf(at+length,part.length)
+                        add(part.substring(at,end))
+                        at=end
+                    } while(at<part.length)
+                }
+            }
+        }
+        repeat(lines.maxOf { it.size }) { i ->
+            if(y>560) {
+                count++
+                startPage(count,"RentLedger   /   "+rows.first().first()+"     ·     "+count)
+                y=74f
+            }
+            lines.forEachIndexed { j,col ->
+                col.getOrNull(i)?.let { drawText(it,32+j*width,y) }
+            }
+            y+=16
+        }
+        y+=5
+        drawRule(y-12)
+    }
+}
+
 fun pdf(rows:List<List<String>>):ByteArray {
     val doc=PdfDocument()
     try {
         val ink=Paint(Paint.ANTI_ALIAS_FLAG).apply { color=0xff102f23.toInt(); textSize=11f }
         val heading=Paint(ink).apply { textSize=17f; isFakeBoldText=true }
         var page:PdfDocument.Page?=null
-        var count=0
-        var y=612f
         try {
-            for(row in rows) {
-                val width=728f/row.size
-                val lines=row.map { cell ->
-                    cell.split('\n').flatMap { part ->
-                        buildList {
-                            var at=0
-                            do {
-                                val fit=ink.breakText(part,at,part.length,true,width-10,null).coerceAtLeast(1)
-                                val end=minOf(at+fit,part.length)
-                                add(part.substring(at,end))
-                                at=end
-                            } while(at<part.length)
-                        }
-                    }
+            layoutPdf(rows,
+                fit={ text,at,width -> ink.breakText(text,at,text.length,true,width,null) },
+                startPage={ number,title ->
+                    page?.let(doc::finishPage)
+                    page=null
+                    page=doc.startPage(PdfDocument.PageInfo.Builder(792,612,number).create())
+                    page!!.canvas.drawText(title,32f,41f,heading)
+                },
+                drawText={ text,x,y -> page!!.canvas.drawText(text,x,y,ink) },
+                drawRule={ y ->
+                    ink.alpha=40
+                    page!!.canvas.drawLine(32f,y,760f,y,ink)
+                    ink.alpha=255
                 }
-                repeat(lines.maxOf { it.size }) { i ->
-                    if(y>560) {
-                        page?.let(doc::finishPage)
-                        page=null
-                        page=doc.startPage(PdfDocument.PageInfo.Builder(792,612,++count).create())
-                        page!!.canvas.drawText("RentLedger   /   "+rows.first().first()+"     ·     "+count,32f,41f,heading)
-                        y=74f
-                    }
-                    lines.forEachIndexed { j,col ->
-                        col.getOrNull(i)?.let { page!!.canvas.drawText(it,32+j*width,y,ink) }
-                    }
-                    y+=16
-                }
-                y+=5
-                ink.alpha=40
-                page!!.canvas.drawLine(32f,y-12,760f,y-12,ink)
-                ink.alpha=255
-            }
+            )
         } finally { page?.let(doc::finishPage) }
         return ByteArrayOutputStream().also { doc.writeTo(it) }.toByteArray()
     } finally { doc.close() }

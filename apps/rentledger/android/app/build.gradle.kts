@@ -36,7 +36,6 @@ android {
     }
     listOf("debug","release").forEach { sourceSets[it].manifest.srcFile("src/permissions.xml") }
     buildFeatures { compose = true }
-    testOptions { unitTests.isIncludeAndroidResources = true }
     // Every in-app language must be available on the first offline launch.
     bundle { language { enableSplit = false } }
     kotlinOptions { jvmTarget = "17" }
@@ -62,6 +61,5 @@ dependencies {
     implementation("com.google.mlkit:text-recognition-chinese:16.0.1")
     implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
     implementation("com.google.mlkit:text-recognition-korean:16.0.1")
-    testImplementation("org.robolectric:robolectric:4.14.1")
     testImplementation("junit:junit:4.13.2")
 }

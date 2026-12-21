@@ -7,7 +7,7 @@ extension Color {
     init(hex:Int) { self.init(red:Double(hex>>16)/255,green:Double((hex>>8)&255)/255,blue:Double(hex&255)/255) }
 }
 let forest = Color(hex:0x0D1512), surface = Color(hex:0x14211C), raised = Color(hex:0x1B2D26)
-let border = Color(hex:0x273E35), ink = Color(hex:0xF0F6F3), muted = Color(hex:0x8EA89E)
+let strokeLine = Color(hex:0x273E35), ink = Color(hex:0xF0F6F3), muted = Color(hex:0x8EA89E)
 let mint = Color(hex:0x10B981), gold = Color(hex:0xD9A441), red = Color(hex:0xEF4444)
 func tone(_ status:String) -> Color {
     switch status {
@@ -20,7 +20,7 @@ func tone(_ status:String) -> Color {
 extension View {
     func panel() -> some View {
         padding(15).background(surface,in:RoundedRectangle(cornerRadius:18))
-            .overlay(RoundedRectangle(cornerRadius:18).stroke(border))
+            .overlay(RoundedRectangle(cornerRadius:18).stroke(strokeLine))
     }
     func pill(_ color:Color) -> some View {
         font(.system(size:12,weight:.semibold)).foregroundStyle(color).padding(.horizontal,9).padding(.vertical,6)
@@ -164,7 +164,7 @@ struct ChartPanel:View {
                     var path = Path()
                     path.move(to:CGPoint(x:36,y:y(n)))
                     path.addLine(to:CGPoint(x:size.width,y:y(n)))
-                    ctx.stroke(path,with:.color(border),style:StrokeStyle(lineWidth:1,dash:[3,3]))
+                    ctx.stroke(path,with:.color(strokeLine),style:StrokeStyle(lineWidth:1,dash:[3,3]))
                 }
                 for i in 0..<6 {
                     let x = 35 + w*(CGFloat(i)+0.5)

@@ -5,7 +5,7 @@ The iPhone and Android apps use the identifier `com.lauraco.rentledger`. Both us
 ## Run and verify
 
 - On macOS with Xcode and XcodeGen, run `cd apps/rentledger/ios && xcodegen generate`. Open `RentLedger.xcodeproj`, select an iPhone simulator and run the RentLedger scheme. Use Product → Test for XCTest.
-- With JDK 17 and Android SDK 36, run `cd apps/rentledger/android` and `bash gradlew :app:assembleDebug :app:bundleRelease :app:testDebugUnitTest :app:lintDebug`. On Windows use `gradlew.bat`. Robolectric runs the native PDF tests without an emulator.
+- With JDK 17 and Android SDK 36, run `cd apps/rentledger/android` and `bash gradlew :app:assembleDebug :app:bundleRelease :app:testDebugUnitTest :app:lintDebug`. On Windows use `gradlew.bat`. JUnit tests the shared report layout with a JVM PDF writer. Android exports use the native `PdfDocument`.
 - Run `pwsh -File apps/rentledger/self-check.ps1` for source, asset, translation and workflow checks. The packaged permission and device-family checks require built artifacts.
 - CI targets `noobclaw/laura_12_18` on `app/rentledger`. AAB signing uses the repository secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. The workflow produces an artifact and does not publish to Play.
 - The separate manual TestFlight workflow uses `ASC_API_KEY_P8`, `ASC_API_KEY_ID`, `ASC_API_ISSUER_ID`, `APPLE_TEAM_ID`, `IOS_DEV_CERT_P12` and `IOS_CERT_PASSWORD`. Leave upload unchecked for an archive and package validation run without submitting to TestFlight.

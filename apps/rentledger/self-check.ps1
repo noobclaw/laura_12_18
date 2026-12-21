@@ -21,7 +21,7 @@ function Confirm-LedgerFile([string] $path) {
 Assert-Ledger (!(Test-Path -LiteralPath "$root/brand_icon_1024.png")) 'staged icon still present'
 foreach ($path in @(
     "$base/Inter-LICENSE.txt","$base/example.rlbackup","$base/ios/project.yml","$ios/Info.plist","$ios/PrivacyInfo.xcprivacy",
-    "$base/ios/RentLedgerTests/RentLedgerTests.swift","$tests/LedgerTest.kt","$tests/PdfTest.kt",
+    "$base/ios/RentLedgerTests/RentLedgerTests.swift","$tests/LedgerTest.kt","$tests/PdfTest.kt","$tests/JvmPdf.kt",
     "$android/gradlew","$android/gradlew.bat","$android/gradle.properties","$android/settings.gradle.kts",
     "$android/gradle/wrapper/gradle-wrapper.properties","$android/gradle/wrapper/gradle-wrapper.jar",
     "$android/app/build.gradle.kts","$android/app/src/permissions.xml","$src/AndroidManifest.xml",
@@ -99,17 +99,22 @@ foreach($code in @($swift,$kotlin)) {
     Assert-Ledger ($code -notmatch 'URLSession|java\.net\.|NWConnection|HttpClient|OkHttpClient|TODO|FIXME|ductspec') 'network API or unfinished code'
 }
 Assert-Ledger ($swift -cnotmatch '\bbadge\s*\(' -and $swift.Contains('displayPrice') -and $swift.Contains('UIGraphicsPDFRenderer') -and $swift.Contains('VNRecognizeTextRequest')) 'iOS code'
+Assert-Ledger ($swift -cnotmatch '(?m)^(?:let|var|func)\s+(?:badge|border|background|padding|offset)\b' -and $swift -cnotmatch '(?<!\.)\bborder\b') 'SwiftUI name collision'
 Assert-Ledger ($kotlin -notmatch 'PdfDocument\(\)\s*\.use' -and $kotlin.Contains('finally { doc.close() }') -and $kotlin.Contains('formattedPrice') -and $kotlin.Contains('PickVisualMedia')) 'Android code'
 $gradle = Read-LedgerText "$android/app/build.gradle.kts"
 foreach ($token in @('compileSdk = 36','targetSdk = 36','minSdk = 26','2.1.20','8.9.2','androidx.fragment:fragment-ktx:1.8.6','applicationId = "com.lauraco.rentledger"','src/permissions.xml')) {
     Assert-Ledger ($gradle.Contains($token)) $token
 }
 $manifest = [xml](Read-LedgerText "$src/AndroidManifest.xml")
-$grants = @($manifest.SelectNodes('/manifest/uses-permission'))
+$grants = @($manifest.SelectNodes('/manifest/*[starts-with(name(),"uses-permission")]'))
 Assert-Ledger ($grants.Count -eq 1 -and $grants[0].GetAttribute('android:name') -eq 'com.android.vending.BILLING') 'source permission list'
 $overlay = [xml](Read-LedgerText "$android/app/src/permissions.xml")
-foreach ($perm in @('INTERNET','ACCESS_NETWORK_STATE','DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION')) {
-    Assert-Ledger (@($overlay.SelectNodes('/manifest/uses-permission') | Where-Object {$_.GetAttribute('android:name').EndsWith($perm) -and $_.GetAttribute('tools:node') -eq 'remove'}).Count -eq 1) $perm
+$removals = @($overlay.SelectNodes('/manifest/*[starts-with(name(),"uses-permission")]'))
+Assert-Ledger (@($removals | Where-Object {$_.GetAttribute('tools:node') -cne 'remove'}).Count -eq 0) 'permission overlay adds grants'
+foreach ($perm in @('android.permission.INTERNET','android.permission.ACCESS_NETWORK_STATE',
+    '${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION','android.permission.WAKE_LOCK',
+    'android.permission.FOREGROUND_SERVICE','com.google.android.gms.permission.AD_ID')) {
+    Assert-Ledger (@($removals | Where-Object {$_.LocalName -ceq 'uses-permission' -and $_.GetAttribute('android:name') -ceq $perm}).Count -eq 1) $perm
 }
 $backup = Read-LedgerText "$base/example.rlbackup" | ConvertFrom-Json
 $data = [Convert]::FromBase64String($backup.payload)
