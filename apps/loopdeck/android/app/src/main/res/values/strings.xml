@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">Library</string>
+    <string name="local" formatted="false">Local files</string>
+    <string name="guardrail" formatted="false">Local Audio Files, Voice Memos &amp; Camera Roll Videos — No Streaming DRM</string>
+    <string name="demos" formatted="false">Practice demos</string>
+    <string name="slots" formatted="false">Three free slots · Delete a track to swap it anytime. Playback has no time limit.</string>
+    <string name="files" formatted="false">Import file</string>
+    <string name="photos" formatted="false">Camera roll</string>
+    <string name="video" formatted="false">Video</string>
+    <string name="audio" formatted="false">Audio</string>
+    <string name="mirror" formatted="false">Mirror</string>
+    <string name="expand" formatted="false">Full screen</string>
+    <string name="loop" formatted="false">Loop</string>
+    <string name="play" formatted="false">Play</string>
+    <string name="pause" formatted="false">Pause</string>
+    <string name="tempo" formatted="false">Tempo</string>
+    <string name="pitch" formatted="false">Pitch</string>
+    <string name="fine" formatted="false">Fine tune</string>
+    <string name="saved" formatted="false">Saved loops</string>
+    <string name="save" formatted="false">Save</string>
+    <string name="intro" formatted="false">Intro</string>
+    <string name="riff" formatted="false">Main riff</string>
+    <string name="solo" formatted="false">Solo</string>
+    <string name="delete" formatted="false">Delete</string>
+    <string name="undo" formatted="false">Undo</string>
+    <string name="trainer" formatted="false">Speed trainer</string>
+    <string name="interval" formatted="false">+{s}% every {n} loops</string>
+    <string name="start" formatted="false">Start</string>
+    <string name="target" formatted="false">Target</string>
+    <string name="step" formatted="false">Increase</string>
+    <string name="stop" formatted="false">Stop</string>
+    <string name="eq" formatted="false">Focus EQ</string>
+    <string name="bass" formatted="false">Bass</string>
+    <string name="mid" formatted="false">Vocal / Mid</string>
+    <string name="treble" formatted="false">Treble</string>
+    <string name="share" formatted="false">Share</string>
+    <string name="card" formatted="false">Practice progress</string>
+    <string name="packout" formatted="false">Share markers</string>
+    <string name="packin" formatted="false">Merge markers</string>
+    <string name="wav" formatted="false">Export audio</string>
+    <string name="settings" formatted="false">Settings</string>
+    <string name="language" formatted="false">Language</string>
+    <string name="privacy" formatted="false">Privacy Policy</string>
+    <string name="notice" formatted="false">Your media and loops stay on this device. Open the full privacy policy in a browser.</string>
+    <string name="rate" formatted="false">Rate LoopDeck</string>
+    <string name="review" formatted="false">Would you like to review LoopDeck?</string>
+    <string name="cancel" formatted="false">Cancel</string>
+    <string name="done" formatted="false">Done</string>
+    <string name="forever" formatted="false">Lifetime access</string>
+    <string name="benefits" formatted="false">One purchase for unlimited tracks and saved loops, speed training, Focus EQ, marker packs and offline WAV export.</string>
+    <string name="unlock" formatted="false">Unlock Pro</string>
+    <string name="restore" formatted="false">Restore purchases</string>
+    <string name="storeerror" formatted="false">Store unavailable. Try again.</string>
+    <string name="pending" formatted="false">Purchase pending</string>
+    <string name="notfound" formatted="false">No purchase found</string>
+    <string name="fileerror" formatted="false">Could not process this file or audio setting.</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

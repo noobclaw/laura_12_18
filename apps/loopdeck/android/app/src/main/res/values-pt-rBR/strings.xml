@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">Biblioteca</string>
+    <string name="local" formatted="false">Arquivos locais</string>
+    <string name="guardrail" formatted="false">Áudio local, gravações de voz e vídeos da galeria · sem streaming com DRM</string>
+    <string name="demos" formatted="false">Demonstrações</string>
+    <string name="slots" formatted="false">Três vagas grátis · Exclua uma faixa para trocá-la. Reprodução sem limite de tempo.</string>
+    <string name="files" formatted="false">Importar arquivo</string>
+    <string name="photos" formatted="false">Galeria</string>
+    <string name="video" formatted="false">Vídeo</string>
+    <string name="audio" formatted="false">Áudio</string>
+    <string name="mirror" formatted="false">Espelhar</string>
+    <string name="expand" formatted="false">Tela cheia</string>
+    <string name="loop" formatted="false">Loop</string>
+    <string name="play" formatted="false">Reproduzir</string>
+    <string name="pause" formatted="false">Pausar</string>
+    <string name="tempo" formatted="false">Andamento</string>
+    <string name="pitch" formatted="false">Tom</string>
+    <string name="fine" formatted="false">Ajuste fino</string>
+    <string name="saved" formatted="false">Loops salvos</string>
+    <string name="save" formatted="false">Salvar</string>
+    <string name="intro" formatted="false">Introdução</string>
+    <string name="riff" formatted="false">Riff principal</string>
+    <string name="solo" formatted="false">Solo</string>
+    <string name="delete" formatted="false">Excluir</string>
+    <string name="undo" formatted="false">Desfazer</string>
+    <string name="trainer" formatted="false">Treino de velocidade</string>
+    <string name="interval" formatted="false">+{s}% a cada {n} loops</string>
+    <string name="start" formatted="false">Início</string>
+    <string name="target" formatted="false">Meta</string>
+    <string name="step" formatted="false">Aumento</string>
+    <string name="stop" formatted="false">Parar</string>
+    <string name="eq" formatted="false">Equalizador</string>
+    <string name="bass" formatted="false">Graves</string>
+    <string name="mid" formatted="false">Voz / Médios</string>
+    <string name="treble" formatted="false">Agudos</string>
+    <string name="share" formatted="false">Compartilhar</string>
+    <string name="card" formatted="false">Progresso do treino</string>
+    <string name="packout" formatted="false">Compartilhar marcadores</string>
+    <string name="packin" formatted="false">Mesclar marcadores</string>
+    <string name="wav" formatted="false">Exportar áudio</string>
+    <string name="settings" formatted="false">Configurações</string>
+    <string name="language" formatted="false">Idioma</string>
+    <string name="privacy" formatted="false">Política de privacidade</string>
+    <string name="notice" formatted="false">Os arquivos e loops ficam no dispositivo. Abra a política completa no navegador.</string>
+    <string name="rate" formatted="false">Avaliar LoopDeck</string>
+    <string name="review" formatted="false">Quer avaliar o LoopDeck?</string>
+    <string name="cancel" formatted="false">Cancelar</string>
+    <string name="done" formatted="false">Concluído</string>
+    <string name="forever" formatted="false">Acesso vitalício</string>
+    <string name="benefits" formatted="false">Compra única para faixas e loops ilimitados, treino, equalizador, pacotes de marcadores e exportação WAV offline.</string>
+    <string name="unlock" formatted="false">Desbloquear Pro</string>
+    <string name="restore" formatted="false">Restaurar compras</string>
+    <string name="storeerror" formatted="false">Loja indisponível. Tente novamente.</string>
+    <string name="pending" formatted="false">Compra pendente</string>
+    <string name="notfound" formatted="false">Nenhuma compra encontrada</string>
+    <string name="fileerror" formatted="false">Não foi possível processar o arquivo ou ajuste de áudio.</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

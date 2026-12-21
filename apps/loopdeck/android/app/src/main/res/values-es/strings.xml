@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">Biblioteca</string>
+    <string name="local" formatted="false">Archivos locales</string>
+    <string name="guardrail" formatted="false">Audio local, notas de voz y vídeos de la galería · sin streaming con DRM</string>
+    <string name="demos" formatted="false">Demos de práctica</string>
+    <string name="slots" formatted="false">Tres espacios gratis · Borra una pista para cambiarla. Reproducción sin límite de tiempo.</string>
+    <string name="files" formatted="false">Importar archivo</string>
+    <string name="photos" formatted="false">Galería</string>
+    <string name="video" formatted="false">Vídeo</string>
+    <string name="audio" formatted="false">Audio</string>
+    <string name="mirror" formatted="false">Reflejar</string>
+    <string name="expand" formatted="false">Pantalla completa</string>
+    <string name="loop" formatted="false">Bucle</string>
+    <string name="play" formatted="false">Reproducir</string>
+    <string name="pause" formatted="false">Pausa</string>
+    <string name="tempo" formatted="false">Tempo</string>
+    <string name="pitch" formatted="false">Tono</string>
+    <string name="fine" formatted="false">Ajuste fino</string>
+    <string name="saved" formatted="false">Bucles guardados</string>
+    <string name="save" formatted="false">Guardar</string>
+    <string name="intro" formatted="false">Intro</string>
+    <string name="riff" formatted="false">Riff principal</string>
+    <string name="solo" formatted="false">Solo</string>
+    <string name="delete" formatted="false">Eliminar</string>
+    <string name="undo" formatted="false">Deshacer</string>
+    <string name="trainer" formatted="false">Entrenador de tempo</string>
+    <string name="interval" formatted="false">+{s}% cada {n} bucles</string>
+    <string name="start" formatted="false">Inicio</string>
+    <string name="target" formatted="false">Objetivo</string>
+    <string name="step" formatted="false">Incremento</string>
+    <string name="stop" formatted="false">Detener</string>
+    <string name="eq" formatted="false">Ecualizador</string>
+    <string name="bass" formatted="false">Graves</string>
+    <string name="mid" formatted="false">Voz / Medios</string>
+    <string name="treble" formatted="false">Agudos</string>
+    <string name="share" formatted="false">Compartir</string>
+    <string name="card" formatted="false">Progreso de práctica</string>
+    <string name="packout" formatted="false">Compartir marcadores</string>
+    <string name="packin" formatted="false">Combinar marcadores</string>
+    <string name="wav" formatted="false">Exportar audio</string>
+    <string name="settings" formatted="false">Ajustes</string>
+    <string name="language" formatted="false">Idioma</string>
+    <string name="privacy" formatted="false">Política de privacidad</string>
+    <string name="notice" formatted="false">Los medios y bucles se guardan en este dispositivo. Abre la política en el navegador.</string>
+    <string name="rate" formatted="false">Valorar LoopDeck</string>
+    <string name="review" formatted="false">¿Quieres valorar LoopDeck?</string>
+    <string name="cancel" formatted="false">Cancelar</string>
+    <string name="done" formatted="false">Listo</string>
+    <string name="forever" formatted="false">Acceso de por vida</string>
+    <string name="benefits" formatted="false">Compra única para pistas y bucles ilimitados, entrenamiento, ecualizador, marcadores y exportación WAV sin conexión.</string>
+    <string name="unlock" formatted="false">Desbloquear Pro</string>
+    <string name="restore" formatted="false">Restaurar compras</string>
+    <string name="storeerror" formatted="false">Tienda no disponible. Reinténtalo.</string>
+    <string name="pending" formatted="false">Compra pendiente</string>
+    <string name="notfound" formatted="false">No se encontró la compra</string>
+    <string name="fileerror" formatted="false">No se pudo procesar el archivo o el ajuste de audio.</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

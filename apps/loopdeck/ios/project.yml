@@ -1,0 +1,49 @@
+name: LoopDeck
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  LoopDeck:
+    type: application
+    platform: iOS
+    sources:
+      - path: LoopDeck
+        excludes: [Info.plist, PrivacyInfo.xcprivacy]
+      - path: LoopDeck/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.loopdeck
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: LoopDeck/Info.plist
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  LoopDeckTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LoopDeckTests
+    dependencies:
+      - target: LoopDeck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.loopdeck.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/LoopDeck.app/LoopDeck"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  LoopDeck:
+    build:
+      targets:
+        LoopDeck: all
+    test:
+      targets:
+        - LoopDeckTests

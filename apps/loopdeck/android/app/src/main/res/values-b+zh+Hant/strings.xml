@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">媒體庫</string>
+    <string name="local" formatted="false">本機檔案</string>
+    <string name="guardrail" formatted="false">本機音訊、語音備忘錄與相簿影片 — 不支援受 DRM 保護的串流</string>
+    <string name="demos" formatted="false">練習示範</string>
+    <string name="slots" formatted="false">三個免費名額 · 隨時刪除替換，播放不限時。</string>
+    <string name="files" formatted="false">匯入檔案</string>
+    <string name="photos" formatted="false">相簿影片</string>
+    <string name="video" formatted="false">影片</string>
+    <string name="audio" formatted="false">音訊</string>
+    <string name="mirror" formatted="false">鏡像</string>
+    <string name="expand" formatted="false">全螢幕</string>
+    <string name="loop" formatted="false">循環</string>
+    <string name="play" formatted="false">播放</string>
+    <string name="pause" formatted="false">暫停</string>
+    <string name="tempo" formatted="false">速度</string>
+    <string name="pitch" formatted="false">音高</string>
+    <string name="fine" formatted="false">微調</string>
+    <string name="saved" formatted="false">已存循環</string>
+    <string name="save" formatted="false">儲存</string>
+    <string name="intro" formatted="false">前奏</string>
+    <string name="riff" formatted="false">主樂句</string>
+    <string name="solo" formatted="false">獨奏</string>
+    <string name="delete" formatted="false">刪除</string>
+    <string name="undo" formatted="false">復原</string>
+    <string name="trainer" formatted="false">漸速訓練</string>
+    <string name="interval" formatted="false">每 {n} 次循環提速 {s}%</string>
+    <string name="start" formatted="false">開始</string>
+    <string name="target" formatted="false">目標</string>
+    <string name="step" formatted="false">增幅</string>
+    <string name="stop" formatted="false">停止</string>
+    <string name="eq" formatted="false">聚焦等化器</string>
+    <string name="bass" formatted="false">低音</string>
+    <string name="mid" formatted="false">人聲 / 中音</string>
+    <string name="treble" formatted="false">高音</string>
+    <string name="share" formatted="false">分享</string>
+    <string name="card" formatted="false">練習進度</string>
+    <string name="packout" formatted="false">分享標記</string>
+    <string name="packin" formatted="false">合併標記</string>
+    <string name="wav" formatted="false">匯出音訊</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">語言</string>
+    <string name="privacy" formatted="false">隱私權政策</string>
+    <string name="notice" formatted="false">媒體和循環儲存在此裝置。可在瀏覽器查看完整政策。</string>
+    <string name="rate" formatted="false">評分 LoopDeck</string>
+    <string name="review" formatted="false">願意為 LoopDeck 評分嗎？</string>
+    <string name="cancel" formatted="false">取消</string>
+    <string name="done" formatted="false">完成</string>
+    <string name="forever" formatted="false">終身解鎖</string>
+    <string name="benefits" formatted="false">一次購買解鎖無限曲目和循環、漸速訓練、聚焦等化器、標記包及離線 WAV 匯出。</string>
+    <string name="unlock" formatted="false">解鎖專業版</string>
+    <string name="restore" formatted="false">回復購買</string>
+    <string name="storeerror" formatted="false">商店無法使用，請重試。</string>
+    <string name="pending" formatted="false">購買待處理</string>
+    <string name="notfound" formatted="false">找不到購買記錄</string>
+    <string name="fileerror" formatted="false">無法處理此檔案或音訊設定。</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>
