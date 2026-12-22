@@ -74,18 +74,31 @@ struct VehicleForm: View {
         else { m.gate(); return }
         m.commit(b,select:n)
     }
-    var body: some View {
+    @ViewBuilder private var vehicleFields: some View {
         let t = m.t
+        let kinds: [String] = (0...5).map { t("v\($0)") }
+        Field(t("name"),$name)
+        Choice(t("vehicle"),kinds,$kind)
+        Field("VIN",$vin)
+    }
+
+    @ViewBuilder private var unitFields: some View {
+        let t = m.t
+        let units: [String] = ["mi","km",t("hours")]
+        let selection: Binding<Int> = Binding(get:{ d },set:distance)
+        let meterLabel: String = "\(t("meter")) • \(distances[d])"
+        Choice(t("distance"),units,selection)
+        Field(meterLabel,$meter)
+        Choice(t("volume"),volumes,$u)
+        Choice(t("economy"),economies,$e)
+        Choice(t("currency"),currencies,$c)
+    }
+
+    var body: some View {
         Panel {
-            Field(t("name"),$name)
-            Choice(t("vehicle"),(0...5).map { t("v\($0)") },$kind)
-            Field("VIN",$vin)
-            Choice(t("distance"),["mi","km",t("hours")],Binding(get:{ d },set:distance))
-            Field(t("meter")+" • "+distances[d],$meter)
-            Choice(t("volume"),volumes,$u)
-            Choice(t("economy"),economies,$e)
-            Choice(t("currency"),currencies,$c)
-            Action(label:t("save"),action:save)
+            vehicleFields
+            unitFields
+            Action(label:m.t("save"),action:save)
         }
     }
 }
@@ -103,6 +116,14 @@ struct IntervalForm: View {
         _due = State(initialValue:String(r.due))
         _date = State(initialValue:r.date)
     }
+    private func save() {
+        guard let x = Double(span),let n = Int(months),let target = Double(due) else { m.error = "error_data"; return }
+        let updated = Rule(kind:r.kind,due:target,date:date,span:x,months:n)
+        var next = v
+        next.rules = v.rules.map { $0.id == r.id ? updated : $0 }
+        m.update(next)
+    }
+
     var body: some View {
         let t = m.t
         Panel {
@@ -111,12 +132,7 @@ struct IntervalForm: View {
             Field(t("months"),$months)
             Field(t("next_due")+" • "+distances[v.d],$due)
             Field(t("date")+" YYYY-MM-DD",$date)
-            Action(label:t("save")) {
-                guard let x = Double(span),let n = Int(months),let target = Double(due) else { m.error = "error_data"; return }
-                var next = v
-                next.rules = v.rules.map { $0.id == r.id ? Rule(kind:r.kind,due:target,date:date,span:x,months:n) : $0 }
-                m.update(next)
-            }
+            Action(label:t("save"),action:save)
         }
     }
 }
@@ -188,27 +204,44 @@ struct EntryForm: View {
         next.log(item,completion:rule?.kind)
         m.update(next,aha:true)
     }
+    @ViewBuilder private var entryFields: some View {
+        let t = m.t
+        let meterLabel: String = "\(t("meter")) • \(distances[v.d])"
+        let costLabel: String = "\(t("cost")) • \(currencies[v.c])"
+        if rule == nil { Choice(t("log_entry"),[t("service"),t("fill")],$mode) }
+        if mode == 0 { Field(t("service"),$title) }
+        Field(t("shop"),$shop)
+        Field(t("date")+" YYYY-MM-DD",$date)
+        Field(meterLabel,$meter)
+        Field(costLabel,$cost)
+        if mode == 1 {
+            let volumeLabel: String = "\(t("volume")) • \(volumes[v.u])"
+            Field(volumeLabel,$volume)
+        }
+    }
+
+    @ViewBuilder private var entryContent: some View {
+        ScrollView {
+            VStack(alignment:.leading,spacing:14) {
+                entryFields
+                if busy { ProgressView() } else { Action(label:m.t("save"),action:save) }
+                attachment
+            }.padding()
+        }
+    }
+
     var body: some View {
         let t = m.t
+        let pageTitle: String = t(rule == nil ? "log_entry" : "complete")
+        let showError: Binding<Bool> = Binding(get:{ !m.error.isEmpty },set:{ if !$0 { m.error = "" } })
         NavigationStack {
-            ScrollView {
-                VStack(alignment:.leading,spacing:14) {
-                    if rule == nil { Choice(t("log_entry"),[t("service"),t("fill")],$mode) }
-                    if mode == 0 { Field(t("service"),$title) }
-                    Field(t("shop"),$shop)
-                    Field(t("date")+" YYYY-MM-DD",$date)
-                    Field(t("meter")+" • "+distances[v.d],$meter)
-                    Field(t("cost")+" • "+currencies[v.c],$cost)
-                    if mode == 1 { Field(t("volume")+" • "+volumes[v.u],$volume) }
-                    if busy { ProgressView() } else { Action(label:t("save"),action:save) }
-                    attachment
-                }.padding()
-            }
-            .navigationTitle(t(rule == nil ? "log_entry" : "complete")).navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button(t("cancel")) { m.entry = false } }
+            entryContent
+                .navigationTitle(pageTitle)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { Button(t("cancel")) { m.entry = false } }
         }
         .onAppear { if let rule { title = t("s\(rule.kind)") } }
-        .alert(t(m.error),isPresented:Binding(get:{ !m.error.isEmpty },set:{ if !$0 { m.error = "" } })) { Button("OK") {} }
+        .alert(t(m.error),isPresented:showError) { Button("OK") {} }
     }
     var attachment: some View {
         Group {
@@ -272,34 +305,47 @@ struct DataButtons: View {
 struct Scanner: View {
     @EnvironmentObject var m: GarageStore
     @State var date = ISO.today
+    private func importBatch(_ batch: Import) {
+        guard batch.permitted(m.book,m.pro) else { m.gate(); return }
+        do { m.commit(try batch.merge(m.book),snapshot:true,select:batch.rows.first?.name) }
+        catch { m.error = "error_data" }
+    }
+
+    @ViewBuilder private func batchControls(_ batch: Import) -> some View {
+        let t = m.t
+        let count: Int = batch.rows.filter(\.broken).count
+        Heading(text:"\(batch.source) • \(batch.rows.count)")
+        if count > 0 {
+            Tag(text:"\(t("scan")) • \(count)",tone:2)
+            Field(t("date")+" YYYY-MM-DD",$date)
+            Action(label:t("repair")) {
+                if ISO.parse(date) != nil { m.batch?.repair(date) } else { m.error = "error_data" }
+            }
+        } else {
+            Action(label:t("import_csv")) { importBatch(batch) }
+        }
+    }
+
+    @ViewBuilder private func previewRow(_ r: Row) -> some View {
+        let meter: String = "\(r.item.meter.reading) \(distances[r.d])"
+        let cost: String = "\(r.item.cost.fmt(2)) \(currencies[r.c])"
+        let summary: String = "\(meter) • \(cost)"
+        Panel {
+            Text(r.name+" • "+r.item.title)
+            Tag(text:r.raw+" → "+r.item.date,tone:r.broken ? 2 : 0)
+            Text(summary)
+        }
+    }
+
     var body: some View {
         let t = m.t
         if let batch = m.batch {
-            let count = batch.rows.filter(\.broken).count
-            Heading(text:"\(batch.source) • \(batch.rows.count)")
-            if count > 0 {
-                Tag(text:"\(t("scan")) • \(count)",tone:2)
-                Field(t("date")+" YYYY-MM-DD",$date)
-                Action(label:t("repair")) {
-                    if ISO.parse(date) != nil { m.batch?.repair(date) } else { m.error = "error_data" }
-                }
-            } else {
-                Action(label:t("import_csv")) {
-                    guard batch.permitted(m.book,m.pro) else { m.gate(); return }
-                    do { m.commit(try batch.merge(m.book),snapshot:true,select:batch.rows.first?.name) }
-                    catch { m.error = "error_data" }
-                }
-            }
-            ForEach(batch.rows.indices,id:\.self) { i in
-                let r = batch.rows[i]
-                Panel {
-                    Text(r.name+" • "+r.item.title)
-                    Tag(text:r.raw+" → "+r.item.date,tone:r.broken ? 2 : 0)
-                    Text("\(r.item.meter.reading) \(distances[r.d]) • \(r.item.cost.fmt(2)) \(currencies[r.c])")
-                }
-            }
+            batchControls(batch)
+            ForEach(batch.rows.indices,id:\.self) { i in previewRow(batch.rows[i]) }
         } else {
-            Tag(text:"\(t("guard_iso")) ✓  \(m.book.cars.flatMap(\.entries).filter(\.valid).count)")
+            let entries: [Entry] = m.book.cars.flatMap(\.entries)
+            let count: Int = entries.filter(\.valid).count
+            Tag(text:"\(t("guard_iso")) ✓  \(count)")
             Action(label:t("import_csv")) { m.pick(true) }
         }
     }

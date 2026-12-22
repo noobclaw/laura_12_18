@@ -34,37 +34,45 @@ struct Tag: View {
 }
 struct Switcher: View {
     @EnvironmentObject var m: GarageStore
-    var body: some View {
+
+    @ViewBuilder private func vehicleMenu(_ v: Vehicle) -> some View {
+        let kind: String = m.t("v\(v.kind)")
+        Menu {
+            ForEach(m.book.cars) { car in Button(car.name) { m.selected = car.name } }
+        } label: {
+            HStack { Text(v.name).bold(); Spacer(); Image(systemName:"chevron.down") }
+                .padding(14).background(.white,in:Capsule()).foregroundColor(Color(asphalt))
+        }
+        HStack {
+            Text("\(kind)   •   \(v.meter.reading) \(distances[v.d])").foregroundColor(Color(steel))
+            Spacer()
+            Button { m.page = "vehicle" } label: { Label(m.t("vehicle"),systemImage:"pencil") }
+        }
+    }
+
+    @ViewBuilder private var demoMenu: some View {
         let t = m.t
-        if let v = m.current {
-            Menu {
-                ForEach(m.book.cars) { car in Button(car.name) { m.selected = car.name } }
-            } label: {
-                HStack { Text(v.name).bold(); Spacer(); Image(systemName:"chevron.down") }
-                    .padding(14).background(.white,in:Capsule()).foregroundColor(Color(asphalt))
+        let real: [Vehicle] = m.book.cars.filter { !$0.demo }
+        Menu(t("demo")+" ▾") {
+            if real.count < m.book.cars.count {
+                Button(t("clear"),role:.destructive) { m.commit(Book(cars:real),snapshot:true) }
             }
-            HStack {
-                Text("\(t("v\(v.kind)"))   •   \(v.meter.reading) \(distances[v.d])").foregroundColor(Color(steel))
-                Spacer()
-                Button { m.page = "vehicle" } label: { Label(t("vehicle"),systemImage:"pencil") }
+            Button(t("reset")) {
+                if allowed(m.pro,real.count+1) {
+                    let demo = demoWithReceipt()
+                    m.commit(Book(cars:real+[demo]),snapshot:true,select:demo.name)
+                } else { m.gate() }
             }
         }
+    }
+
+    var body: some View {
+        if let v = m.current { vehicleMenu(v) }
         if m.tab == 0 || m.current == nil {
             HStack {
-                Button("+ "+t("add")) { if allowed(m.pro,m.book.cars.count+1) { m.page = "add" } else { m.gate() } }
+                Button("+ "+m.t("add")) { if allowed(m.pro,m.book.cars.count+1) { m.page = "add" } else { m.gate() } }
                 Spacer()
-                Menu(t("demo")+" ▾") {
-                    let real = m.book.cars.filter { !$0.demo }
-                    if real.count < m.book.cars.count {
-                        Button(t("clear"),role:.destructive) { m.commit(Book(cars:real),snapshot:true) }
-                    }
-                    Button(t("reset")) {
-                        if allowed(m.pro,real.count+1) {
-                            let demo = demoWithReceipt()
-                            m.commit(Book(cars:real+[demo]),snapshot:true,select:demo.name)
-                        } else { m.gate() }
-                    }
-                }
+                demoMenu
             }
         }
     }
@@ -72,89 +80,125 @@ struct Switcher: View {
 struct Trend: View {
     let points: [Double]
     var body: some View {
-        Canvas { ctx,size in
-            guard points.count >= 2,let low = points.min(),let high = points.max() else { return }
-            var path = Path()
-            let teal = Color(statusColors[0])
-            for (i,x) in points.enumerated() {
-                let px = 4+(size.width-8)*CGFloat(i)/CGFloat(points.count-1)
-                let py = 4+(size.height-8)*(1-CGFloat((x-low)/max(0.001,high-low)))
-                let p = CGPoint(x:px,y:py)
-                if i == 0 { path.move(to:p) } else { path.addLine(to:p) }
-                ctx.fill(Path(ellipseIn:CGRect(x:px-3,y:py-3,width:6,height:6)),with:.color(teal))
-            }
-            ctx.stroke(path,with:.color(teal),style:StrokeStyle(lineWidth:3,lineJoin:.round))
-        }.frame(height:42)
+        Canvas { ctx,size in drawTrend(&ctx,size:size) }.frame(height:42)
+    }
+
+    private func drawTrend(_ ctx: inout GraphicsContext,size: CGSize) {
+        guard points.count >= 2,let low = points.min(),let high = points.max() else { return }
+        let range: Double = max(0.001,high-low)
+        let width: CGFloat = size.width-8
+        let height: CGFloat = size.height-8
+        let teal = Color(statusColors[0])
+        var path = Path()
+        for (i,x) in points.enumerated() {
+            let px: CGFloat = 4 + width * CGFloat(i) / CGFloat(points.count-1)
+            let normalized: CGFloat = CGFloat((x-low)/range)
+            let py: CGFloat = 4 + height * (1-normalized)
+            let p = CGPoint(x:px,y:py)
+            if i == 0 { path.move(to:p) } else { path.addLine(to:p) }
+            let dot = CGRect(x:px-3,y:py-3,width:6,height:6)
+            ctx.fill(Path(ellipseIn:dot),with:.color(teal))
+        }
+        ctx.stroke(path,with:.color(teal),style:StrokeStyle(lineWidth:3,lineJoin:.round))
     }
 }
 struct Dial: View {
     let fraction: Double, number: String, label: String
     var body: some View {
         VStack(spacing:4) {
-            Canvas { ctx,size in
-                let r = min(size.width*0.46,size.height*0.87)
-                let center = CGPoint(x:size.width/2,y:size.height-6)
-                func point(_ f: Double,_ k: CGFloat) -> CGPoint {
-                    let angle = Double.pi*(1+f)
-                    return CGPoint(x:center.x+r*k*CGFloat(cos(angle)),y:center.y+r*k*CGFloat(sin(angle)))
-                }
-                for i in 0...1 {
-                    var arc = Path()
-                    arc.addArc(center:center,radius:r,startAngle:.degrees(180),endAngle:.degrees(i == 0 ? 360 : 210),clockwise:false)
-                    ctx.stroke(arc,with:.color(Color(i == 0 ? UIColor(rgb:0xE5E8ED) : signalRed)),style:StrokeStyle(lineWidth:6,lineCap:.round))
-                }
-                var ticks = Path()
-                for i in 0...20 {
-                    ticks.move(to:point(Double(i)/20,0.9))
-                    ticks.addLine(to:point(Double(i)/20,i%5 == 0 ? 0.72 : 0.82))
-                }
-                ctx.stroke(ticks,with:.color(Color(steel)),lineWidth:1)
-                var hand = Path()
-                hand.move(to:center)
-                hand.addLine(to:point(max(0,min(1,fraction)),0.72))
-                ctx.stroke(hand,with:.color(Color(signalRed)),style:StrokeStyle(lineWidth:3,lineCap:.round))
-                ctx.fill(Path(ellipseIn:CGRect(x:center.x-5,y:center.y-5,width:10,height:10)),with:.color(Color(asphalt)))
-            }.frame(height:80)
+            Canvas { ctx,size in drawDial(&ctx,size:size) }.frame(height:80)
             Heading(text:number)
             Text(label).font(.caption).foregroundColor(Color(steel))
         }.frame(maxWidth:.infinity)
+    }
+
+    private func drawArcs(_ ctx: inout GraphicsContext,center: CGPoint,radius: CGFloat) {
+        let style = StrokeStyle(lineWidth:6,lineCap:.round)
+        for i in 0...1 {
+            let end: Angle = .degrees(i == 0 ? 360 : 210)
+            let color: Color = i == 0 ? Color(UIColor(rgb:0xE5E8ED)) : Color(signalRed)
+            var arc = Path()
+            arc.addArc(center:center,radius:radius,startAngle:.degrees(180),endAngle:end,clockwise:false)
+            ctx.stroke(arc,with:.color(color),style:style)
+        }
+    }
+
+    private func drawDial(_ ctx: inout GraphicsContext,size: CGSize) {
+        let radius: CGFloat = min(size.width*0.46,size.height*0.87)
+        let center = CGPoint(x:size.width/2,y:size.height-6)
+        func point(_ f: Double,_ scale: CGFloat) -> CGPoint {
+            let angle: Double = .pi * (1+f)
+            let length: CGFloat = radius * scale
+            let x: CGFloat = center.x + length * CGFloat(cos(angle))
+            let y: CGFloat = center.y + length * CGFloat(sin(angle))
+            return CGPoint(x:x,y:y)
+        }
+        drawArcs(&ctx,center:center,radius:radius)
+        var ticks = Path()
+        for i in 0...20 {
+            let position: Double = Double(i)/20
+            let inner: CGFloat = i%5 == 0 ? 0.72 : 0.82
+            ticks.move(to:point(position,0.9))
+            ticks.addLine(to:point(position,inner))
+        }
+        ctx.stroke(ticks,with:.color(Color(steel)),lineWidth:1)
+        let clamped: Double = max(0,min(1,fraction))
+        var hand = Path()
+        hand.move(to:center)
+        hand.addLine(to:point(clamped,0.72))
+        ctx.stroke(hand,with:.color(Color(signalRed)),style:StrokeStyle(lineWidth:3,lineCap:.round))
+        let hub = CGRect(x:center.x-5,y:center.y-5,width:10,height:10)
+        ctx.fill(Path(ellipseIn:hub),with:.color(Color(asphalt)))
     }
 }
 struct Hero: View {
     @EnvironmentObject var m: GarageStore
     let v: Vehicle
+
+    @ViewBuilder private func metric(_ label: String,_ value: String) -> some View {
+        VStack(alignment:.leading,spacing:6) {
+            Text(label).opacity(0.7)
+            Heading(text:value)
+        }
+    }
+
     var body: some View {
         let t = m.t, d = distances[v.d]
+        let total: String = "\(v.total.fmt(2)) \(currencies[v.c])"
+        let average: String = "\(v.average.fmt()) \(v.unit) (\(volumes[v.u]) + \(d))"
+        let points: [Double] = Array(v.trend.suffix(12))
         VStack(alignment:.leading,spacing:9) {
             HStack {
-                VStack(alignment:.leading,spacing:6) {
-                    Text(t("total")).opacity(0.7)
-                    Heading(text:"\(v.total.fmt(2)) \(currencies[v.c])")
-                }
+                metric(t("total"),total)
                 Spacer()
-                VStack(alignment:.leading,spacing:6) {
-                    Text(t("cost")+" / "+d).opacity(0.7)
-                    Heading(text:v.per.fmt(3))
-                }
+                metric(t("cost")+" / "+d,v.per.fmt(3))
             }
             Divider().overlay(Color(steel))
             Text(t("economy")).opacity(0.7)
-            Heading(text:"\(v.average.fmt()) \(v.unit) (\(volumes[v.u]) + \(d))")
-            Trend(points:Array(v.trend.suffix(12)))
+            Heading(text:average)
+            Trend(points:points)
         }.padding(20).foregroundColor(.white).background(Color(asphalt),in:RoundedRectangle(cornerRadius:22))
     }
 }
 struct RulePanel: View {
     @EnvironmentObject var m: GarageStore
     let v: Vehicle, r: Rule
+    @ViewBuilder private var dials: some View {
+        let remaining: Double = r.due-v.meter
+        let days: Int = r.days()
+        let timeFraction: Double = Double(days)/(30.4375*Double(r.months))
+        let distanceLabel: String = distances[v.d]+" "+m.t("left")
+        HStack {
+            Dial(fraction:remaining/r.span,number:remaining.reading,label:distanceLabel)
+            Dial(fraction:timeFraction,number:String(days),label:m.t("days"))
+        }
+    }
+
     var body: some View {
         let t = m.t, state = r.state(v.meter)
         Panel {
             HStack { Heading(text:t("s\(r.kind)")); Spacer(); Tag(text:t("st\(state)"),tone:state) }
-            HStack {
-                Dial(fraction:(r.due-v.meter)/r.span,number:(r.due-v.meter).reading,label:distances[v.d]+" "+t("left"))
-                Dial(fraction:Double(r.days())/(30.4375*Double(r.months)),number:String(r.days()),label:t("days"))
-            }
+            dials
             Divider()
             HStack {
                 Button(r.date+"  ✎") { m.completion = r; m.page = "interval" }.foregroundColor(Color(steel))
@@ -167,29 +211,58 @@ struct RulePanel: View {
 struct Dashboard: View {
     @EnvironmentObject var m: GarageStore
     let v: Vehicle
+    private var recentEntries: ArraySlice<Entry> {
+        let sorted: [Entry] = v.entries.sorted { $0.date > $1.date }
+        return sorted.prefix(3)
+    }
     var body: some View {
         Hero(v:v)
         Action(label:"+ "+m.t("log_entry")) { m.log() }
         Heading(text:m.t("health"))
         ForEach(v.rules) { r in RulePanel(v:v,r:r) }
         Heading(text:m.t("recent"))
-        ForEach(v.entries.sorted { $0.date > $1.date }.prefix(3)) { a in Record(v:v,a:a) }
+        ForEach(recentEntries) { a in Record(v:v,a:a) }
     }
 }
 struct Record: View {
     @EnvironmentObject var m: GarageStore
     let v: Vehicle, a: Entry
-    var body: some View {
-        Panel {
-            HStack { Text(a.title).bold(); Spacer(); Text(a.cost.fmt(2)+" "+currencies[v.c]).bold() }
-            Text(a.date+"  •  "+a.shop).foregroundColor(Color(steel))
-            Text(a.meter.reading+" "+distances[v.d]+(a.fuel > 0 ? "  •  "+a.fuel.fmt(2)+" "+volumes[v.u] : ""))
-            HStack {
-                Tag(text:m.t("guard_iso")+" ✓")
-                if !a.photo.isEmpty {
-                    Button { m.receipt = a.photo; m.page = "receipt" } label: { Tag(text:m.t("receipt")+" ✓") }
-                }
+
+    private var meterText: String {
+        let reading: String = "\(a.meter.reading) \(distances[v.d])"
+        guard a.fuel > 0 else { return reading }
+        let fuel: String = "\(a.fuel.fmt(2)) \(volumes[v.u])"
+        return "\(reading)  •  \(fuel)"
+    }
+
+    @ViewBuilder private var recordHeader: some View {
+        let cost: String = "\(a.cost.fmt(2)) \(currencies[v.c])"
+        HStack {
+            Text(a.title).bold()
+            Spacer()
+            Text(cost).bold()
+        }
+    }
+
+    @ViewBuilder private var recordTags: some View {
+        HStack {
+            Tag(text:m.t("guard_iso")+" ✓")
+            if !a.photo.isEmpty {
+                Button {
+                    m.receipt = a.photo
+                    m.page = "receipt"
+                } label: { Tag(text:m.t("receipt")+" ✓") }
             }
+        }
+    }
+
+    var body: some View {
+        let dateAndShop: String = "\(a.date)  •  \(a.shop)"
+        Panel {
+            recordHeader
+            Text(dateAndShop).foregroundColor(Color(steel))
+            Text(meterText)
+            recordTags
         }
     }
 }
@@ -200,9 +273,15 @@ struct Ledger: View {
     @State var filter = 0
     var list: [Entry] {
         v.entries.filter { a in
-            let matches = query.isEmpty || (a.date+" "+a.shop+" "+a.title).localizedCaseInsensitiveContains(query)
+            let matches = query.isEmpty || "\(a.date) \(a.shop) \(a.title)".localizedCaseInsensitiveContains(query)
             return matches && [true,a.fuel == 0,a.fuel > 0,!a.photo.isEmpty][filter]
         }.sorted { $0.date > $1.date }
+    }
+    @ViewBuilder private var filterPicker: some View {
+        let keys: [String] = ["all_entries","service","fuel","receipts"]
+        Picker("",selection:$filter) {
+            ForEach(keys.indices,id:\.self) { i in Text(m.t(keys[i])).tag(i) }
+        }.pickerStyle(.segmented)
     }
     var body: some View {
         HStack {
@@ -210,9 +289,7 @@ struct Ledger: View {
             Action(label:"+ "+m.t("fill")) { m.log(true) }
         }
         TextField(m.t("search"),text:$query).textFieldStyle(.roundedBorder)
-        Picker("",selection:$filter) {
-            ForEach(0..<4,id:\.self) { i in Text(m.t(["all_entries","service","fuel","receipts"][i])).tag(i) }
-        }.pickerStyle(.segmented)
+        filterPicker
         DataButtons()
         ForEach(list) { a in Record(v:v,a:a) }
     }

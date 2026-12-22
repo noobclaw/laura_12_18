@@ -6,7 +6,7 @@ import java.util.Locale
 
 class Strings(context: Context, lang: Int) {
     private val local = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
-        setLocale(Locale.forLanguageTag(locales[lang]))
+        setLocale(Locale.forLanguageTag(com.lauraco.carbinder.locales[lang]))
     })
     operator fun invoke(key: String): String = local.getString(when(key) {
         "garage" -> R.string.garage

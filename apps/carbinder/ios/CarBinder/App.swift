@@ -168,47 +168,82 @@ struct RootView: View {
     @EnvironmentObject var m: GarageStore
     @Environment(\.requestReview) private var requestReview
     @Environment(\.scenePhase) private var scene
-    var body: some View {
+    @ViewBuilder private var header: some View {
         let t = m.t
+        HStack(spacing:16) {
+            if m.page.isEmpty {
+                Image("carbinder_brand").resizable().frame(width:34,height:34).clipShape(RoundedRectangle(cornerRadius:9))
+                Text("CarBinder").font(.custom("Inter-Bold",size:21))
+                Spacer()
+                Button { m.page = "share" } label: { Image(systemName:"square.and.arrow.up") }
+                    .disabled(m.current == nil).accessibilityLabel(t("share"))
+                Button { m.page = "settings" } label: { Image(systemName:"gearshape") }
+                    .accessibilityLabel(t("settings"))
+                Button { m.gate() } label: { Image(systemName:"crown.fill").foregroundColor(Color(signalRed)) }
+                    .accessibilityLabel(t("pro"))
+            } else {
+                Button { m.back() } label: { Image(systemName:"xmark") }
+                Heading(text:t(m.page))
+                Spacer()
+            }
+        }.font(.title3).foregroundColor(Color(asphalt)).padding().background(.white)
+    }
+
+    @ViewBuilder private var layout: some View {
+        let scrollID: String = "\(m.tab)-\(m.page)-\(m.current?.name ?? "")"
+        let locale = Locale(identifier:locales[m.lang])
         VStack(spacing:0) {
-            HStack(spacing:16) {
-                if m.page.isEmpty {
-                    Image("carbinder_brand").resizable().frame(width:34,height:34).clipShape(RoundedRectangle(cornerRadius:9))
-                    Text("CarBinder").font(.custom("Inter-Bold",size:21))
-                    Spacer()
-                    Button { m.page = "share" } label: { Image(systemName:"square.and.arrow.up") }.disabled(m.current == nil).accessibilityLabel(t("share"))
-                    Button { m.page = "settings" } label: { Image(systemName:"gearshape") }.accessibilityLabel(t("settings"))
-                    Button { m.gate() } label: { Image(systemName:"crown.fill").foregroundColor(Color(signalRed)) }.accessibilityLabel(t("pro"))
-                } else {
-                    Button { m.back() } label: { Image(systemName:"xmark") }
-                    Heading(text:t(m.page))
-                    Spacer()
-                }
-            }.font(.title3).foregroundColor(Color(asphalt)).padding().background(.white)
+            header
             ScrollView {
                 LazyVStack(alignment:.leading,spacing:14) { content }.padding()
-            }.id("\(m.tab)-\(m.page)-\(m.current?.name ?? "")")
+            }.id(scrollID)
             if m.page.isEmpty { Tabs() }
         }
         .font(.custom("Inter-Medium",size:15)).foregroundColor(Color(asphalt))
         .background(Color(UIColor(rgb:0xF5F6F8))).tint(Color(signalRed))
-        .environment(\.locale,Locale(identifier:locales[m.lang]))
-        .sheet(isPresented:$m.entry) { if let v = m.current { EntryForm(v:v,rule:m.completion,fill:m.fuel) } }
-        .sheet(isPresented:$m.safari) { Safari() }
-        .sheet(item:$m.activity) { file in ShareController(file:file) { m.prompt() } }
-        .fileImporter(isPresented:$m.picking,allowedContentTypes:[.data],onCompletion:m.load)
-        .alert(t(m.error),isPresented:Binding(get:{ !m.error.isEmpty && !m.entry },set:{ if !$0 { m.error = "" } })) { Button("OK") {} }
-        .alert(t(m.ask),isPresented:Binding(get:{ !m.ask.isEmpty },set:{ if !$0 { m.ask = "" } })) {
-            Button(t("cancel"),role:.cancel) {}
-            Button("OK",role:.destructive) { m.confirm() }
-        }
-        .alert(t("review"),isPresented:$m.review) {
-            Button(t("later"),role:.cancel) {}
-            Button(t("rate")) { requestReview() }
-        }
-        .task { await m.connect() }
-        .task { await m.listen() }
-        .onChange(of:scene) { value in if value == .active { Task { await m.refresh() } } }
+        .environment(\.locale,locale)
+    }
+
+    @ViewBuilder private var presentations: some View {
+        layout
+            .sheet(isPresented:$m.entry) { if let v = m.current { EntryForm(v:v,rule:m.completion,fill:m.fuel) } }
+            .sheet(isPresented:$m.safari) { Safari() }
+            .sheet(item:$m.activity) { file in ShareController(file:file) { m.prompt() } }
+            .fileImporter(isPresented:$m.picking,allowedContentTypes:[.data],onCompletion:m.load)
+    }
+
+    @ViewBuilder private var alerts: some View {
+        let t = m.t
+        let showError: Binding<Bool> = Binding(get:{ !m.error.isEmpty && !m.entry },set:{ if !$0 { m.error = "" } })
+        let showPrompt: Binding<Bool> = Binding(get:{ !m.ask.isEmpty },set:{ if !$0 { m.ask = "" } })
+        presentations
+            .alert(t(m.error),isPresented:showError) { Button("OK") {} }
+            .alert(t(m.ask),isPresented:showPrompt) {
+                Button(t("cancel"),role:.cancel) {}
+                Button("OK",role:.destructive) { m.confirm() }
+            }
+            .alert(t("review"),isPresented:$m.review) {
+                Button(t("later"),role:.cancel) {}
+                Button(t("rate")) { requestReview() }
+            }
+    }
+
+    var body: some View {
+        alerts
+            .task { await m.connect() }
+            .task { await m.listen() }
+            .onChange(of:scene) { value in if value == .active { Task { await m.refresh() } } }
+    }
+
+    @ViewBuilder private var selectedTab: some View {
+        Switcher()
+        if let v = m.current {
+            switch m.tab {
+            case 0: Dashboard(v:v)
+            case 1: Ledger(v:v)
+            default: BinderView(v:v)
+            }
+        } else { DataButtons() }
     }
     @ViewBuilder var content: some View {
         switch m.page {
@@ -220,30 +255,28 @@ struct RootView: View {
         case "interval": if let v = m.current,let r = m.completion { IntervalForm(v:v,r:r) }
         case "share": if let v = m.current { CardPage(v:v) }
         case "receipt": Photo(value:m.receipt)
-        default:
-            Switcher()
-            if let v = m.current {
-                switch m.tab {
-                case 0: Dashboard(v:v)
-                case 1: Ledger(v:v)
-                default: BinderView(v:v)
-                }
-            } else { DataButtons() }
+        default: selectedTab
         }
     }
 }
 struct Tabs: View {
     @EnvironmentObject var m: GarageStore
+
+    @ViewBuilder private func tabButton(_ i: Int) -> some View {
+        let icon: String = ["car.fill","book.closed.fill","doc.richtext.fill"][i]
+        let key: String = ["garage","ledger","pdf"][i]
+        let color: Color = m.tab == i ? Color(signalRed) : Color(steel)
+        Button { m.tab = i } label: {
+            VStack(spacing:5) {
+                Image(systemName:icon).font(.title3)
+                Text(m.t(key)).font(.caption)
+            }.frame(maxWidth:.infinity).foregroundColor(color)
+        }
+    }
+
     var body: some View {
         HStack {
-            ForEach(0..<3,id:\.self) { i in
-                Button { m.tab = i } label: {
-                    VStack(spacing:5) {
-                        Image(systemName:["car.fill","book.closed.fill","doc.richtext.fill"][i]).font(.title3)
-                        Text(m.t(["garage","ledger","pdf"][i])).font(.caption)
-                    }.frame(maxWidth:.infinity).foregroundColor(m.tab == i ? Color(signalRed) : Color(steel))
-                }
-            }
+            ForEach(0..<3,id:\.self) { i in tabButton(i) }
         }.padding(.vertical,11).background(.white)
     }
 }
