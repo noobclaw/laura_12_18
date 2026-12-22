@@ -1,0 +1,2 @@
+*.cbbackup binary
+apps/carbinder/android/gradlew text eol=lf

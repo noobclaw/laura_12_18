@@ -1,0 +1,114 @@
+[
+  {
+    "locale": "en-US",
+    "name": "CarBinder",
+    "subtitle": "Vehicle service log & fuel",
+    "description": "Keep service records, fuel costs and receipts together offline. Track maintenance by date and distance or engine hours. Mix miles and liters, check fuel economy and share a private service card. Export your CSV and verified backups for free. One-time Pro adds multiple vehicles, bulk imports and a resale PDF.",
+    "keywords": "car,mileage,receipt,maintenance,mpg,motorcycle,boat,odometer,warranty",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "en-GB",
+    "name": "CarBinder",
+    "subtitle": "Vehicle service log & fuel",
+    "description": "Keep service records, fuel costs and receipts together offline. Track maintenance by date and distance or engine hours. Mix miles and liters, check fuel economy and share a private service card. Export your CSV and verified backups for free. One-time Pro adds multiple vehicles, bulk imports and a resale PDF.",
+    "keywords": "car,mileage,receipt,maintenance,mpg,motorcycle,boat,odometer,warranty",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "en-AU",
+    "name": "CarBinder",
+    "subtitle": "Vehicle service log & fuel",
+    "description": "Keep service records, fuel costs and receipts together offline. Track maintenance by date and distance or engine hours. Mix miles and liters, check fuel economy and share a private service card. Export your CSV and verified backups for free. One-time Pro adds multiple vehicles, bulk imports and a resale PDF.",
+    "keywords": "car,mileage,receipt,maintenance,mpg,motorcycle,boat,odometer,warranty",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "en-CA",
+    "name": "CarBinder",
+    "subtitle": "Vehicle service log & fuel",
+    "description": "Keep service records, fuel costs and receipts together offline. Track maintenance by date and distance or engine hours. Mix miles and liters, check fuel economy and share a private service card. Export your CSV and verified backups for free. One-time Pro adds multiple vehicles, bulk imports and a resale PDF.",
+    "keywords": "car,mileage,receipt,maintenance,mpg,motorcycle,boat,odometer,warranty",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "zh-Hant",
+    "name": "CarBinder",
+    "subtitle": "車輛保養與油耗紀錄",
+    "description": "離線管理保養、油費和收據。按日期、里程或引擎時數追蹤保養，混用不同單位並分享可隱藏費用的服務卡。免費匯出 CSV 和可驗證備份。一次買斷 Pro 可管理多輛車、批次匯入及匯出轉售 PDF。",
+    "keywords": "汽車,保養,收據,機車,油耗,里程,保固",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "zh-Hans",
+    "name": "CarBinder",
+    "subtitle": "车辆保养和油耗记录",
+    "description": "离线管理保养、油费和收据。按日期、里程或发动机小时数跟踪保养，混用不同单位并分享可隐藏费用的服务卡。免费导出 CSV 和可验证备份。一次买断 Pro 可管理多辆车、批量导入并导出转售 PDF。",
+    "keywords": "汽车,保养,收据,摩托车,油耗,里程,保修",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "ja",
+    "name": "CarBinder",
+    "subtitle": "車両整備と燃費の記録",
+    "description": "整備、燃料費、領収書をオフラインで管理。日付と走行距離または稼働時間で整備時期を確認し、異なる単位で燃費を計算できます。費用を隠してカードを共有。CSV と検証可能なバックアップは無料。買い切りの Pro で複数車両、一括読込、売却用 PDF に対応。",
+    "keywords": "車,整備,燃費,バイク,領収書,点検,保証",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "ko",
+    "name": "CarBinder",
+    "subtitle": "차량 정비 및 연비 기록",
+    "description": "정비 이력, 연료비, 영수증을 오프라인에서 관리하세요. 날짜와 주행 거리 또는 엔진 시간으로 정비 시기를 확인하고 서로 다른 단위로 연비를 계산하세요. 비용을 숨긴 카드를 공유하고 CSV 및 검증 가능한 백업을 무료로 내보내세요. Pro 일회성 구매로 여러 차량, 대량 가져오기 및 판매용 PDF를 이용할 수 있습니다.",
+    "keywords": "자동차,정비,연비,주유,영수증,오토바이,보증",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "de-DE",
+    "name": "CarBinder",
+    "subtitle": "Wartung und Verbrauch",
+    "description": "Wartungen, Tankkosten und Belege offline verwalten. Termine nach Datum und Strecke oder Betriebsstunden prüfen. Einheiten kombinieren und eine Karte ohne Kosten teilen. CSV und geprüfte Backups sind kostenlos. Pro bietet per Einmalkauf mehrere Fahrzeuge, Massenimport und Verkaufs-PDF.",
+    "keywords": "Auto,Kilometer,Werkstatt,Beleg,Motorrad,Garantie,Tanken",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "fr-FR",
+    "name": "CarBinder",
+    "subtitle": "Entretien et carburant",
+    "description": "Conservez entretiens, frais et reçus hors ligne. Suivez les échéances par date et distance ou heures moteur. Combinez les unités et partagez une fiche sans les coûts. CSV et sauvegardes vérifiées gratuits. Pro ajoute plusieurs véhicules, les imports en masse et le PDF de revente en un achat.",
+    "keywords": "voiture,garage,reçu,moto,garantie,compteur,essence",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "fr-CA",
+    "name": "CarBinder",
+    "subtitle": "Entretien et carburant",
+    "description": "Conservez entretiens, frais et reçus hors ligne. Suivez les échéances par date et distance ou heures moteur. Combinez les unités et partagez une fiche sans les coûts. CSV et sauvegardes vérifiées gratuits. Pro ajoute plusieurs véhicules, les imports en masse et le PDF de revente en un achat.",
+    "keywords": "voiture,garage,reçu,moto,garantie,compteur,essence",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "es-ES",
+    "name": "CarBinder",
+    "subtitle": "Mantenimiento y consumo",
+    "description": "Guarda revisiones, gastos y recibos sin conexión. Controla los plazos por fecha y distancia u horas de motor. Combina unidades y comparte una tarjeta sin gastos. Exporta CSV y copias verificadas gratis. Un pago de Pro añade varios vehículos, importación masiva y PDF de venta.",
+    "keywords": "coche,taller,recibo,moto,garantía,gasolina,kilometraje",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "pt-BR",
+    "name": "CarBinder",
+    "subtitle": "Manutenção e combustível",
+    "description": "Guarde revisões, custos e recibos offline. Confira prazos por data e distância ou horas do motor. Combine unidades e compartilhe um cartão sem custos. Exporte CSV e backups verificados de graça. O pagamento único do Pro libera vários veículos, importação em lote e PDF de revenda.",
+    "keywords": "carro,oficina,recibo,moto,garantia,gasolina,odômetro",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  },
+  {
+    "locale": "it",
+    "name": "CarBinder",
+    "subtitle": "Manutenzione e carburante",
+    "description": "Conserva interventi, spese e ricevute offline. Controlla le scadenze per data e distanza o ore motore. Combina le unità e condividi la scheda senza costi. CSV e backup verificati gratuiti. Pro aggiunge più veicoli, importazione in blocco e PDF di vendita con un solo acquisto.",
+    "keywords": "auto,officina,ricevuta,moto,garanzia,benzina,chilometri",
+    "privacyPolicyUrl": "https://256btc.com/privacy/"
+  }
+]

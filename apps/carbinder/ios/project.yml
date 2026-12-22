@@ -1,0 +1,47 @@
+name: CarBinder
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_VERSION: "5.0"
+targets:
+  CarBinder:
+    type: application
+    platform: iOS
+    sources:
+      - path: CarBinder
+        excludes: [Info.plist]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.carbinder
+        IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: CarBinder/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        SUPPORTS_MACCATALYST: NO
+  CarBinderTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CarBinderTests
+      - path: ../shared/portable.cbbackup
+        buildPhase: resources
+    dependencies:
+      - target: CarBinder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.carbinder.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  CarBinder:
+    build:
+      targets:
+        CarBinder: all
+    test:
+      targets: [CarBinderTests]
