@@ -1,0 +1,103 @@
+name: CarBinder TestFlight
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the exported IPA to TestFlight
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  testflight:
+    if: github.ref == 'refs/heads/app/carbinder' && github.repository == 'noobclaw/laura_12_18'
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: apps/carbinder/ios
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_API_KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+      ASC_API_ISSUER_ID: ${{ secrets.ASC_API_ISSUER_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Generate iPhone project
+        run: |
+          set -euo pipefail
+          brew install xcodegen
+          xcodegen generate
+          plist=CarBinder/Info.plist
+          plutil -replace CFBundleVersion -string "$BUILD_NUMBER" "$plist"
+          /usr/libexec/PlistBuddy -c 'Set :ITSAppUsesNonExemptEncryption false' "$plist"
+          plutil -replace UISupportedInterfaceOrientations -json '["UIInterfaceOrientationPortrait"]' "$plist"
+      - name: Install signing credentials
+        env:
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+          IOS_DEV_CERT_P12: ${{ secrets.IOS_DEV_CERT_P12 }}
+          IOS_CERT_PASSWORD: ${{ secrets.IOS_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/private_keys"
+          key="$RUNNER_TEMP/private_keys/AuthKey_$ASC_API_KEY_ID.p8"
+          if [[ "$ASC_API_KEY_P8" == *"BEGIN PRIVATE KEY"* ]]; then
+            printf '%s\n' "$ASC_API_KEY_P8" > "$key"
+          else
+            printf %s "$ASC_API_KEY_P8" | base64 -D > "$key"
+          fi
+          echo "API_PRIVATE_KEYS_DIR=$RUNNER_TEMP/private_keys" >> "$GITHUB_ENV"
+          printf %s "$IOS_DEV_CERT_P12" | base64 -D > "$RUNNER_TEMP/cert.p12"
+          kc="$RUNNER_TEMP/build.keychain-db"
+          pwd=$(openssl rand -hex 20)
+          security create-keychain -p "$pwd" "$kc"
+          security set-keychain-settings -lut 21600 "$kc"
+          security unlock-keychain -p "$pwd" "$kc"
+          security import "$RUNNER_TEMP/cert.p12" -k "$kc" -P "$IOS_CERT_PASSWORD" -A -t cert -f pkcs12
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pwd" "$kc"
+          security list-keychains -d user -s "$kc" "$HOME/Library/Keychains/login.keychain-db"
+      - name: Archive and export
+        run: |
+          set -euo pipefail
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$API_PRIVATE_KEYS_DIR/AuthKey_$ASC_API_KEY_ID.p8" -authenticationKeyID "$ASC_API_KEY_ID" -authenticationKeyIssuerID "$ASC_API_ISSUER_ID")
+          xcodebuild archive -project CarBinder.xcodeproj -scheme CarBinder -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/CarBinder.xcarchive" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CODE_SIGN_IDENTITY="Apple Development" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" "${auth[@]}"
+          python3 - <<'PY'
+          import os,plistlib
+          with open("ExportOptions.plist","wb") as f:
+              plistlib.dump(dict(method="app-store-connect",teamID=os.environ["APPLE_TEAM_ID"],signingStyle="automatic",manageAppVersionAndBuildNumber=False,destination="export"),f)
+          PY
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/CarBinder.xcarchive" \
+            -exportOptionsPlist ExportOptions.plist -exportPath export "${auth[@]}"
+          unzip -q export/CarBinder.ipa -d "$RUNNER_TEMP/unpacked"
+          # Check CFBundleIdentifier com.lauraco.carbinder, UIDeviceFamily [1], Assets.car and ten .lproj directories.
+          python3 verify_app.py "$RUNNER_TEMP/unpacked/Payload/CarBinder.app" "$BUILD_NUMBER"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CarBinder-IPA
+          path: apps/carbinder/ios/export/CarBinder.ipa
+          if-no-files-found: error
+      - name: Upload to TestFlight
+        if: inputs.upload
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          key="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_API_KEY_ID}.p8"
+          install -m 600 "$API_PRIVATE_KEYS_DIR/AuthKey_${ASC_API_KEY_ID}.p8" "$key"
+          trap 'rm -f "$key"' EXIT
+          rc=0
+          output=$(xcrun altool --upload-app -f export/CarBinder.ipa -t ios --apiKey "$ASC_API_KEY_ID" --apiIssuer "$ASC_API_ISSUER_ID" 2>&1) || rc=$?
+          echo "$output"
+          if (( rc != 0 )) || grep -Eq 'ERROR:|Error:' <<< "$output"; then
+            exit 1
+          fi
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/build.keychain-db" || true
+          rm -f "$RUNNER_TEMP/cert.p12" "$RUNNER_TEMP/private_keys/AuthKey_$ASC_API_KEY_ID.p8"
