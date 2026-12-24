@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">勾配</string>
+    <string name="metal" formatted="false">立平葺き</string>
+    <string name="takeoff" formatted="false">積算</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">言語</string>
+    <string name="privacy" formatted="false">プライバシー</string>
+    <string name="units" formatted="false">単位</string>
+    <string name="restore" formatted="false">購入を復元</string>
+    <string name="rate" formatted="false">RoofSeam を評価</string>
+    <string name="share" formatted="false">見積を共有</string>
+    <string name="save" formatted="false">保存</string>
+    <string name="cancel" formatted="false">キャンセル</string>
+    <string name="edit" formatted="false">寸法を編集</string>
+    <string name="angle" formatted="false">角度</string>
+    <string name="slope" formatted="false">勾配係数</string>
+    <string name="diagonal" formatted="false">隅棟・谷</string>
+    <string name="live" formatted="false">傾きを測定</string>
+    <string name="manual" formatted="false">センサーが使えません。スライダーで調整。</string>
+    <string name="hold" formatted="false">斜面に平置きしてタップで固定。</string>
+    <string name="planes" formatted="false">屋根面</string>
+    <string name="building" formatted="false">建物</string>
+    <string name="addplane" formatted="false">面を追加</string>
+    <string name="remove" formatted="false">面を削除</string>
+    <string name="gable" formatted="false">切妻</string>
+    <string name="hip" formatted="false">隅棟テーパー</string>
+    <string name="valley" formatted="false">谷テーパー</string>
+    <string name="shed" formatted="false">片流れ</string>
+    <string name="dormer" formatted="false">ドーマー</string>
+    <string name="type" formatted="false">屋根形状</string>
+    <string name="eave" formatted="false">軒幅</string>
+    <string name="run" formatted="false">水平距離</string>
+    <string name="rafter" formatted="false">垂木長</string>
+    <string name="coverage" formatted="false">働き幅</string>
+    <string name="gauge" formatted="false">板材</string>
+    <string name="steel24" formatted="false">鋼板 24ga</string>
+    <string name="steel26" formatted="false">鋼板 26ga</string>
+    <string name="aluminum" formatted="false">アルミ 0.032″</string>
+    <string name="spacing" formatted="false">吊子間隔</string>
+    <string name="hem" formatted="false">軒折返し</string>
+    <string name="elevation" formatted="false">立面図</string>
+    <string name="panels" formatted="false">枚数</string>
+    <string name="coil" formatted="false">コイル長</string>
+    <string name="cuts" formatted="false">切断リスト</string>
+    <string name="export" formatted="false">出力</string>
+    <string name="pair" formatted="false">ペア</string>
+    <string name="length" formatted="false">切断長</string>
+    <string name="qty" formatted="false">数量</string>
+    <string name="cuttype" formatted="false">形状</string>
+    <string name="square" formatted="false">直角</string>
+    <string name="tapered" formatted="false">斜め</string>
+    <string name="trim" formatted="false">役物と留め具</string>
+    <string name="ridge" formatted="false">棟包み</string>
+    <string name="drip" formatted="false">水切り</string>
+    <string name="rake" formatted="false">けらば</string>
+    <string name="flashing" formatted="false">W 谷板</string>
+    <string name="closure" formatted="false">Z 閉塞材</string>
+    <string name="clips" formatted="false">吊子</string>
+    <string name="screws" formatted="false">平頭ねじ</string>
+    <string name="shingles" formatted="false">積層シングル</string>
+    <string name="bundles" formatted="false">梱包数</string>
+    <string name="underlay" formatted="false">下葺きロール</string>
+    <string name="shield" formatted="false">防水ロール</string>
+    <string name="starter" formatted="false">スターター</string>
+    <string name="nails" formatted="false">屋根釘</string>
+    <string name="labor" formatted="false">施工費</string>
+    <string name="tear" formatted="false">撤去</string>
+    <string name="area" formatted="false">屋根面積</string>
+    <string name="waste" formatted="false">ロス</string>
+    <string name="auto_waste" formatted="false">自動 10 / 15 %</string>
+    <string name="material" formatted="false">材料</string>
+    <string name="prices" formatted="false">単価</string>
+    <string name="total" formatted="false">見積額</string>
+    <string name="job" formatted="false">案件</string>
+    <string name="snapshot" formatted="false">版を保存</string>
+    <string name="diff" formatted="false">変更点</string>
+    <string name="pdf" formatted="false">確定見積 PDF</string>
+    <string name="free" formatted="false">無料</string>
+    <string name="basic" formatted="false">2 面・切断表・共有カード</string>
+    <string name="unlimited" formatted="false">面と建物の数は無制限</string>
+    <string name="buy" formatted="false">Pro 永久購入</string>
+    <string name="terms" formatted="false">買い切り。広告・定期購入なし。ストア規約が適用されます。</string>
+    <string name="forever" formatted="false">永久版 Pro 有効</string>
+    <string name="notfound" formatted="false">購入なし</string>
+    <string name="storeerror" formatted="false">ストアに再接続してください。</string>
+    <string name="pending" formatted="false">購入保留中</string>
+    <string name="fileerror" formatted="false">保存または読込に失敗。空き容量を確認。</string>
+    <string name="check" formatted="false">切断前に寸法と固定仕様を確認。</string>
+    <string name="setback" formatted="false">隅棟の水平距離</string>
+    <string name="equalpitch" formatted="false">同じ勾配</string>
+    <string name="roofsq" formatted="false">屋根スクエア</string>
+    <string name="measured" formatted="false">実測</string>
+</resources>

@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">Mediathek</string>
+    <string name="local" formatted="false">Lokale Dateien</string>
+    <string name="guardrail" formatted="false">Lokale Audiodateien, Sprachmemos und Videos aus Fotos · kein DRM-Streaming</string>
+    <string name="demos" formatted="false">Übungsdemos</string>
+    <string name="slots" formatted="false">Drei kostenlose Plätze · Titel jederzeit löschen und ersetzen. Unbegrenzte Wiedergabe.</string>
+    <string name="files" formatted="false">Datei importieren</string>
+    <string name="photos" formatted="false">Fotomediathek</string>
+    <string name="video" formatted="false">Video</string>
+    <string name="audio" formatted="false">Audio</string>
+    <string name="mirror" formatted="false">Spiegeln</string>
+    <string name="expand" formatted="false">Vollbild</string>
+    <string name="loop" formatted="false">Schleife</string>
+    <string name="play" formatted="false">Abspielen</string>
+    <string name="pause" formatted="false">Pause</string>
+    <string name="tempo" formatted="false">Tempo</string>
+    <string name="pitch" formatted="false">Tonhöhe</string>
+    <string name="fine" formatted="false">Feinstimmung</string>
+    <string name="saved" formatted="false">Gespeicherte Loops</string>
+    <string name="save" formatted="false">Speichern</string>
+    <string name="intro" formatted="false">Intro</string>
+    <string name="riff" formatted="false">Hauptriff</string>
+    <string name="solo" formatted="false">Solo</string>
+    <string name="delete" formatted="false">Löschen</string>
+    <string name="undo" formatted="false">Rückgängig</string>
+    <string name="trainer" formatted="false">Tempotraining</string>
+    <string name="interval" formatted="false">+{s}% alle {n} Loops</string>
+    <string name="start" formatted="false">Start</string>
+    <string name="target" formatted="false">Ziel</string>
+    <string name="step" formatted="false">Schritt</string>
+    <string name="stop" formatted="false">Stopp</string>
+    <string name="eq" formatted="false">Fokus-EQ</string>
+    <string name="bass" formatted="false">Bässe</string>
+    <string name="mid" formatted="false">Stimme / Mitten</string>
+    <string name="treble" formatted="false">Höhen</string>
+    <string name="share" formatted="false">Teilen</string>
+    <string name="card" formatted="false">Übungsfortschritt</string>
+    <string name="packout" formatted="false">Marken teilen</string>
+    <string name="packin" formatted="false">Marken zusammenführen</string>
+    <string name="wav" formatted="false">Audio exportieren</string>
+    <string name="settings" formatted="false">Einstellungen</string>
+    <string name="language" formatted="false">Sprache</string>
+    <string name="privacy" formatted="false">Datenschutz</string>
+    <string name="notice" formatted="false">Medien und Loops bleiben auf diesem Gerät. Vollständige Richtlinie im Browser öffnen.</string>
+    <string name="rate" formatted="false">LoopDeck bewerten</string>
+    <string name="review" formatted="false">Möchtest du LoopDeck bewerten?</string>
+    <string name="cancel" formatted="false">Abbrechen</string>
+    <string name="done" formatted="false">Fertig</string>
+    <string name="forever" formatted="false">Dauerhaft freigeschaltet</string>
+    <string name="benefits" formatted="false">Ein Kauf für unbegrenzte Titel und Loops, Tempotraining, Fokus-EQ, Markenpakete und WAV-Export offline.</string>
+    <string name="unlock" formatted="false">Pro freischalten</string>
+    <string name="restore" formatted="false">Käufe wiederherstellen</string>
+    <string name="storeerror" formatted="false">Store nicht verfügbar. Erneut versuchen.</string>
+    <string name="pending" formatted="false">Kauf ausstehend</string>
+    <string name="notfound" formatted="false">Kein Kauf gefunden</string>
+    <string name="fileerror" formatted="false">Datei oder Audioeinstellung konnte nicht verarbeitet werden.</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

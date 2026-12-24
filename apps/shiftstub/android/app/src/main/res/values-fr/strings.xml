@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">Services</string>
+    <string name="paycheck" formatted="false">Salaire</string>
+    <string name="jobs" formatted="false">Emplois</string>
+    <string name="hours" formatted="false">Heures</string>
+    <string name="gross" formatted="false">Salaire brut</string>
+    <string name="net" formatted="false">Net estimé</string>
+    <string name="regular" formatted="false">Normales</string>
+    <string name="ot" formatted="false">Heures sup.</string>
+    <string name="night" formatted="false">Prime de nuit</string>
+    <string name="breaktime" formatted="false">Pause</string>
+    <string name="recent" formatted="false">Services récents</string>
+    <string name="duplicate" formatted="false">Dupliquer le dernier</string>
+    <string name="punchin" formatted="false">Pointer</string>
+    <string name="punchout" formatted="false">Fin de service</string>
+    <string name="overnight" formatted="false">Service de nuit</string>
+    <string name="nextday" formatted="false">+1 j</string>
+    <string name="hrs" formatted="false"> h</string>
+    <string name="mins" formatted="false"> min</string>
+    <string name="weekend" formatted="false">Prime de week-end</string>
+    <string name="tips" formatted="false">Pourboires</string>
+    <string name="withheld" formatted="false">Retenues</string>
+    <string name="empty" formatted="false">Aucun service sur cette période</string>
+    <string name="forecast" formatted="false">Inclure le planning futur</string>
+    <string name="planned" formatted="false">Service prévu</string>
+    <string name="fourweeks" formatted="false">4 semaines · Brut / Net</string>
+    <string name="job" formatted="false">Emploi</string>
+    <string name="shift" formatted="false">Service</string>
+    <string name="name" formatted="false">Nom de l’emploi</string>
+    <string name="date" formatted="false">Date</string>
+    <string name="start" formatted="false">Début</string>
+    <string name="end" formatted="false">Fin</string>
+    <string name="pause" formatted="false">Pause non payée (min)</string>
+    <string name="rate" formatted="false">Taux horaire</string>
+    <string name="threshold" formatted="false">Seuil (heures)</string>
+    <string name="flat" formatted="false">Taux horaire fixe majoré</string>
+    <string name="daily" formatted="false">Par jour</string>
+    <string name="weekly" formatted="false">Hebdomadaire</string>
+    <string name="biweekly" formatted="false">Toutes les deux semaines</string>
+    <string name="semi" formatted="false">Deux fois par mois</string>
+    <string name="monthly" formatted="false">Mensuel</string>
+    <string name="otrate" formatted="false">Taux majoré</string>
+    <string name="from" formatted="false">Début de nuit</string>
+    <string name="to" formatted="false">Fin de nuit</string>
+    <string name="weekendrate" formatted="false">Prime horaire de week-end</string>
+    <string name="recalculate" formatted="false">Les nouveaux taux s’appliquent aussi aux services passés.</string>
+    <string name="taxes" formatted="false">Impôts et déductions</string>
+    <string name="tax" formatted="false">Impôt (%)</string>
+    <string name="deduction" formatted="false">Autres retenues (%)</string>
+    <string name="save" formatted="false">Enregistrer</string>
+    <string name="delete" formatted="false">Supprimer</string>
+    <string name="confirm" formatted="false">Confirmer la suppression</string>
+    <string name="done" formatted="false">Terminé</string>
+    <string name="settings" formatted="false">Réglages</string>
+    <string name="language" formatted="false">Langue</string>
+    <string name="privacy" formatted="false">Confidentialité</string>
+    <string name="offline" formatted="false">Vos données restent sur cet appareil. Ouvrez la politique complète dans le navigateur.</string>
+    <string name="currency" formatted="false">Devise</string>
+    <string name="weekstart" formatted="false">Début de semaine</string>
+    <string name="period" formatted="false">Période de paie</string>
+    <string name="backup" formatted="false">Sauvegarder</string>
+    <string name="restorefile" formatted="false">Restaurer la sauvegarde</string>
+    <string name="replace" formatted="false">Remplacer les données locales par cette sauvegarde vérifiée ?</string>
+    <string name="clear" formatted="false">Effacer la semaine exemple</string>
+    <string name="reset" formatted="false">Réinitialiser la démo</string>
+    <string name="rateapp" formatted="false">Évaluer ShiftStub</string>
+    <string name="review" formatted="false">Laisser un avis sur la boutique ?</string>
+    <string name="share" formatted="false">Partager</string>
+    <string name="hide" formatted="false">Masquer les montants</string>
+    <string name="card" formatted="false">Partager le récapitulatif</string>
+    <string name="pdf" formatted="false">Relevé horaire / Facture · PDF</string>
+    <string name="csv" formatted="false">Exporter tous les emplois et plannings · CSV</string>
+    <string name="importcsv" formatted="false">Importer un CSV</string>
+    <string name="benefits" formatted="false">Emplois illimités, import et export CSV, factures PDF et retenues personnalisées. Achat unique sans abonnement.</string>
+    <string name="unlock" formatted="false">Débloquer Pro</string>
+    <string name="price" formatted="false">Voir le prix en boutique</string>
+    <string name="restorebuy" formatted="false">Restaurer les achats</string>
+    <string name="forever" formatted="false">Pro à vie activé</string>
+    <string name="storeerror" formatted="false">Boutique indisponible. Réessayez plus tard.</string>
+    <string name="pending" formatted="false">Achat en attente</string>
+    <string name="notfound" formatted="false">Aucun achat trouvé</string>
+    <string name="invalid" formatted="false">Vérifiez les données ou le format du fichier.</string>
+    <string name="fileerror" formatted="false">Échec de lecture ou d’enregistrement. Vérifiez les valeurs et le stockage.</string>
+</resources>

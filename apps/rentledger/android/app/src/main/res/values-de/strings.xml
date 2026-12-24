@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RentLedger</string>
+    <string name="rl_pro" formatted="false">RentLedger Pro</string>
+    <string name="rl_zelle" formatted="false">Zelle</string>
+    <string name="rl_roll" formatted="false">Mietliste</string>
+    <string name="rl_expenses" formatted="false">Ausgaben</string>
+    <string name="rl_properties" formatted="false">Objekte</string>
+    <string name="rl_tax" formatted="false">Steuer-PDF</string>
+    <string name="rl_settings" formatted="false">Einstellungen</string>
+    <string name="rl_share" formatted="false">Teilen</string>
+    <string name="rl_hide" formatted="false">Adressen und Beträge verbergen</string>
+    <string name="rl_month" formatted="false">Monat</string>
+    <string name="rl_today" formatted="false">Dieser Monat</string>
+    <string name="rl_offline" formatted="false">100% offline</string>
+    <string name="rl_flow" formatted="false">Cashflow</string>
+    <string name="rl_noi" formatted="false">Betriebsüberschuss</string>
+    <string name="rl_vs" formatted="false">ggü.</string>
+    <string name="rl_property" formatted="false">Objekt</string>
+    <string name="rl_unit" formatted="false">Einheit</string>
+    <string name="rl_tenant" formatted="false">Mieter</string>
+    <string name="rl_status" formatted="false">Status</string>
+    <string name="rl_balance" formatted="false">Saldo</string>
+    <string name="rl_payment" formatted="false">Zahlung buchen</string>
+    <string name="rl_charge" formatted="false">Forderung</string>
+    <string name="rl_credit" formatted="false">Guthaben</string>
+    <string name="rl_settled" formatted="false">Beglichen</string>
+    <string name="rl_paid" formatted="false">Bezahlt</string>
+    <string name="rl_prepaid" formatted="false">Voraus</string>
+    <string name="rl_partial" formatted="false">Teilweise</string>
+    <string name="rl_overdue" formatted="false">Überfällig</string>
+    <string name="rl_due" formatted="false">Offen</string>
+    <string name="rl_rent" formatted="false">Miete</string>
+    <string name="rl_water" formatted="false">Nebenkostenanteil</string>
+    <string name="rl_late" formatted="false">Mahngebühr</string>
+    <string name="rl_opening" formatted="false">Anfangssaldo</string>
+    <string name="rl_bank" formatted="false">Überweisung</string>
+    <string name="rl_check" formatted="false">Scheck</string>
+    <string name="rl_cash" formatted="false">Bargeld</string>
+    <string name="rl_weekly" formatted="false">Wöchentlich</string>
+    <string name="rl_fortnightly" formatted="false">Alle 14 Tage</string>
+    <string name="rl_monthly" formatted="false">Monatlich</string>
+    <string name="rl_date" formatted="false">Datum</string>
+    <string name="rl_amount" formatted="false">Betrag</string>
+    <string name="rl_expense" formatted="false">Ausgabe</string>
+    <string name="rl_advertising" formatted="false">Werbung</string>
+    <string name="rl_insurance" formatted="false">Versicherung</string>
+    <string name="rl_interest" formatted="false">Hypothekenzinsen</string>
+    <string name="rl_repairs" formatted="false">Reparaturen</string>
+    <string name="rl_supplies" formatted="false">Material</string>
+    <string name="rl_taxes" formatted="false">Grundsteuer</string>
+    <string name="rl_utilities" formatted="false">Versorgung</string>
+    <string name="rl_management" formatted="false">Verwaltung</string>
+    <string name="rl_other" formatted="false">Sonstiges</string>
+    <string name="rl_hoa" formatted="false">WEG-Beitrag</string>
+    <string name="rl_total" formatted="false">Gesamt</string>
+    <string name="rl_net" formatted="false">Nettomietertrag</string>
+    <string name="rl_income" formatted="false">Mieteinnahmen</string>
+    <string name="rl_deduct" formatted="false">Absetzbar</string>
+    <string name="rl_nontax" formatted="false">Steuerfrei</string>
+    <string name="rl_note" formatted="false">Firma / Notiz</string>
+    <string name="rl_recurring" formatted="false">Monatlich wiederholen</string>
+    <string name="rl_post" formatted="false">Monatsausgaben buchen</string>
+    <string name="rl_postrent" formatted="false">Miete buchen</string>
+    <string name="rl_add" formatted="false">Einheit hinzufügen</string>
+    <string name="rl_edit" formatted="false">Einheit ändern</string>
+    <string name="rl_ledger" formatted="false">Einzelposten</string>
+    <string name="rl_owner" formatted="false">Eigentumsanteil %</string>
+    <string name="rl_start" formatted="false">Erste Fälligkeit</string>
+    <string name="rl_lease" formatted="false">Mietende</string>
+    <string name="rl_safety" formatted="false">Gas- / Sicherheitsprüfung</string>
+    <string name="rl_soon" formatted="false">In 30 Tagen</string>
+    <string name="rl_auto" formatted="false">Älteste zuerst</string>
+    <string name="rl_priority" formatted="false">Zuerst diesen Posten, dann die ältesten</string>
+    <string name="rl_save" formatted="false">Speichern</string>
+    <string name="rl_statement" formatted="false">Mieterabrechnung PDF</string>
+    <string name="rl_annual" formatted="false">Jahressteuerbericht PDF</string>
+    <string name="rl_language" formatted="false">Sprache</string>
+    <string name="rl_format" formatted="false">Datumsformat</string>
+    <string name="rl_currency" formatted="false">Währung</string>
+    <string name="rl_privacy" formatted="false">Datenschutz</string>
+    <string name="rl_lock" formatted="false">App-Sperre</string>
+    <string name="rl_face" formatted="false">Lokale Mietliste entsperren.</string>
+    <string name="rl_locked" formatted="false">Gesperrt. Später erneut versuchen.</string>
+    <string name="rl_pin" formatted="false">Vierstellige PIN eingeben</string>
+    <string name="rl_setpin" formatted="false">Vierstellige PIN festlegen</string>
+    <string name="rl_unlock" formatted="false">Freischalten</string>
+    <string name="rl_csv" formatted="false">Gesamtes Konto als CSV</string>
+    <string name="rl_backup" formatted="false">Portable Sicherung</string>
+    <string name="rl_recover" formatted="false">Sicherung prüfen und laden</string>
+    <string name="rl_import" formatted="false">CSV importieren</string>
+    <string name="rl_preview" formatted="false">Importvorschau</string>
+    <string name="rl_replace" formatted="false">Speichern ersetzt alle Daten durch diese geprüfte Sicherung.</string>
+    <string name="rl_clear" formatted="false">Demoeinheiten samt Daten löschen</string>
+    <string name="rl_reset" formatted="false">Demo zurücksetzen</string>
+    <string name="rl_demoonly" formatted="false">Nur leere oder reine Demodaten zurücksetzbar.</string>
+    <string name="rl_photo" formatted="false">Beleg scannen und anhängen</string>
+    <string name="rl_sample" formatted="false">Musterbeleg scannen</string>
+    <string name="rl_manual" formatted="false">Beleg prüfen und Summe eingeben.</string>
+    <string name="rl_about" formatted="false">Über RentLedger</string>
+    <string name="rl_rate" formatted="false">RentLedger bewerten</string>
+    <string name="rl_review" formatted="false">Erfahrung im Store teilen?</string>
+    <string name="rl_price" formatted="false">Store-Preis abrufen</string>
+    <string name="rl_restore" formatted="false">Kauf wiederherstellen</string>
+    <string name="rl_forever" formatted="false">Pro dauerhaft aktiv</string>
+    <string name="rl_storeerror" formatted="false">Store nicht erreichbar. Später erneut versuchen.</string>
+    <string name="rl_notfound" formatted="false">Kein Kauf gefunden</string>
+    <string name="rl_pending" formatted="false">Kauf ausstehend</string>
+    <string name="rl_fileerror" formatted="false">Datei nicht lesbar oder nicht speicherbar.</string>
+    <string name="rl_invalid" formatted="false">Beträge, Daten und Pflichtfelder prüfen.</string>
+    <string name="rl_free" formatted="false">Dauerhaft gratis · 2 Einheiten, Einzelposten, regelmäßige Kosten, Beleg-OCR, Sicherungen und unbegrenzter CSV-Export.</string>
+    <string name="rl_benefits" formatted="false">Einmalkauf · Unbegrenzte Objekte und Einheiten, CSV-Massenimport, Eigentümeranteile, Mieterabrechnungen und jährliche Schedule-E-PDFs.</string>
+    <string name="rl_pitch" formatted="false">100% offline · Zelle, Überweisungen und Schecks erfassen. Ohne Bankanmeldung, Monatsgebühr oder automatische Mietermails.</string>
+    <string name="rl_notice" formatted="false">Daten und Belege bleiben bis zum Export auf dem Gerät. Die Richtlinie öffnet sich im Browser.</string>
+</resources>

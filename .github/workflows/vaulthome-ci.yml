@@ -1,0 +1,128 @@
+name: VaultHome Dual-Platform CI
+
+on:
+  push:
+    branches: [app/vaulthome]
+    paths:
+      - 'apps/vaulthome/**'
+      - '.github/workflows/vaulthome-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Android Build, Release AAB, Test & Permission Gate
+    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/vaulthome'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check assets, translations and portable backup
+        shell: pwsh
+        run: ./apps/vaulthome/check.ps1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Accept Android SDK licenses & ensure API 36
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses < <(yes) > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Debug APK, Release AAB, JUnit & Lint
+        working-directory: apps/vaulthome/android
+        run: |
+          chmod +x ./gradlew
+          bash ./gradlew --no-daemon :app:assembleDebug :app:bundleRelease :app:testDebugUnitTest :app:lintDebug
+      - name: Verify BILLING is the only packaged permission
+        run: |
+          set -euo pipefail
+          apk=apps/vaulthome/android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > badging.txt
+          grep -F "package: name='com.lauraco.vaulthome'" badging.txt
+          perms=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump permissions "$apk" | grep '^uses-permission')
+          echo "$perms"
+          test "$perms" = "uses-permission: name='com.android.vending.BILLING'"
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          manifests = list(Path('apps/vaulthome/android/app/build/intermediates').glob('merged_manifest*/release/**/AndroidManifest.xml'))
+          assert manifests, 'No release manifest'
+          for path in manifests:
+              root = ElementTree.parse(path).getroot()
+              grants = {n.get('{http://schemas.android.com/apk/res/android}name') for n in root if n.tag.startswith('uses-permission')}
+              assert grants == {'com.android.vending.BILLING'}, (path, grants)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VaultHome-Android-Debug-APK
+          path: apps/vaulthome/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Sign Release AAB and verify UPLOAD.RSA
+        working-directory: apps/vaulthome/android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_B64"
+          umask 077
+          : "${KEYSTORE_PASS:?Missing keystore password}" "${KEY_ALIAS:?Missing key alias}" "${KEY_PASS:?Missing key password}"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > upload-keystore.jks
+          test -s upload-keystore.jks
+          aab=app/build/outputs/bundle/release/app-release.aab
+          jarsigner -keystore upload-keystore.jks -storepass:env KEYSTORE_PASS -keypass:env KEY_PASS \
+            -sigfile UPLOAD -digestalg SHA-256 -sigalg SHA256withRSA "$aab" "$KEY_ALIAS"
+          jarsigner -verify -verbose "$aab" > "$RUNNER_TEMP/vaulthome-verify.txt"
+          grep -F 'jar verified.' "$RUNNER_TEMP/vaulthome-verify.txt"
+          unzip -Z1 "$aab" | grep -Fx META-INF/UPLOAD.RSA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VaultHome-Android-Release-AAB
+          path: apps/vaulthome/android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+      - name: Clean signing material
+        if: always()
+        working-directory: apps/vaulthome/android
+        run: rm -f upload-keystore.jks key.properties
+
+  ios:
+    name: iOS SwiftUI Build & XCTest
+    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/vaulthome'
+    runs-on: macos-15
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/vaulthome/ios
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        run: xcodegen generate
+      - name: Build & Run XCTest on iOS Simulator
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
+          xcodebuild -project VaultHome.xcodeproj -scheme VaultHome -configuration Debug \
+            -destination "platform=iOS Simulator,id=$id" -resultBundlePath VaultHome.xcresult \
+            -derivedDataPath build/dd CODE_SIGNING_ALLOWED=NO test
+      - name: Verify compiled VaultHome brand asset
+        run: |
+          xcrun assetutil --info build/dd/Build/Products/Debug-iphonesimulator/VaultHome.app/Assets.car > build/assets.json
+          grep -q vaulthome_brand build/assets.json
+          grep -q AppIcon build/assets.json
+          python3 - <<'PY'
+          import plistlib
+          with open("build/dd/Build/Products/Debug-iphonesimulator/VaultHome.app/Info.plist","rb") as f:
+              assert plistlib.load(f)["UIDeviceFamily"] == [1]
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VaultHome-iOS-XCTest
+          path: apps/vaulthome/ios/VaultHome.xcresult
+          if-no-files-found: ignore

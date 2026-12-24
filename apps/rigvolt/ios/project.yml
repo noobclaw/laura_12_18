@@ -1,0 +1,58 @@
+name: RigVolt
+options:
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: "1"
+targets:
+  RigVolt:
+    type: application
+    platform: iOS
+    info:
+      path: RigVolt/Info.plist
+      properties:
+        UIAppFonts: [inter500.ttf, inter700.ttf]
+        UILaunchScreen: {}
+        CFBundleDisplayName: RigVolt
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
+    sources:
+      - path: RigVolt
+        excludes: [PrivacyInfo.xcprivacy]
+      - path: RigVolt/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.rigvolt
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  RigVoltTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RigVoltTests
+    dependencies:
+      - target: RigVolt
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lauraco.rigvolt.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/RigVolt.app/RigVolt"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  RigVolt:
+    build:
+      targets:
+        RigVolt: all
+    test:
+      targets:
+        - RigVoltTests

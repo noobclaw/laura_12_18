@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RentLedger</string>
+    <string name="rl_pro" formatted="false">RentLedger Pro</string>
+    <string name="rl_zelle" formatted="false">Zelle</string>
+    <string name="rl_roll" formatted="false">Rent Roll</string>
+    <string name="rl_expenses" formatted="false">Expenses</string>
+    <string name="rl_properties" formatted="false">Properties</string>
+    <string name="rl_tax" formatted="false">Tax PDF</string>
+    <string name="rl_settings" formatted="false">Settings</string>
+    <string name="rl_share" formatted="false">Share</string>
+    <string name="rl_hide" formatted="false">Hide Addresses &amp; Dollars</string>
+    <string name="rl_month" formatted="false">Month</string>
+    <string name="rl_today" formatted="false">This month</string>
+    <string name="rl_offline" formatted="false">100% Offline</string>
+    <string name="rl_flow" formatted="false">Cash flow</string>
+    <string name="rl_noi" formatted="false">Net operating income</string>
+    <string name="rl_vs" formatted="false">vs</string>
+    <string name="rl_property" formatted="false">Property</string>
+    <string name="rl_unit" formatted="false">Unit</string>
+    <string name="rl_tenant" formatted="false">Tenant</string>
+    <string name="rl_status" formatted="false">Status</string>
+    <string name="rl_balance" formatted="false">Balance</string>
+    <string name="rl_payment" formatted="false">Log payment</string>
+    <string name="rl_charge" formatted="false">Charge</string>
+    <string name="rl_credit" formatted="false">Credit</string>
+    <string name="rl_settled" formatted="false">Settled</string>
+    <string name="rl_paid" formatted="false">Paid</string>
+    <string name="rl_prepaid" formatted="false">Prepaid</string>
+    <string name="rl_partial" formatted="false">Partial</string>
+    <string name="rl_overdue" formatted="false">Overdue</string>
+    <string name="rl_due" formatted="false">Due</string>
+    <string name="rl_rent" formatted="false">Rent</string>
+    <string name="rl_water" formatted="false">Water / utility split</string>
+    <string name="rl_late" formatted="false">Late fee</string>
+    <string name="rl_opening" formatted="false">Opening balance</string>
+    <string name="rl_bank" formatted="false">Bank transfer</string>
+    <string name="rl_check" formatted="false">Check</string>
+    <string name="rl_cash" formatted="false">Cash</string>
+    <string name="rl_weekly" formatted="false">Weekly</string>
+    <string name="rl_fortnightly" formatted="false">Every 14 days</string>
+    <string name="rl_monthly" formatted="false">Monthly</string>
+    <string name="rl_date" formatted="false">Date</string>
+    <string name="rl_amount" formatted="false">Amount</string>
+    <string name="rl_expense" formatted="false">Expense</string>
+    <string name="rl_advertising" formatted="false">Advertising</string>
+    <string name="rl_insurance" formatted="false">Insurance</string>
+    <string name="rl_interest" formatted="false">Mortgage interest</string>
+    <string name="rl_repairs" formatted="false">Repairs</string>
+    <string name="rl_supplies" formatted="false">Supplies</string>
+    <string name="rl_taxes" formatted="false">Property taxes</string>
+    <string name="rl_utilities" formatted="false">Utilities</string>
+    <string name="rl_management" formatted="false">Management</string>
+    <string name="rl_other" formatted="false">Other</string>
+    <string name="rl_hoa" formatted="false">HOA dues</string>
+    <string name="rl_total" formatted="false">Total</string>
+    <string name="rl_net" formatted="false">Net rental income</string>
+    <string name="rl_income" formatted="false">Rent received</string>
+    <string name="rl_deduct" formatted="false">Tax deductible</string>
+    <string name="rl_nontax" formatted="false">Non-taxable</string>
+    <string name="rl_note" formatted="false">Vendor / notes</string>
+    <string name="rl_recurring" formatted="false">Repeat monthly</string>
+    <string name="rl_post" formatted="false">Post monthly recurring</string>
+    <string name="rl_postrent" formatted="false">Post rent</string>
+    <string name="rl_add" formatted="false">Add unit</string>
+    <string name="rl_edit" formatted="false">Edit unit</string>
+    <string name="rl_ledger" formatted="false">Itemized ledger</string>
+    <string name="rl_owner" formatted="false">Property ownership %</string>
+    <string name="rl_start" formatted="false">First rent due</string>
+    <string name="rl_lease" formatted="false">Lease expiry</string>
+    <string name="rl_safety" formatted="false">Gas / safety certificate</string>
+    <string name="rl_soon" formatted="false">Within 30 days</string>
+    <string name="rl_auto" formatted="false">Oldest first</string>
+    <string name="rl_priority" formatted="false">Pay this charge first, then oldest open items</string>
+    <string name="rl_save" formatted="false">Save</string>
+    <string name="rl_statement" formatted="false">Tenant statement PDF</string>
+    <string name="rl_annual" formatted="false">Annual tax binder PDF</string>
+    <string name="rl_language" formatted="false">Language</string>
+    <string name="rl_format" formatted="false">Date format</string>
+    <string name="rl_currency" formatted="false">Currency</string>
+    <string name="rl_privacy" formatted="false">Privacy policy</string>
+    <string name="rl_lock" formatted="false">App lock</string>
+    <string name="rl_face" formatted="false">Unlock your local rent ledger.</string>
+    <string name="rl_locked" formatted="false">Locked. Try again later.</string>
+    <string name="rl_pin" formatted="false">Enter four-digit PIN</string>
+    <string name="rl_setpin" formatted="false">Set four-digit PIN</string>
+    <string name="rl_unlock" formatted="false">Unlock</string>
+    <string name="rl_csv" formatted="false">Export full ledger CSV</string>
+    <string name="rl_backup" formatted="false">Portable backup</string>
+    <string name="rl_recover" formatted="false">Verify and restore backup</string>
+    <string name="rl_import" formatted="false">Import CSV</string>
+    <string name="rl_preview" formatted="false">Import preview</string>
+    <string name="rl_replace" formatted="false">Saving will replace all current records with this verified backup.</string>
+    <string name="rl_clear" formatted="false">Clear demo units and their records</string>
+    <string name="rl_reset" formatted="false">Reset demo portfolio</string>
+    <string name="rl_demoonly" formatted="false">Reset needs an empty or demo-only ledger.</string>
+    <string name="rl_photo" formatted="false">Scan and attach receipt</string>
+    <string name="rl_sample" formatted="false">Scan sample receipt</string>
+    <string name="rl_manual" formatted="false">Check the receipt and enter the total.</string>
+    <string name="rl_about" formatted="false">About RentLedger</string>
+    <string name="rl_rate" formatted="false">Rate RentLedger</string>
+    <string name="rl_review" formatted="false">Share your experience in the store?</string>
+    <string name="rl_price" formatted="false">Check store price</string>
+    <string name="rl_restore" formatted="false">Restore purchase</string>
+    <string name="rl_forever" formatted="false">Lifetime Pro unlocked</string>
+    <string name="rl_storeerror" formatted="false">Store unavailable. Try again later.</string>
+    <string name="rl_notfound" formatted="false">No purchase found</string>
+    <string name="rl_pending" formatted="false">Purchase pending</string>
+    <string name="rl_fileerror" formatted="false">Could not read or save this file.</string>
+    <string name="rl_invalid" formatted="false">Check amounts, dates and required fields.</string>
+    <string name="rl_free" formatted="false">Free forever · 2 units, itemized ledger, recurring expenses, receipt OCR, backups and unlimited CSV exports.</string>
+    <string name="rl_benefits" formatted="false">One lifetime purchase · Unlimited properties and units, bulk CSV import, co-owner splits, tenant statements and annual Schedule E PDFs.</string>
+    <string name="rl_pitch" formatted="false">100% Offline Landlord Accounting — Log Zelle/Bank/Check payments with zero bank logins, zero monthly fees, and zero surprise emails to tenants</string>
+    <string name="rl_notice" formatted="false">Records and receipts stay on this device until you export them. The full policy opens in your browser.</string>
+</resources>

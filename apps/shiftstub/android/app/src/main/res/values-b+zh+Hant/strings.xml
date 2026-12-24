@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">班次</string>
+    <string name="paycheck" formatted="false">工資</string>
+    <string name="jobs" formatted="false">工作</string>
+    <string name="hours" formatted="false">工時</string>
+    <string name="gross" formatted="false">總薪資</string>
+    <string name="net" formatted="false">預估實領</string>
+    <string name="regular" formatted="false">一般</string>
+    <string name="ot" formatted="false">加班</string>
+    <string name="night" formatted="false">夜班加給</string>
+    <string name="breaktime" formatted="false">休息</string>
+    <string name="recent" formatted="false">近期班次</string>
+    <string name="duplicate" formatted="false">複製上一班</string>
+    <string name="punchin" formatted="false">上班打卡</string>
+    <string name="punchout" formatted="false">下班打卡</string>
+    <string name="overnight" formatted="false">跨夜班次</string>
+    <string name="nextday" formatted="false">+1天</string>
+    <string name="hrs" formatted="false">時</string>
+    <string name="mins" formatted="false">分</string>
+    <string name="weekend" formatted="false">週末加給</string>
+    <string name="tips" formatted="false">小費</string>
+    <string name="withheld" formatted="false">預扣金額</string>
+    <string name="empty" formatted="false">本期沒有班次</string>
+    <string name="forecast" formatted="false">包含未來排班</string>
+    <string name="planned" formatted="false">預排班次</string>
+    <string name="fourweeks" formatted="false">四週 · 總額 / 實領</string>
+    <string name="job" formatted="false">工作</string>
+    <string name="shift" formatted="false">班次</string>
+    <string name="name" formatted="false">工作名稱</string>
+    <string name="date" formatted="false">日期</string>
+    <string name="start" formatted="false">開始</string>
+    <string name="end" formatted="false">結束</string>
+    <string name="pause" formatted="false">無薪休息（分）</string>
+    <string name="rate" formatted="false">時薪</string>
+    <string name="threshold" formatted="false">加班門檻（小時）</string>
+    <string name="flat" formatted="false">固定加班時薪</string>
+    <string name="daily" formatted="false">每日</string>
+    <string name="weekly" formatted="false">每週</string>
+    <string name="biweekly" formatted="false">每兩週</string>
+    <string name="semi" formatted="false">每月兩次</string>
+    <string name="monthly" formatted="false">每月</string>
+    <string name="otrate" formatted="false">加班費率</string>
+    <string name="from" formatted="false">夜班開始</string>
+    <string name="to" formatted="false">夜班結束</string>
+    <string name="weekendrate" formatted="false">週末每小時加給</string>
+    <string name="recalculate" formatted="false">費率變更會重新計算此工作的所有舊班次。</string>
+    <string name="taxes" formatted="false">稅金與扣款</string>
+    <string name="tax" formatted="false">稅率 (%)</string>
+    <string name="deduction" formatted="false">其他扣款 (%)</string>
+    <string name="save" formatted="false">儲存</string>
+    <string name="delete" formatted="false">刪除</string>
+    <string name="confirm" formatted="false">確認刪除</string>
+    <string name="done" formatted="false">完成</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">語言</string>
+    <string name="privacy" formatted="false">隱私權政策</string>
+    <string name="offline" formatted="false">紀錄只存於此裝置。請在瀏覽器分頁查看完整隱私權政策。</string>
+    <string name="currency" formatted="false">貨幣</string>
+    <string name="weekstart" formatted="false">每週起始日</string>
+    <string name="period" formatted="false">薪資週期</string>
+    <string name="backup" formatted="false">儲存備份</string>
+    <string name="restorefile" formatted="false">還原備份</string>
+    <string name="replace" formatted="false">以此驗證過的備份取代本機紀錄？</string>
+    <string name="clear" formatted="false">清除範例週</string>
+    <string name="reset" formatted="false">重設範例週</string>
+    <string name="rateapp" formatted="false">為 ShiftStub 評分</string>
+    <string name="review" formatted="false">想在商店留下評論嗎？</string>
+    <string name="share" formatted="false">分享</string>
+    <string name="hide" formatted="false">隱藏薪資金額</string>
+    <string name="card" formatted="false">分享摘要卡片</string>
+    <string name="pdf" formatted="false">工時表 / 薪資請款單 · PDF</string>
+    <string name="csv" formatted="false">匯出所有工作與排班 · CSV</string>
+    <string name="importcsv" formatted="false">匯入 CSV</string>
+    <string name="benefits" formatted="false">不限工作數、CSV 匯入匯出、PDF 請款單與自訂預扣。買斷免訂閱。</string>
+    <string name="unlock" formatted="false">解鎖 Pro</string>
+    <string name="price" formatted="false">查看商店價格</string>
+    <string name="restorebuy" formatted="false">回復購買</string>
+    <string name="forever" formatted="false">已永久啟用 Pro</string>
+    <string name="storeerror" formatted="false">商店無法使用，請稍後再試。</string>
+    <string name="pending" formatted="false">購買處理中</string>
+    <string name="notfound" formatted="false">找不到購買紀錄</string>
+    <string name="invalid" formatted="false">請檢查輸入或檔案格式。</string>
+    <string name="fileerror" formatted="false">讀寫失敗，請檢查數值與儲存空間。</string>
+</resources>

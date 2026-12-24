@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">보관함</string>
+    <string name="local" formatted="false">로컬 파일</string>
+    <string name="guardrail" formatted="false">로컬 오디오, 음성 메모 및 갤러리 동영상 지원 · DRM 스트리밍 제외</string>
+    <string name="demos" formatted="false">연습 데모</string>
+    <string name="slots" formatted="false">무료 3곡 · 언제든 삭제하고 교체하세요. 재생 시간 무제한.</string>
+    <string name="files" formatted="false">파일 가져오기</string>
+    <string name="photos" formatted="false">갤러리 동영상</string>
+    <string name="video" formatted="false">동영상</string>
+    <string name="audio" formatted="false">오디오</string>
+    <string name="mirror" formatted="false">좌우 반전</string>
+    <string name="expand" formatted="false">전체 화면</string>
+    <string name="loop" formatted="false">반복</string>
+    <string name="play" formatted="false">재생</string>
+    <string name="pause" formatted="false">일시 정지</string>
+    <string name="tempo" formatted="false">템포</string>
+    <string name="pitch" formatted="false">음정</string>
+    <string name="fine" formatted="false">미세 조정</string>
+    <string name="saved" formatted="false">저장한 반복</string>
+    <string name="save" formatted="false">저장</string>
+    <string name="intro" formatted="false">도입부</string>
+    <string name="riff" formatted="false">메인 리프</string>
+    <string name="solo" formatted="false">솔로</string>
+    <string name="delete" formatted="false">삭제</string>
+    <string name="undo" formatted="false">실행 취소</string>
+    <string name="trainer" formatted="false">속도 훈련</string>
+    <string name="interval" formatted="false">{n}회마다 +{s}%</string>
+    <string name="start" formatted="false">시작</string>
+    <string name="target" formatted="false">목표</string>
+    <string name="step" formatted="false">증가량</string>
+    <string name="stop" formatted="false">정지</string>
+    <string name="eq" formatted="false">포커스 EQ</string>
+    <string name="bass" formatted="false">저음</string>
+    <string name="mid" formatted="false">보컬 / 중음</string>
+    <string name="treble" formatted="false">고음</string>
+    <string name="share" formatted="false">공유</string>
+    <string name="card" formatted="false">연습 진행 상황</string>
+    <string name="packout" formatted="false">마커 공유</string>
+    <string name="packin" formatted="false">마커 병합</string>
+    <string name="wav" formatted="false">오디오 내보내기</string>
+    <string name="settings" formatted="false">설정</string>
+    <string name="language" formatted="false">언어</string>
+    <string name="privacy" formatted="false">개인정보 처리방침</string>
+    <string name="notice" formatted="false">미디어와 반복은 기기에 저장됩니다. 브라우저에서 전체 정책을 확인하세요.</string>
+    <string name="rate" formatted="false">LoopDeck 평가</string>
+    <string name="review" formatted="false">LoopDeck을 평가하시겠어요?</string>
+    <string name="cancel" formatted="false">취소</string>
+    <string name="done" formatted="false">완료</string>
+    <string name="forever" formatted="false">평생 이용</string>
+    <string name="benefits" formatted="false">한 번 구매로 무제한 곡과 반복 저장, 속도 훈련, EQ, 마커 팩, 오프라인 WAV 내보내기를 이용하세요.</string>
+    <string name="unlock" formatted="false">Pro 잠금 해제</string>
+    <string name="restore" formatted="false">구매 복원</string>
+    <string name="storeerror" formatted="false">스토어 연결 실패. 다시 시도하세요.</string>
+    <string name="pending" formatted="false">구매 대기 중</string>
+    <string name="notfound" formatted="false">구매 내역 없음</string>
+    <string name="fileerror" formatted="false">파일 또는 오디오 설정을 처리할 수 없습니다.</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

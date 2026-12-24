@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">坡度</string>
+    <string name="metal" formatted="false">立邊咬合</string>
+    <string name="takeoff" formatted="false">算量</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">語言</string>
+    <string name="privacy" formatted="false">隱私權政策</string>
+    <string name="units" formatted="false">單位</string>
+    <string name="restore" formatted="false">恢復購買</string>
+    <string name="rate" formatted="false">評價 RoofSeam</string>
+    <string name="share" formatted="false">分享估價</string>
+    <string name="save" formatted="false">儲存</string>
+    <string name="cancel" formatted="false">取消</string>
+    <string name="edit" formatted="false">編輯參數</string>
+    <string name="angle" formatted="false">角度</string>
+    <string name="slope" formatted="false">坡度係數</string>
+    <string name="diagonal" formatted="false">斜脊 / 天溝</string>
+    <string name="live" formatted="false">測量傾角</string>
+    <string name="manual" formatted="false">感測器無法使用，請用滑桿。</string>
+    <string name="hold" formatted="false">手機平貼斜面，點按鎖定。</string>
+    <string name="planes" formatted="false">屋面</string>
+    <string name="building" formatted="false">建築</string>
+    <string name="addplane" formatted="false">新增屋面</string>
+    <string name="remove" formatted="false">移除屋面</string>
+    <string name="gable" formatted="false">山牆面</string>
+    <string name="hip" formatted="false">斜脊漸縮</string>
+    <string name="valley" formatted="false">天溝漸縮</string>
+    <string name="shed" formatted="false">單坡</string>
+    <string name="dormer" formatted="false">老虎窗</string>
+    <string name="type" formatted="false">屋面類型</string>
+    <string name="eave" formatted="false">簷口寬度</string>
+    <string name="run" formatted="false">水平進深</string>
+    <string name="rafter" formatted="false">椽長</string>
+    <string name="coverage" formatted="false">有效板寬</string>
+    <string name="gauge" formatted="false">板材</string>
+    <string name="steel24" formatted="false">24ga 鋼</string>
+    <string name="steel26" formatted="false">26ga 鋼</string>
+    <string name="aluminum" formatted="false">0.032″ 鋁</string>
+    <string name="spacing" formatted="false">夾具中心距</string>
+    <string name="hem" formatted="false">簷口摺邊</string>
+    <string name="elevation" formatted="false">板材立面</string>
+    <string name="panels" formatted="false">板數</string>
+    <string name="coil" formatted="false">捲材總長</string>
+    <string name="cuts" formatted="false">裁板清單</string>
+    <string name="export" formatted="false">匯出</string>
+    <string name="pair" formatted="false">配對</string>
+    <string name="length" formatted="false">裁切長度</string>
+    <string name="qty" formatted="false">數量</string>
+    <string name="cuttype" formatted="false">切型</string>
+    <string name="square" formatted="false">直切</string>
+    <string name="tapered" formatted="false">斜切</string>
+    <string name="trim" formatted="false">收邊和扣件</string>
+    <string name="ridge" formatted="false">屋脊蓋板</string>
+    <string name="drip" formatted="false">滴水邊</string>
+    <string name="rake" formatted="false">山牆收邊</string>
+    <string name="flashing" formatted="false">W 型天溝</string>
+    <string name="closure" formatted="false">Z 型封邊</string>
+    <string name="clips" formatted="false">隱藏夾具</string>
+    <string name="screws" formatted="false">扁頭螺絲</string>
+    <string name="shingles" formatted="false">疊層瀝青瓦</string>
+    <string name="bundles" formatted="false">瓦包</string>
+    <string name="underlay" formatted="false">墊層捲</string>
+    <string name="shield" formatted="false">防冰水捲</string>
+    <string name="starter" formatted="false">起始條</string>
+    <string name="nails" formatted="false">屋面釘</string>
+    <string name="labor" formatted="false">人工</string>
+    <string name="tear" formatted="false">拆除</string>
+    <string name="area" formatted="false">屋面面積</string>
+    <string name="waste" formatted="false">損耗</string>
+    <string name="auto_waste" formatted="false">自動 10 / 15 %</string>
+    <string name="material" formatted="false">材料</string>
+    <string name="prices" formatted="false">單價</string>
+    <string name="total" formatted="false">估價</string>
+    <string name="job" formatted="false">專案</string>
+    <string name="snapshot" formatted="false">儲存版本</string>
+    <string name="diff" formatted="false">版本差異</string>
+    <string name="pdf" formatted="false">鎖定報價 PDF</string>
+    <string name="free" formatted="false">免費</string>
+    <string name="basic" formatted="false">2 個屋面 · 裁板清單 · 分享卡</string>
+    <string name="unlimited" formatted="false">不限屋面和建築數量</string>
+    <string name="buy" formatted="false">終身解鎖 Pro</string>
+    <string name="terms" formatted="false">一次付費，無廣告或訂閱。適用商店條款。</string>
+    <string name="forever" formatted="false">終身 Pro 已啟用</string>
+    <string name="notfound" formatted="false">找不到購買紀錄</string>
+    <string name="storeerror" formatted="false">商店無法使用，請重試。</string>
+    <string name="pending" formatted="false">等待購買確認</string>
+    <string name="fileerror" formatted="false">無法儲存或開啟，請檢查儲存空間。</string>
+    <string name="check" formatted="false">裁切前核實尺寸及固定方案。</string>
+    <string name="setback" formatted="false">斜脊水平退距</string>
+    <string name="equalpitch" formatted="false">等坡度</string>
+    <string name="roofsq" formatted="false">屋面方數</string>
+    <string name="measured" formatted="false">實測</string>
+</resources>

@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">Turnos</string>
+    <string name="paycheck" formatted="false">Salário</string>
+    <string name="jobs" formatted="false">Empregos</string>
+    <string name="hours" formatted="false">Horas</string>
+    <string name="gross" formatted="false">Bruto</string>
+    <string name="net" formatted="false">Líquido est.</string>
+    <string name="regular" formatted="false">Normais</string>
+    <string name="ot" formatted="false">Extras</string>
+    <string name="night" formatted="false">Adic. noturno</string>
+    <string name="breaktime" formatted="false">Pausa</string>
+    <string name="recent" formatted="false">Turnos recentes</string>
+    <string name="duplicate" formatted="false">Duplicar último</string>
+    <string name="punchin" formatted="false">Entrada</string>
+    <string name="punchout" formatted="false">Saída</string>
+    <string name="overnight" formatted="false">Turno noturno</string>
+    <string name="nextday" formatted="false">+1 d</string>
+    <string name="hrs" formatted="false"> h</string>
+    <string name="mins" formatted="false"> min</string>
+    <string name="weekend" formatted="false">Adicional de fim de semana</string>
+    <string name="tips" formatted="false">Gorjetas</string>
+    <string name="withheld" formatted="false">Descontos</string>
+    <string name="empty" formatted="false">Nenhum turno neste período</string>
+    <string name="forecast" formatted="false">Incluir escala futura</string>
+    <string name="planned" formatted="false">Turno previsto</string>
+    <string name="fourweeks" formatted="false">4 semanas · Bruto / Líquido</string>
+    <string name="job" formatted="false">Emprego</string>
+    <string name="shift" formatted="false">Turno</string>
+    <string name="name" formatted="false">Nome do emprego</string>
+    <string name="date" formatted="false">Data</string>
+    <string name="start" formatted="false">Início</string>
+    <string name="end" formatted="false">Fim</string>
+    <string name="pause" formatted="false">Pausa não paga (min)</string>
+    <string name="rate" formatted="false">Valor por hora</string>
+    <string name="threshold" formatted="false">Limite (horas)</string>
+    <string name="flat" formatted="false">Valor fixo por hora extra</string>
+    <string name="daily" formatted="false">Diário</string>
+    <string name="weekly" formatted="false">Semanal</string>
+    <string name="biweekly" formatted="false">A cada duas semanas</string>
+    <string name="semi" formatted="false">Duas vezes ao mês</string>
+    <string name="monthly" formatted="false">Mensal</string>
+    <string name="otrate" formatted="false">Taxa de hora extra</string>
+    <string name="from" formatted="false">Início da noite</string>
+    <string name="to" formatted="false">Fim da noite</string>
+    <string name="weekendrate" formatted="false">Extra por hora no fim de semana</string>
+    <string name="recalculate" formatted="false">As novas taxas também valem para turnos anteriores.</string>
+    <string name="taxes" formatted="false">Impostos e descontos</string>
+    <string name="tax" formatted="false">Imposto (%)</string>
+    <string name="deduction" formatted="false">Outros descontos (%)</string>
+    <string name="save" formatted="false">Salvar</string>
+    <string name="delete" formatted="false">Excluir</string>
+    <string name="confirm" formatted="false">Confirmar exclusão</string>
+    <string name="done" formatted="false">Concluído</string>
+    <string name="settings" formatted="false">Configurações</string>
+    <string name="language" formatted="false">Idioma</string>
+    <string name="privacy" formatted="false">Política de privacidade</string>
+    <string name="offline" formatted="false">Os dados ficam no dispositivo. Abra a política completa no navegador.</string>
+    <string name="currency" formatted="false">Moeda</string>
+    <string name="weekstart" formatted="false">Início da semana</string>
+    <string name="period" formatted="false">Período de pagamento</string>
+    <string name="backup" formatted="false">Salvar backup</string>
+    <string name="restorefile" formatted="false">Restaurar backup</string>
+    <string name="replace" formatted="false">Substituir dados locais pelo backup verificado?</string>
+    <string name="clear" formatted="false">Limpar semana de exemplo</string>
+    <string name="reset" formatted="false">Restaurar exemplo</string>
+    <string name="rateapp" formatted="false">Avaliar ShiftStub</string>
+    <string name="review" formatted="false">Quer deixar uma avaliação na loja?</string>
+    <string name="share" formatted="false">Compartilhar</string>
+    <string name="hide" formatted="false">Ocultar valores</string>
+    <string name="card" formatted="false">Compartilhar resumo</string>
+    <string name="pdf" formatted="false">Folha de ponto / Recibo · PDF</string>
+    <string name="csv" formatted="false">Exportar empregos e escalas · CSV</string>
+    <string name="importcsv" formatted="false">Importar CSV</string>
+    <string name="benefits" formatted="false">Empregos ilimitados, importação e exportação CSV, faturas PDF e descontos personalizados. Compra única sem assinatura.</string>
+    <string name="unlock" formatted="false">Desbloquear Pro</string>
+    <string name="price" formatted="false">Ver preço na loja</string>
+    <string name="restorebuy" formatted="false">Restaurar compras</string>
+    <string name="forever" formatted="false">Pro vitalício ativo</string>
+    <string name="storeerror" formatted="false">Loja indisponível. Tente mais tarde.</string>
+    <string name="pending" formatted="false">Compra pendente</string>
+    <string name="notfound" formatted="false">Nenhuma compra encontrada</string>
+    <string name="invalid" formatted="false">Confira os dados ou o formato do arquivo.</string>
+    <string name="fileerror" formatted="false">Falha ao ler ou salvar. Confira valores e espaço.</string>
+</resources>

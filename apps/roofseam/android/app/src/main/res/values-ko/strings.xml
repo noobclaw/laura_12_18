@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">경사</string>
+    <string name="metal" formatted="false">돌출 이음</string>
+    <string name="takeoff" formatted="false">물량</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">설정</string>
+    <string name="language" formatted="false">언어</string>
+    <string name="privacy" formatted="false">개인정보 처리방침</string>
+    <string name="units" formatted="false">단위</string>
+    <string name="restore" formatted="false">구매 복원</string>
+    <string name="rate" formatted="false">RoofSeam 평가</string>
+    <string name="share" formatted="false">견적 공유</string>
+    <string name="save" formatted="false">저장</string>
+    <string name="cancel" formatted="false">취소</string>
+    <string name="edit" formatted="false">입력 수정</string>
+    <string name="angle" formatted="false">각도</string>
+    <string name="slope" formatted="false">경사 계수</string>
+    <string name="diagonal" formatted="false">추녀 / 골</string>
+    <string name="live" formatted="false">기울기 측정</string>
+    <string name="manual" formatted="false">센서 없음. 슬라이더를 사용하세요.</string>
+    <string name="hold" formatted="false">경사면에 놓고 눌러 고정하세요.</string>
+    <string name="planes" formatted="false">지붕 면</string>
+    <string name="building" formatted="false">건물</string>
+    <string name="addplane" formatted="false">면 추가</string>
+    <string name="remove" formatted="false">면 삭제</string>
+    <string name="gable" formatted="false">박공</string>
+    <string name="hip" formatted="false">추녀 경사 절단</string>
+    <string name="valley" formatted="false">골 경사 절단</string>
+    <string name="shed" formatted="false">외쪽</string>
+    <string name="dormer" formatted="false">지붕창</string>
+    <string name="type" formatted="false">지붕 유형</string>
+    <string name="eave" formatted="false">처마 폭</string>
+    <string name="run" formatted="false">수평 거리</string>
+    <string name="rafter" formatted="false">서까래 길이</string>
+    <string name="coverage" formatted="false">유효 폭</string>
+    <string name="gauge" formatted="false">판재</string>
+    <string name="steel24" formatted="false">강판 24ga</string>
+    <string name="steel26" formatted="false">강판 26ga</string>
+    <string name="aluminum" formatted="false">알루미늄 0.032″</string>
+    <string name="spacing" formatted="false">클립 간격</string>
+    <string name="hem" formatted="false">처마 접힘</string>
+    <string name="elevation" formatted="false">입면도</string>
+    <string name="panels" formatted="false">패널</string>
+    <string name="coil" formatted="false">코일 총길이</string>
+    <string name="cuts" formatted="false">절단 목록</string>
+    <string name="export" formatted="false">내보내기</string>
+    <string name="pair" formatted="false">쌍</string>
+    <string name="length" formatted="false">길이</string>
+    <string name="qty" formatted="false">수량</string>
+    <string name="cuttype" formatted="false">유형</string>
+    <string name="square" formatted="false">직각</string>
+    <string name="tapered" formatted="false">사선</string>
+    <string name="trim" formatted="false">마감과 고정구</string>
+    <string name="ridge" formatted="false">용마루</string>
+    <string name="drip" formatted="false">물끊기</string>
+    <string name="rake" formatted="false">측면 마감</string>
+    <string name="flashing" formatted="false">W 골판</string>
+    <string name="closure" formatted="false">Z 마감</string>
+    <string name="clips" formatted="false">숨은 클립</string>
+    <string name="screws" formatted="false">납작머리 나사</string>
+    <string name="shingles" formatted="false">아스팔트 슁글</string>
+    <string name="bundles" formatted="false">묶음</string>
+    <string name="underlay" formatted="false">하부 시트 롤</string>
+    <string name="shield" formatted="false">방수 롤</string>
+    <string name="starter" formatted="false">시작재</string>
+    <string name="nails" formatted="false">지붕 못</string>
+    <string name="labor" formatted="false">인건비</string>
+    <string name="tear" formatted="false">철거</string>
+    <string name="area" formatted="false">지붕 면적</string>
+    <string name="waste" formatted="false">할증</string>
+    <string name="auto_waste" formatted="false">자동 10 / 15 %</string>
+    <string name="material" formatted="false">자재</string>
+    <string name="prices" formatted="false">단가</string>
+    <string name="total" formatted="false">견적</string>
+    <string name="job" formatted="false">프로젝트</string>
+    <string name="snapshot" formatted="false">버전 저장</string>
+    <string name="diff" formatted="false">변경 사항</string>
+    <string name="pdf" formatted="false">확정 견적 PDF</string>
+    <string name="free" formatted="false">무료</string>
+    <string name="basic" formatted="false">2개 면 · 절단표 · 공유 카드</string>
+    <string name="unlimited" formatted="false">지붕 면과 건물 무제한</string>
+    <string name="buy" formatted="false">Pro 평생 구매</string>
+    <string name="terms" formatted="false">일회성 구매. 광고와 구독 없음. 스토어 약관 적용.</string>
+    <string name="forever" formatted="false">평생 Pro 활성화</string>
+    <string name="notfound" formatted="false">구매 내역 없음</string>
+    <string name="storeerror" formatted="false">스토어에 다시 연결하세요.</string>
+    <string name="pending" formatted="false">구매 대기 중</string>
+    <string name="fileerror" formatted="false">저장 또는 열기 실패. 저장 공간 확인.</string>
+    <string name="check" formatted="false">절단 전 치수와 고정 간격을 확인하세요.</string>
+    <string name="setback" formatted="false">추녀 수평 거리</string>
+    <string name="equalpitch" formatted="false">동일 경사</string>
+    <string name="roofsq" formatted="false">지붕 스퀘어</string>
+    <string name="measured" formatted="false">실측</string>
+</resources>

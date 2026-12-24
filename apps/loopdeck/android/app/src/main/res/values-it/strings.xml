@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">Libreria</string>
+    <string name="local" formatted="false">File locali</string>
+    <string name="guardrail" formatted="false">Audio locali, memo vocali e video del rullino · niente streaming con DRM</string>
+    <string name="demos" formatted="false">Demo per esercitarsi</string>
+    <string name="slots" formatted="false">Tre posti gratuiti · Elimina una traccia per sostituirla. Riproduzione senza limiti di tempo.</string>
+    <string name="files" formatted="false">Importa file</string>
+    <string name="photos" formatted="false">Rullino</string>
+    <string name="video" formatted="false">Video</string>
+    <string name="audio" formatted="false">Audio</string>
+    <string name="mirror" formatted="false">Specchia</string>
+    <string name="expand" formatted="false">Schermo intero</string>
+    <string name="loop" formatted="false">Loop</string>
+    <string name="play" formatted="false">Riproduci</string>
+    <string name="pause" formatted="false">Pausa</string>
+    <string name="tempo" formatted="false">Tempo</string>
+    <string name="pitch" formatted="false">Tonalità</string>
+    <string name="fine" formatted="false">Accordatura fine</string>
+    <string name="saved" formatted="false">Loop salvati</string>
+    <string name="save" formatted="false">Salva</string>
+    <string name="intro" formatted="false">Intro</string>
+    <string name="riff" formatted="false">Riff principale</string>
+    <string name="solo" formatted="false">Assolo</string>
+    <string name="delete" formatted="false">Elimina</string>
+    <string name="undo" formatted="false">Annulla</string>
+    <string name="trainer" formatted="false">Allenamento tempo</string>
+    <string name="interval" formatted="false">+{s}% ogni {n} loop</string>
+    <string name="start" formatted="false">Inizio</string>
+    <string name="target" formatted="false">Obiettivo</string>
+    <string name="step" formatted="false">Incremento</string>
+    <string name="stop" formatted="false">Ferma</string>
+    <string name="eq" formatted="false">Equalizzatore</string>
+    <string name="bass" formatted="false">Bassi</string>
+    <string name="mid" formatted="false">Voce / Medi</string>
+    <string name="treble" formatted="false">Alti</string>
+    <string name="share" formatted="false">Condividi</string>
+    <string name="card" formatted="false">Progressi</string>
+    <string name="packout" formatted="false">Condividi marcatori</string>
+    <string name="packin" formatted="false">Unisci marcatori</string>
+    <string name="wav" formatted="false">Esporta audio</string>
+    <string name="settings" formatted="false">Impostazioni</string>
+    <string name="language" formatted="false">Lingua</string>
+    <string name="privacy" formatted="false">Privacy</string>
+    <string name="notice" formatted="false">File e loop restano sul dispositivo. Apri l’informativa completa nel browser.</string>
+    <string name="rate" formatted="false">Valuta LoopDeck</string>
+    <string name="review" formatted="false">Vuoi recensire LoopDeck?</string>
+    <string name="cancel" formatted="false">Annulla</string>
+    <string name="done" formatted="false">Fine</string>
+    <string name="forever" formatted="false">Accesso a vita</string>
+    <string name="benefits" formatted="false">Acquisto unico per tracce e loop illimitati, allenamento, equalizzatore, pacchetti di marcatori ed esportazione WAV offline.</string>
+    <string name="unlock" formatted="false">Sblocca Pro</string>
+    <string name="restore" formatted="false">Ripristina acquisti</string>
+    <string name="storeerror" formatted="false">Store non disponibile. Riprova.</string>
+    <string name="pending" formatted="false">Acquisto in sospeso</string>
+    <string name="notfound" formatted="false">Nessun acquisto trovato</string>
+    <string name="fileerror" formatted="false">Impossibile elaborare il file o l’impostazione audio.</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

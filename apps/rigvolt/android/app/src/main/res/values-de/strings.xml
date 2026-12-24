@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RigVolt</string>
+    <string name="load_tab" formatted="false">Last &amp; Solar</string>
+    <string name="wire_tab" formatted="false">Kabel &amp; Sicherung</string>
+    <string name="flow_tab" formatted="false">Schaltplan</string>
+    <string name="system" formatted="false">Systemplan</string>
+    <string name="live" formatted="false">DC LIVE</string>
+    <string name="solar" formatted="false">Solaranlage</string>
+    <string name="bank" formatted="false">Batteriebank</string>
+    <string name="inverter" formatted="false">Wechselrichter</string>
+    <string name="block" formatted="false">DC-Sicherungen</string>
+    <string name="bus" formatted="false">DC-SCHIENE</string>
+    <string name="circuits" formatted="false">Stromkreise</string>
+    <string name="gauge" formatted="false">Querschnitt</string>
+    <string name="fuse" formatted="false">Sicherung</string>
+    <string name="blocked" formatted="false">LiFePO₄-Ladung gesperrt</string>
+    <string name="cold" formatted="false">Unter 0°C Zellen heizen oder BMS-Abschaltung nutzen.</string>
+    <string name="protect" formatted="false">Die Sicherung schützt das Kabel, nicht das Gerät!</string>
+    <string name="verify" formatted="false">Planungswerte. DC-Spannung, Abschaltvermögen, Klemmen, PV-Isc und Kälte-Voc fachlich prüfen.</string>
+    <string name="daily" formatted="false">Tagesbedarf</string>
+    <string name="loads" formatted="false">Verbraucher</string>
+    <string name="fridge" formatted="false">12V-Kühlschrank</string>
+    <string name="starlink" formatted="false">Starlink Mini</string>
+    <string name="heater" formatted="false">Dieselheizung</string>
+    <string name="fan" formatted="false">Dachlüfter</string>
+    <string name="laptop" formatted="false">Laptop / USB</string>
+    <string name="cooktop" formatted="false">Induktionsfeld</string>
+    <string name="cpap" formatted="false">CPAP</string>
+    <string name="pump" formatted="false">Wasserpumpe</string>
+    <string name="custom" formatted="false">Eigene Eingabe</string>
+    <string name="name_label" formatted="false">Name</string>
+    <string name="hours" formatted="false">Stunden/Tag</string>
+    <string name="add" formatted="false">Hinzufügen</string>
+    <string name="remove" formatted="false">Entfernen</string>
+    <string name="days" formatted="false">Autarkie in Tagen</string>
+    <string name="temp" formatted="false">Tiefsttemperatur</string>
+    <string name="capacity" formatted="false">Verfügbare Kapazität</string>
+    <string name="sun" formatted="false">Sonnenstunden (Peak)</string>
+    <string name="drive" formatted="false">Fahrstunden/Tag</string>
+    <string name="charger" formatted="false">Lichtmaschine DC-DC</string>
+    <string name="current" formatted="false">Strom</string>
+    <string name="one_way" formatted="false">Einfache Länge</string>
+    <string name="round_trip" formatted="false">Hin und zurück</string>
+    <string name="critical" formatted="false">3% kritisch</string>
+    <string name="normal_run" formatted="false">10% unkritisch</string>
+    <string name="marine" formatted="false">105°C Marine</string>
+    <string name="auto_wire" formatted="false">75°C Kfz</string>
+    <string name="bundle" formatted="false">Motorraum + Bündel (4–6)</string>
+    <string name="extra" formatted="false">Reserve +1 AWG</string>
+    <string name="drop" formatted="false">Spannungsabfall</string>
+    <string name="loss" formatted="false">Verlustleistung</string>
+    <string name="limit" formatted="false">Belastbarkeit</string>
+    <string name="unsafe_run" formatted="false">Kein passendes Einzelkabel oder keine Sicherung. Bitte prüfen.</string>
+    <string name="save" formatted="false">Stromkreis speichern</string>
+    <string name="schedule" formatted="false">Kabelliste</string>
+    <string name="parts" formatted="false">Einkaufsliste</string>
+    <string name="settings" formatted="false">Einstellungen</string>
+    <string name="language" formatted="false">Sprache</string>
+    <string name="privacy" formatted="false">Datenschutz</string>
+    <string name="length" formatted="false">Länge</string>
+    <string name="temperature" formatted="false">Temperatur</string>
+    <string name="voltage" formatted="false">Systemspannung</string>
+    <string name="restore" formatted="false">Käufe wiederherstellen</string>
+    <string name="rate" formatted="false">RigVolt bewerten</string>
+    <string name="share" formatted="false">Steckbrief teilen</string>
+    <string name="done" formatted="false">Fertig</string>
+    <string name="expand" formatted="false">Vergrößern</string>
+    <string name="unlock" formatted="false">Einmalkauf</string>
+    <string name="benefits" formatted="false">Unbegrenzte Stromkreise und druckbare Kabel- und Einkaufslisten. Ohne Abo oder Werbung.</string>
+    <string name="forever" formatted="false">Pro freigeschaltet</string>
+    <string name="storeerror" formatted="false">Store nicht verfügbar. Erneut versuchen.</string>
+    <string name="notfound" formatted="false">Kein Kauf gefunden</string>
+    <string name="pending" formatted="false">Kauf ausstehend</string>
+    <string name="fileerror" formatted="false">Vorgang fehlgeschlagen</string>
+    <string name="pv_run" formatted="false">Solaranlage → MPPT</string>
+    <string name="controller_run" formatted="false">MPPT → DC-SCHIENE</string>
+    <string name="main_run" formatted="false">Batteriebank → DC-SCHIENE</string>
+    <string name="inverter_run" formatted="false">DC-SCHIENE → Wechselrichter</string>
+    <string name="block_run" formatted="false">DC-SCHIENE → DC-Sicherungen</string>
+    <string name="fridge_run" formatted="false">DC-SCHIENE → 12V-Kühlschrank</string>
+    <string name="charger_run" formatted="false">Lichtmaschine DC-DC → DC-SCHIENE</string>
+</resources>

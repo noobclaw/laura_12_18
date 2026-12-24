@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RentLedger</string>
+    <string name="rl_pro" formatted="false">RentLedger Pro</string>
+    <string name="rl_zelle" formatted="false">Zelle</string>
+    <string name="rl_roll" formatted="false">임대료 장부</string>
+    <string name="rl_expenses" formatted="false">지출</string>
+    <string name="rl_properties" formatted="false">부동산</string>
+    <string name="rl_tax" formatted="false">세금 PDF</string>
+    <string name="rl_settings" formatted="false">설정</string>
+    <string name="rl_share" formatted="false">공유</string>
+    <string name="rl_hide" formatted="false">주소 및 금액 숨기기</string>
+    <string name="rl_month" formatted="false">월</string>
+    <string name="rl_today" formatted="false">이번 달</string>
+    <string name="rl_offline" formatted="false">100% 오프라인</string>
+    <string name="rl_flow" formatted="false">현금 흐름</string>
+    <string name="rl_noi" formatted="false">순영업소득</string>
+    <string name="rl_vs" formatted="false">대비</string>
+    <string name="rl_property" formatted="false">건물</string>
+    <string name="rl_unit" formatted="false">호실</string>
+    <string name="rl_tenant" formatted="false">임차인</string>
+    <string name="rl_status" formatted="false">상태</string>
+    <string name="rl_balance" formatted="false">잔액</string>
+    <string name="rl_payment" formatted="false">입금 기록</string>
+    <string name="rl_charge" formatted="false">청구</string>
+    <string name="rl_credit" formatted="false">선납 잔액</string>
+    <string name="rl_settled" formatted="false">정산 완료</string>
+    <string name="rl_paid" formatted="false">완납</string>
+    <string name="rl_prepaid" formatted="false">선납</string>
+    <string name="rl_partial" formatted="false">부분 납부</string>
+    <string name="rl_overdue" formatted="false">연체</string>
+    <string name="rl_due" formatted="false">미납</string>
+    <string name="rl_rent" formatted="false">임대료</string>
+    <string name="rl_water" formatted="false">공과금 분담</string>
+    <string name="rl_late" formatted="false">연체료</string>
+    <string name="rl_opening" formatted="false">기초 잔액</string>
+    <string name="rl_bank" formatted="false">계좌 이체</string>
+    <string name="rl_check" formatted="false">수표</string>
+    <string name="rl_cash" formatted="false">현금</string>
+    <string name="rl_weekly" formatted="false">매주</string>
+    <string name="rl_fortnightly" formatted="false">14일마다</string>
+    <string name="rl_monthly" formatted="false">매월</string>
+    <string name="rl_date" formatted="false">날짜</string>
+    <string name="rl_amount" formatted="false">금액</string>
+    <string name="rl_expense" formatted="false">지출 항목</string>
+    <string name="rl_advertising" formatted="false">광고비</string>
+    <string name="rl_insurance" formatted="false">보험료</string>
+    <string name="rl_interest" formatted="false">대출 이자</string>
+    <string name="rl_repairs" formatted="false">수리비</string>
+    <string name="rl_supplies" formatted="false">소모품</string>
+    <string name="rl_taxes" formatted="false">재산세</string>
+    <string name="rl_utilities" formatted="false">공과금</string>
+    <string name="rl_management" formatted="false">관리비</string>
+    <string name="rl_other" formatted="false">기타</string>
+    <string name="rl_hoa" formatted="false">입주자 회비</string>
+    <string name="rl_total" formatted="false">합계</string>
+    <string name="rl_net" formatted="false">순임대소득</string>
+    <string name="rl_income" formatted="false">임대 수입</string>
+    <string name="rl_deduct" formatted="false">공제 대상</string>
+    <string name="rl_nontax" formatted="false">비과세</string>
+    <string name="rl_note" formatted="false">업체 및 메모</string>
+    <string name="rl_recurring" formatted="false">매월 반복</string>
+    <string name="rl_post" formatted="false">월 정기 지출 기록</string>
+    <string name="rl_postrent" formatted="false">임대료 청구</string>
+    <string name="rl_add" formatted="false">호실 추가</string>
+    <string name="rl_edit" formatted="false">호실 편집</string>
+    <string name="rl_ledger" formatted="false">상세 장부</string>
+    <string name="rl_owner" formatted="false">지분율 %</string>
+    <string name="rl_start" formatted="false">첫 납부일</string>
+    <string name="rl_lease" formatted="false">계약 만료</string>
+    <string name="rl_safety" formatted="false">가스 및 안전 인증 만료</string>
+    <string name="rl_soon" formatted="false">30일 이내</string>
+    <string name="rl_auto" formatted="false">오래된 순</string>
+    <string name="rl_priority" formatted="false">이 항목 우선 납부 후 오래된 순서로 배정</string>
+    <string name="rl_save" formatted="false">저장</string>
+    <string name="rl_statement" formatted="false">임차인 명세서 PDF</string>
+    <string name="rl_annual" formatted="false">연간 세무 자료 PDF</string>
+    <string name="rl_language" formatted="false">언어</string>
+    <string name="rl_format" formatted="false">날짜 형식</string>
+    <string name="rl_currency" formatted="false">통화</string>
+    <string name="rl_privacy" formatted="false">개인정보 처리방침</string>
+    <string name="rl_lock" formatted="false">앱 잠금</string>
+    <string name="rl_face" formatted="false">기기의 임대료 장부를 잠금 해제합니다.</string>
+    <string name="rl_locked" formatted="false">잠겼습니다. 잠시 후 다시 시도하세요.</string>
+    <string name="rl_pin" formatted="false">4자리 PIN 입력</string>
+    <string name="rl_setpin" formatted="false">4자리 PIN 설정</string>
+    <string name="rl_unlock" formatted="false">잠금 해제</string>
+    <string name="rl_csv" formatted="false">전체 장부 CSV 내보내기</string>
+    <string name="rl_backup" formatted="false">휴대용 백업</string>
+    <string name="rl_recover" formatted="false">백업 검증 및 복원</string>
+    <string name="rl_import" formatted="false">CSV 가져오기</string>
+    <string name="rl_preview" formatted="false">가져오기 미리보기</string>
+    <string name="rl_replace" formatted="false">저장하면 현재 기록이 검증된 백업으로 교체됩니다.</string>
+    <string name="rl_clear" formatted="false">데모 호실과 기록 지우기</string>
+    <string name="rl_reset" formatted="false">데모 초기화</string>
+    <string name="rl_demoonly" formatted="false">빈 장부나 데모 장부만 초기화할 수 있습니다.</string>
+    <string name="rl_photo" formatted="false">영수증 스캔 및 첨부</string>
+    <string name="rl_sample" formatted="false">샘플 영수증 스캔</string>
+    <string name="rl_manual" formatted="false">영수증을 확인하고 합계를 입력하세요.</string>
+    <string name="rl_about" formatted="false">RentLedger 정보</string>
+    <string name="rl_rate" formatted="false">RentLedger 평가</string>
+    <string name="rl_review" formatted="false">스토어에 사용 후기를 남길까요?</string>
+    <string name="rl_price" formatted="false">스토어 가격 확인</string>
+    <string name="rl_restore" formatted="false">구매 복원</string>
+    <string name="rl_forever" formatted="false">평생 Pro 활성화</string>
+    <string name="rl_storeerror" formatted="false">스토어를 사용할 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="rl_notfound" formatted="false">구매 내역 없음</string>
+    <string name="rl_pending" formatted="false">구매 대기 중</string>
+    <string name="rl_fileerror" formatted="false">파일을 읽거나 저장할 수 없습니다.</string>
+    <string name="rl_invalid" formatted="false">금액, 날짜 및 필수 항목을 확인하세요.</string>
+    <string name="rl_free" formatted="false">평생 무료 · 호실 2개, 상세 장부, 정기 지출, 영수증 OCR, 백업 및 무제한 CSV 내보내기.</string>
+    <string name="rl_benefits" formatted="false">평생 1회 구매 · 무제한 건물과 호실, CSV 일괄 가져오기, 공동 소유 지분, 임차인 명세서 및 연간 Schedule E PDF.</string>
+    <string name="rl_pitch" formatted="false">100% 오프라인 임대 회계. Zelle, 이체, 수표를 기록하세요. 은행 로그인, 월 요금, 임차인 자동 메일이 없습니다.</string>
+    <string name="rl_notice" formatted="false">내보내기 전까지 기록과 영수증은 기기에만 저장됩니다. 전체 정책은 브라우저에서 열립니다.</string>
+</resources>

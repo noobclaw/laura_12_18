@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">坡度</string>
+    <string name="metal" formatted="false">立边咬合</string>
+    <string name="takeoff" formatted="false">算量</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">设置</string>
+    <string name="language" formatted="false">语言</string>
+    <string name="privacy" formatted="false">隐私政策</string>
+    <string name="units" formatted="false">单位</string>
+    <string name="restore" formatted="false">恢复购买</string>
+    <string name="rate" formatted="false">评价 RoofSeam</string>
+    <string name="share" formatted="false">分享估价</string>
+    <string name="save" formatted="false">保存</string>
+    <string name="cancel" formatted="false">取消</string>
+    <string name="edit" formatted="false">编辑参数</string>
+    <string name="angle" formatted="false">角度</string>
+    <string name="slope" formatted="false">坡度系数</string>
+    <string name="diagonal" formatted="false">斜脊 / 天沟</string>
+    <string name="live" formatted="false">测量倾角</string>
+    <string name="manual" formatted="false">传感器不可用，请用滑块。</string>
+    <string name="hold" formatted="false">手机平贴坡面，轻触锁定。</string>
+    <string name="planes" formatted="false">屋面</string>
+    <string name="building" formatted="false">建筑</string>
+    <string name="addplane" formatted="false">添加屋面</string>
+    <string name="remove" formatted="false">移除屋面</string>
+    <string name="gable" formatted="false">山墙面</string>
+    <string name="hip" formatted="false">斜脊渐缩</string>
+    <string name="valley" formatted="false">天沟渐缩</string>
+    <string name="shed" formatted="false">单坡</string>
+    <string name="dormer" formatted="false">老虎窗</string>
+    <string name="type" formatted="false">屋面类型</string>
+    <string name="eave" formatted="false">檐口宽度</string>
+    <string name="run" formatted="false">水平进深</string>
+    <string name="rafter" formatted="false">椽长</string>
+    <string name="coverage" formatted="false">有效板宽</string>
+    <string name="gauge" formatted="false">板材</string>
+    <string name="steel24" formatted="false">24ga 钢</string>
+    <string name="steel26" formatted="false">26ga 钢</string>
+    <string name="aluminum" formatted="false">0.032″ 铝</string>
+    <string name="spacing" formatted="false">夹具中心距</string>
+    <string name="hem" formatted="false">檐口折边</string>
+    <string name="elevation" formatted="false">板材立面</string>
+    <string name="panels" formatted="false">板数</string>
+    <string name="coil" formatted="false">卷材总长</string>
+    <string name="cuts" formatted="false">裁板清单</string>
+    <string name="export" formatted="false">导出</string>
+    <string name="pair" formatted="false">配对</string>
+    <string name="length" formatted="false">裁切长度</string>
+    <string name="qty" formatted="false">数量</string>
+    <string name="cuttype" formatted="false">切型</string>
+    <string name="square" formatted="false">直切</string>
+    <string name="tapered" formatted="false">斜切</string>
+    <string name="trim" formatted="false">收边和紧固件</string>
+    <string name="ridge" formatted="false">屋脊盖板</string>
+    <string name="drip" formatted="false">滴水边</string>
+    <string name="rake" formatted="false">山墙收边</string>
+    <string name="flashing" formatted="false">W 型天沟</string>
+    <string name="closure" formatted="false">Z 型封边</string>
+    <string name="clips" formatted="false">隐藏夹具</string>
+    <string name="screws" formatted="false">扁头螺丝</string>
+    <string name="shingles" formatted="false">叠层沥青瓦</string>
+    <string name="bundles" formatted="false">瓦包</string>
+    <string name="underlay" formatted="false">垫层卷</string>
+    <string name="shield" formatted="false">防冰水卷</string>
+    <string name="starter" formatted="false">起始条</string>
+    <string name="nails" formatted="false">屋面钉</string>
+    <string name="labor" formatted="false">人工</string>
+    <string name="tear" formatted="false">拆除</string>
+    <string name="area" formatted="false">屋面面积</string>
+    <string name="waste" formatted="false">损耗</string>
+    <string name="auto_waste" formatted="false">自动 10 / 15 %</string>
+    <string name="material" formatted="false">材料</string>
+    <string name="prices" formatted="false">单价</string>
+    <string name="total" formatted="false">估价</string>
+    <string name="job" formatted="false">项目</string>
+    <string name="snapshot" formatted="false">保存版本</string>
+    <string name="diff" formatted="false">版本差异</string>
+    <string name="pdf" formatted="false">锁定报价 PDF</string>
+    <string name="free" formatted="false">免费</string>
+    <string name="basic" formatted="false">2 个屋面 · 裁板清单 · 分享卡</string>
+    <string name="unlimited" formatted="false">不限屋面和建筑数量</string>
+    <string name="buy" formatted="false">终身解锁 Pro</string>
+    <string name="terms" formatted="false">一次付费，无广告或订阅。适用商店条款。</string>
+    <string name="forever" formatted="false">终身 Pro 已激活</string>
+    <string name="notfound" formatted="false">未找到购买记录</string>
+    <string name="storeerror" formatted="false">商店不可用，请重试。</string>
+    <string name="pending" formatted="false">等待购买确认</string>
+    <string name="fileerror" formatted="false">无法保存或打开，请检查存储。</string>
+    <string name="check" formatted="false">裁切前核实尺寸及固定方案。</string>
+    <string name="setback" formatted="false">斜脊水平退距</string>
+    <string name="equalpitch" formatted="false">等坡度</string>
+    <string name="roofsq" formatted="false">屋面方数</string>
+    <string name="measured" formatted="false">实测</string>
+</resources>

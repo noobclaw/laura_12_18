@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">Turni</string>
+    <string name="paycheck" formatted="false">Stipendio</string>
+    <string name="jobs" formatted="false">Lavori</string>
+    <string name="hours" formatted="false">Ore</string>
+    <string name="gross" formatted="false">Lordo</string>
+    <string name="net" formatted="false">Netto stimato</string>
+    <string name="regular" formatted="false">Ordinarie</string>
+    <string name="ot" formatted="false">Straordinari</string>
+    <string name="night" formatted="false">Notturno</string>
+    <string name="breaktime" formatted="false">Pausa</string>
+    <string name="recent" formatted="false">Turni recenti</string>
+    <string name="duplicate" formatted="false">Duplica ultimo</string>
+    <string name="punchin" formatted="false">Entrata</string>
+    <string name="punchout" formatted="false">Uscita</string>
+    <string name="overnight" formatted="false">Turno di notte</string>
+    <string name="nextday" formatted="false">+1 g</string>
+    <string name="hrs" formatted="false"> h</string>
+    <string name="mins" formatted="false"> min</string>
+    <string name="weekend" formatted="false">Maggiorazione festiva</string>
+    <string name="tips" formatted="false">Mance</string>
+    <string name="withheld" formatted="false">Trattenute</string>
+    <string name="empty" formatted="false">Nessun turno nel periodo</string>
+    <string name="forecast" formatted="false">Includi turni futuri</string>
+    <string name="planned" formatted="false">Turno pianificato</string>
+    <string name="fourweeks" formatted="false">4 settimane · Lordo / Netto</string>
+    <string name="job" formatted="false">Lavoro</string>
+    <string name="shift" formatted="false">Turno</string>
+    <string name="name" formatted="false">Nome lavoro</string>
+    <string name="date" formatted="false">Data</string>
+    <string name="start" formatted="false">Inizio</string>
+    <string name="end" formatted="false">Fine</string>
+    <string name="pause" formatted="false">Pausa non retribuita (min)</string>
+    <string name="rate" formatted="false">Paga oraria</string>
+    <string name="threshold" formatted="false">Soglia (ore)</string>
+    <string name="flat" formatted="false">Tariffa fissa straordinari</string>
+    <string name="daily" formatted="false">Giornaliero</string>
+    <string name="weekly" formatted="false">Settimanale</string>
+    <string name="biweekly" formatted="false">Ogni due settimane</string>
+    <string name="semi" formatted="false">Due volte al mese</string>
+    <string name="monthly" formatted="false">Mensile</string>
+    <string name="otrate" formatted="false">Tariffa straordinari</string>
+    <string name="from" formatted="false">Inizio notte</string>
+    <string name="to" formatted="false">Fine notte</string>
+    <string name="weekendrate" formatted="false">Extra orario festivo</string>
+    <string name="recalculate" formatted="false">Le nuove tariffe valgono anche per i turni passati.</string>
+    <string name="taxes" formatted="false">Imposte e detrazioni</string>
+    <string name="tax" formatted="false">Imposta (%)</string>
+    <string name="deduction" formatted="false">Altre trattenute (%)</string>
+    <string name="save" formatted="false">Salva</string>
+    <string name="delete" formatted="false">Elimina</string>
+    <string name="confirm" formatted="false">Conferma eliminazione</string>
+    <string name="done" formatted="false">Fine</string>
+    <string name="settings" formatted="false">Impostazioni</string>
+    <string name="language" formatted="false">Lingua</string>
+    <string name="privacy" formatted="false">Informativa sulla privacy</string>
+    <string name="offline" formatted="false">I dati restano sul dispositivo. Apri l’informativa completa nel browser.</string>
+    <string name="currency" formatted="false">Valuta</string>
+    <string name="weekstart" formatted="false">Inizio settimana</string>
+    <string name="period" formatted="false">Periodo di paga</string>
+    <string name="backup" formatted="false">Salva backup</string>
+    <string name="restorefile" formatted="false">Ripristina backup</string>
+    <string name="replace" formatted="false">Sostituire i dati locali con il backup verificato?</string>
+    <string name="clear" formatted="false">Cancella settimana di esempio</string>
+    <string name="reset" formatted="false">Ripristina esempio</string>
+    <string name="rateapp" formatted="false">Valuta ShiftStub</string>
+    <string name="review" formatted="false">Vuoi lasciare una recensione nello store?</string>
+    <string name="share" formatted="false">Condividi</string>
+    <string name="hide" formatted="false">Nascondi importi</string>
+    <string name="card" formatted="false">Condividi riepilogo</string>
+    <string name="pdf" formatted="false">Foglio ore / Fattura · PDF</string>
+    <string name="csv" formatted="false">Esporta lavori e turni previsti · CSV</string>
+    <string name="importcsv" formatted="false">Importa CSV</string>
+    <string name="benefits" formatted="false">Lavori illimitati, importazione ed esportazione CSV, fatture PDF e trattenute personalizzate. Acquisto unico senza abbonamento.</string>
+    <string name="unlock" formatted="false">Sblocca Pro</string>
+    <string name="price" formatted="false">Vedi prezzo nello store</string>
+    <string name="restorebuy" formatted="false">Ripristina acquisti</string>
+    <string name="forever" formatted="false">Pro a vita attivo</string>
+    <string name="storeerror" formatted="false">Store non disponibile. Riprova più tardi.</string>
+    <string name="pending" formatted="false">Acquisto in sospeso</string>
+    <string name="notfound" formatted="false">Acquisto non trovato</string>
+    <string name="invalid" formatted="false">Controlla i dati o il formato del file.</string>
+    <string name="fileerror" formatted="false">Lettura o salvataggio non riusciti. Verifica valori e spazio.</string>
+</resources>

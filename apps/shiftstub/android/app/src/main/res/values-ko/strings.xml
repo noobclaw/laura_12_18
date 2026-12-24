@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">근무</string>
+    <string name="paycheck" formatted="false">급여</string>
+    <string name="jobs" formatted="false">일자리</string>
+    <string name="hours" formatted="false">근무 시간</string>
+    <string name="gross" formatted="false">총 급여</string>
+    <string name="net" formatted="false">예상 실수령액</string>
+    <string name="regular" formatted="false">기본</string>
+    <string name="ot" formatted="false">초과</string>
+    <string name="night" formatted="false">야간 수당</string>
+    <string name="breaktime" formatted="false">휴게</string>
+    <string name="recent" formatted="false">최근 근무</string>
+    <string name="duplicate" formatted="false">마지막 근무 복사</string>
+    <string name="punchin" formatted="false">출근</string>
+    <string name="punchout" formatted="false">퇴근</string>
+    <string name="overnight" formatted="false">야간 근무</string>
+    <string name="nextday" formatted="false">+1일</string>
+    <string name="hrs" formatted="false">시간</string>
+    <string name="mins" formatted="false">분</string>
+    <string name="weekend" formatted="false">주말 수당</string>
+    <string name="tips" formatted="false">팁</string>
+    <string name="withheld" formatted="false">공제액</string>
+    <string name="empty" formatted="false">이 기간에 근무가 없습니다</string>
+    <string name="forecast" formatted="false">예정 근무 포함</string>
+    <string name="planned" formatted="false">예정 근무</string>
+    <string name="fourweeks" formatted="false">4주 · 총액 / 실수령액</string>
+    <string name="job" formatted="false">일자리</string>
+    <string name="shift" formatted="false">근무</string>
+    <string name="name" formatted="false">일자리 이름</string>
+    <string name="date" formatted="false">날짜</string>
+    <string name="start" formatted="false">시작</string>
+    <string name="end" formatted="false">종료</string>
+    <string name="pause" formatted="false">무급 휴게(분)</string>
+    <string name="rate" formatted="false">시급</string>
+    <string name="threshold" formatted="false">기준 시간</string>
+    <string name="flat" formatted="false">고정 초과 시급</string>
+    <string name="daily" formatted="false">일별</string>
+    <string name="weekly" formatted="false">매주</string>
+    <string name="biweekly" formatted="false">격주</string>
+    <string name="semi" formatted="false">월 2회</string>
+    <string name="monthly" formatted="false">매월</string>
+    <string name="otrate" formatted="false">초과 수당률</string>
+    <string name="from" formatted="false">야간 시작</string>
+    <string name="to" formatted="false">야간 종료</string>
+    <string name="weekendrate" formatted="false">주말 시간당 추가액</string>
+    <string name="recalculate" formatted="false">요율을 바꾸면 이전 근무도 다시 계산됩니다.</string>
+    <string name="taxes" formatted="false">세금 및 공제</string>
+    <string name="tax" formatted="false">세율 (%)</string>
+    <string name="deduction" formatted="false">기타 공제 (%)</string>
+    <string name="save" formatted="false">저장</string>
+    <string name="delete" formatted="false">삭제</string>
+    <string name="confirm" formatted="false">삭제 확인</string>
+    <string name="done" formatted="false">완료</string>
+    <string name="settings" formatted="false">설정</string>
+    <string name="language" formatted="false">언어</string>
+    <string name="privacy" formatted="false">개인정보 처리방침</string>
+    <string name="offline" formatted="false">기록은 기기에 저장됩니다. 브라우저 탭에서 전체 개인정보 처리방침을 확인하세요.</string>
+    <string name="currency" formatted="false">통화</string>
+    <string name="weekstart" formatted="false">주 시작일</string>
+    <string name="period" formatted="false">급여 기간</string>
+    <string name="backup" formatted="false">백업 저장</string>
+    <string name="restorefile" formatted="false">백업 복원</string>
+    <string name="replace" formatted="false">검증된 백업으로 기존 기록을 바꿀까요?</string>
+    <string name="clear" formatted="false">예시 주 삭제</string>
+    <string name="reset" formatted="false">예시 주 초기화</string>
+    <string name="rateapp" formatted="false">ShiftStub 평가</string>
+    <string name="review" formatted="false">스토어에 리뷰를 남기시겠어요?</string>
+    <string name="share" formatted="false">공유</string>
+    <string name="hide" formatted="false">급여 금액 숨기기</string>
+    <string name="card" formatted="false">요약 카드 공유</string>
+    <string name="pdf" formatted="false">근무표 / 급여 명세서 · PDF</string>
+    <string name="csv" formatted="false">모든 일자리 및 일정 내보내기 · CSV</string>
+    <string name="importcsv" formatted="false">CSV 가져오기</string>
+    <string name="benefits" formatted="false">무제한 일자리, CSV 입출력, PDF 청구서 및 공제 설정. 구독 없이 한 번만 구매하세요.</string>
+    <string name="unlock" formatted="false">Pro 잠금 해제</string>
+    <string name="price" formatted="false">스토어 가격 확인</string>
+    <string name="restorebuy" formatted="false">구매 복원</string>
+    <string name="forever" formatted="false">평생 Pro 활성화됨</string>
+    <string name="storeerror" formatted="false">스토어에 연결할 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="pending" formatted="false">구매 대기 중</string>
+    <string name="notfound" formatted="false">구매 내역 없음</string>
+    <string name="invalid" formatted="false">입력 또는 파일 형식을 확인하세요.</string>
+    <string name="fileerror" formatted="false">읽기 또는 저장 실패. 값과 저장 공간을 확인하세요.</string>
+</resources>

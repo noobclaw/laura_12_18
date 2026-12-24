@@ -1,0 +1,86 @@
+<resources>
+    <string name="app_name" formatted="false">ShiftStub</string>
+    <string name="pro" formatted="false">ShiftStub Pro</string>
+    <string name="shifts" formatted="false">Shifts</string>
+    <string name="paycheck" formatted="false">Paycheck</string>
+    <string name="jobs" formatted="false">Jobs</string>
+    <string name="hours" formatted="false">Hours</string>
+    <string name="gross" formatted="false">Gross pay</string>
+    <string name="net" formatted="false">Est. net</string>
+    <string name="regular" formatted="false">Regular</string>
+    <string name="ot" formatted="false">Overtime</string>
+    <string name="night" formatted="false">Night diff.</string>
+    <string name="breaktime" formatted="false">Break</string>
+    <string name="recent" formatted="false">Recent shifts</string>
+    <string name="duplicate" formatted="false">Duplicate last</string>
+    <string name="punchin" formatted="false">Punch In</string>
+    <string name="punchout" formatted="false">Punch Out</string>
+    <string name="overnight" formatted="false">Overnight Shift</string>
+    <string name="nextday" formatted="false">+1d</string>
+    <string name="hrs" formatted="false">h</string>
+    <string name="mins" formatted="false">m</string>
+    <string name="weekend" formatted="false">Weekend premium</string>
+    <string name="tips" formatted="false">Tips</string>
+    <string name="withheld" formatted="false">Withheld</string>
+    <string name="empty" formatted="false">No shifts in this period</string>
+    <string name="forecast" formatted="false">Include future rota</string>
+    <string name="planned" formatted="false">Scheduled shift</string>
+    <string name="fourweeks" formatted="false">4 weeks · Gross / Net</string>
+    <string name="job" formatted="false">Job</string>
+    <string name="shift" formatted="false">Shift</string>
+    <string name="name" formatted="false">Job name</string>
+    <string name="date" formatted="false">Date</string>
+    <string name="start" formatted="false">Start</string>
+    <string name="end" formatted="false">End</string>
+    <string name="pause" formatted="false">Unpaid break (min)</string>
+    <string name="rate" formatted="false">Hourly rate</string>
+    <string name="threshold" formatted="false">Threshold (hours)</string>
+    <string name="flat" formatted="false">Fixed OT rate per hour</string>
+    <string name="daily" formatted="false">Daily</string>
+    <string name="weekly" formatted="false">Weekly</string>
+    <string name="biweekly" formatted="false">Every two weeks</string>
+    <string name="semi" formatted="false">Twice monthly</string>
+    <string name="monthly" formatted="false">Monthly</string>
+    <string name="otrate" formatted="false">Overtime rate</string>
+    <string name="from" formatted="false">Night starts</string>
+    <string name="to" formatted="false">Night ends</string>
+    <string name="weekendrate" formatted="false">Weekend bonus per hour</string>
+    <string name="recalculate" formatted="false">Rate changes recalculate past shifts for this job.</string>
+    <string name="taxes" formatted="false">Tax and deductions</string>
+    <string name="tax" formatted="false">Tax (%)</string>
+    <string name="deduction" formatted="false">Other deductions (%)</string>
+    <string name="save" formatted="false">Save</string>
+    <string name="delete" formatted="false">Delete</string>
+    <string name="confirm" formatted="false">Confirm deletion</string>
+    <string name="done" formatted="false">Done</string>
+    <string name="settings" formatted="false">Settings</string>
+    <string name="language" formatted="false">Language</string>
+    <string name="privacy" formatted="false">Privacy policy</string>
+    <string name="offline" formatted="false">Records stay on your device. Open the full privacy policy in a browser tab.</string>
+    <string name="currency" formatted="false">Currency</string>
+    <string name="weekstart" formatted="false">Week starts on</string>
+    <string name="period" formatted="false">Pay period</string>
+    <string name="backup" formatted="false">Save backup</string>
+    <string name="restorefile" formatted="false">Restore backup</string>
+    <string name="replace" formatted="false">Replace local records with this verified backup?</string>
+    <string name="clear" formatted="false">Clear sample week</string>
+    <string name="reset" formatted="false">Reset demo week</string>
+    <string name="rateapp" formatted="false">Rate ShiftStub</string>
+    <string name="review" formatted="false">Would you like to leave a store review?</string>
+    <string name="share" formatted="false">Share</string>
+    <string name="hide" formatted="false">Hide pay amounts</string>
+    <string name="card" formatted="false">Share summary card</string>
+    <string name="pdf" formatted="false">Timesheet / Pay stub invoice · PDF</string>
+    <string name="csv" formatted="false">Export all jobs and plans · CSV</string>
+    <string name="importcsv" formatted="false">Import CSV</string>
+    <string name="benefits" formatted="false">Unlimited jobs, CSV import and export, PDF invoices and custom withholding. One purchase, no subscription.</string>
+    <string name="unlock" formatted="false">Unlock Pro</string>
+    <string name="price" formatted="false">Check store price</string>
+    <string name="restorebuy" formatted="false">Restore purchases</string>
+    <string name="forever" formatted="false">Lifetime Pro active</string>
+    <string name="storeerror" formatted="false">Store unavailable. Try again later.</string>
+    <string name="pending" formatted="false">Purchase pending</string>
+    <string name="notfound" formatted="false">No purchase found</string>
+    <string name="invalid" formatted="false">Check the input or file format.</string>
+    <string name="fileerror" formatted="false">Could not read or save data. Check values and storage.</string>
+</resources>

@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name" formatted="false">RoofSeam</string>
+    <string name="pitch" formatted="false">Pitch</string>
+    <string name="metal" formatted="false">Metal Seam</string>
+    <string name="takeoff" formatted="false">Takeoff</string>
+    <string name="pro" formatted="false">Pro</string>
+    <string name="settings" formatted="false">Settings</string>
+    <string name="language" formatted="false">Language</string>
+    <string name="privacy" formatted="false">Privacy policy</string>
+    <string name="units" formatted="false">Units</string>
+    <string name="restore" formatted="false">Restore purchases</string>
+    <string name="rate" formatted="false">Rate RoofSeam</string>
+    <string name="share" formatted="false">Share estimate</string>
+    <string name="save" formatted="false">Save</string>
+    <string name="cancel" formatted="false">Cancel</string>
+    <string name="edit" formatted="false">Edit inputs</string>
+    <string name="angle" formatted="false">Angle</string>
+    <string name="slope" formatted="false">Slope factor</string>
+    <string name="diagonal" formatted="false">Hip / valley</string>
+    <string name="live" formatted="false">Measure tilt</string>
+    <string name="manual" formatted="false">Sensor unavailable. Use the slider.</string>
+    <string name="hold" formatted="false">Lay phone flat on the slope. Tap to hold.</string>
+    <string name="planes" formatted="false">Roof planes</string>
+    <string name="building" formatted="false">Building</string>
+    <string name="addplane" formatted="false">Add plane</string>
+    <string name="remove" formatted="false">Remove plane</string>
+    <string name="gable" formatted="false">Gable</string>
+    <string name="hip" formatted="false">Hip tapered</string>
+    <string name="valley" formatted="false">Valley tapered</string>
+    <string name="shed" formatted="false">Shed</string>
+    <string name="dormer" formatted="false">Dormer</string>
+    <string name="type" formatted="false">Roof type</string>
+    <string name="eave" formatted="false">Eave width</string>
+    <string name="run" formatted="false">Horizontal run</string>
+    <string name="rafter" formatted="false">Rafter length</string>
+    <string name="coverage" formatted="false">Coverage</string>
+    <string name="gauge" formatted="false">Metal stock</string>
+    <string name="steel24" formatted="false">24ga steel</string>
+    <string name="steel26" formatted="false">26ga steel</string>
+    <string name="aluminum" formatted="false">0.032″ aluminum</string>
+    <string name="spacing" formatted="false">Clip spacing OC</string>
+    <string name="hem" formatted="false">Eave hem</string>
+    <string name="elevation" formatted="false">Panel elevation</string>
+    <string name="panels" formatted="false">Panels</string>
+    <string name="coil" formatted="false">Total coil</string>
+    <string name="cuts" formatted="false">Panel cut list</string>
+    <string name="export" formatted="false">Export</string>
+    <string name="pair" formatted="false">Panel pair</string>
+    <string name="length" formatted="false">Cut length</string>
+    <string name="qty" formatted="false">Qty</string>
+    <string name="cuttype" formatted="false">Cut type</string>
+    <string name="square" formatted="false">Square</string>
+    <string name="tapered" formatted="false">Tapered</string>
+    <string name="trim" formatted="false">Trim &amp; fasteners</string>
+    <string name="ridge" formatted="false">Ridge / hip cap</string>
+    <string name="drip" formatted="false">Drip edge</string>
+    <string name="rake" formatted="false">Rake trim</string>
+    <string name="flashing" formatted="false">Valley W-flashing</string>
+    <string name="closure" formatted="false">Z-closure</string>
+    <string name="clips" formatted="false">Hidden clips</string>
+    <string name="screws" formatted="false">Pancake screws</string>
+    <string name="shingles" formatted="false">Architectural shingles</string>
+    <string name="bundles" formatted="false">Shingle bundles</string>
+    <string name="underlay" formatted="false">Underlayment rolls</string>
+    <string name="shield" formatted="false">Ice &amp; water rolls</string>
+    <string name="starter" formatted="false">Starter strip</string>
+    <string name="nails" formatted="false">Roofing nails</string>
+    <string name="labor" formatted="false">Labor</string>
+    <string name="tear" formatted="false">Tear-off</string>
+    <string name="area" formatted="false">Roof area</string>
+    <string name="waste" formatted="false">Waste</string>
+    <string name="auto_waste" formatted="false">Auto 10 / 15 %</string>
+    <string name="material" formatted="false">Material</string>
+    <string name="prices" formatted="false">Unit prices</string>
+    <string name="total" formatted="false">Estimate</string>
+    <string name="job" formatted="false">Project</string>
+    <string name="snapshot" formatted="false">Save revision</string>
+    <string name="diff" formatted="false">Revision changes</string>
+    <string name="pdf" formatted="false">Locked client quote PDF</string>
+    <string name="free" formatted="false">Free</string>
+    <string name="basic" formatted="false">2 planes · Cut lists · Share cards</string>
+    <string name="unlimited" formatted="false">Unlimited planes and buildings</string>
+    <string name="buy" formatted="false">Unlock lifetime Pro</string>
+    <string name="terms" formatted="false">One payment. No ads or subscription. Store terms apply.</string>
+    <string name="forever" formatted="false">Lifetime Pro active</string>
+    <string name="notfound" formatted="false">No purchase found</string>
+    <string name="storeerror" formatted="false">Store unavailable. Try again.</string>
+    <string name="pending" formatted="false">Purchase pending</string>
+    <string name="fileerror" formatted="false">Could not save or open. Check storage.</string>
+    <string name="check" formatted="false">Verify dimensions and fastening schedule before cutting.</string>
+    <string name="setback" formatted="false">Hip inset</string>
+    <string name="equalpitch" formatted="false">Equal pitches</string>
+    <string name="roofsq" formatted="false">Roof squares</string>
+    <string name="measured" formatted="false">Measured</string>
+</resources>

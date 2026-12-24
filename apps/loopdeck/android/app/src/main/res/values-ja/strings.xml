@@ -1,0 +1,58 @@
+<resources>
+    <string name="library" formatted="false">ライブラリ</string>
+    <string name="local" formatted="false">ローカル</string>
+    <string name="guardrail" formatted="false">ローカル音声、ボイスメモ、カメラロールの動画に対応。DRM 付き配信は非対応</string>
+    <string name="demos" formatted="false">練習用デモ</string>
+    <string name="slots" formatted="false">無料で3曲。削除していつでも入れ替え可能。再生時間は無制限です。</string>
+    <string name="files" formatted="false">ファイルを読み込む</string>
+    <string name="photos" formatted="false">カメラロール</string>
+    <string name="video" formatted="false">動画</string>
+    <string name="audio" formatted="false">音声</string>
+    <string name="mirror" formatted="false">反転</string>
+    <string name="expand" formatted="false">全画面</string>
+    <string name="loop" formatted="false">ループ</string>
+    <string name="play" formatted="false">再生</string>
+    <string name="pause" formatted="false">一時停止</string>
+    <string name="tempo" formatted="false">テンポ</string>
+    <string name="pitch" formatted="false">音程</string>
+    <string name="fine" formatted="false">微調整</string>
+    <string name="saved" formatted="false">保存済みループ</string>
+    <string name="save" formatted="false">保存</string>
+    <string name="intro" formatted="false">イントロ</string>
+    <string name="riff" formatted="false">メインリフ</string>
+    <string name="solo" formatted="false">ソロ</string>
+    <string name="delete" formatted="false">削除</string>
+    <string name="undo" formatted="false">元に戻す</string>
+    <string name="trainer" formatted="false">速度トレーニング</string>
+    <string name="interval" formatted="false">{n} 周ごとに +{s}%</string>
+    <string name="start" formatted="false">開始</string>
+    <string name="target" formatted="false">目標</string>
+    <string name="step" formatted="false">増加量</string>
+    <string name="stop" formatted="false">停止</string>
+    <string name="eq" formatted="false">フォーカス EQ</string>
+    <string name="bass" formatted="false">低音</string>
+    <string name="mid" formatted="false">ボーカル・中音</string>
+    <string name="treble" formatted="false">高音</string>
+    <string name="share" formatted="false">共有</string>
+    <string name="card" formatted="false">練習の進捗</string>
+    <string name="packout" formatted="false">マーカーを共有</string>
+    <string name="packin" formatted="false">マーカーを統合</string>
+    <string name="wav" formatted="false">音声を書き出す</string>
+    <string name="settings" formatted="false">設定</string>
+    <string name="language" formatted="false">言語</string>
+    <string name="privacy" formatted="false">プライバシーポリシー</string>
+    <string name="notice" formatted="false">メディアとループは端末内に保存されます。全文はブラウザで確認できます。</string>
+    <string name="rate" formatted="false">LoopDeck を評価</string>
+    <string name="review" formatted="false">LoopDeck を評価しますか？</string>
+    <string name="cancel" formatted="false">キャンセル</string>
+    <string name="done" formatted="false">完了</string>
+    <string name="forever" formatted="false">永久アクセス</string>
+    <string name="benefits" formatted="false">買い切りで曲とループが無制限。速度練習、EQ、マーカー共有、オフライン WAV 書き出しに対応。</string>
+    <string name="unlock" formatted="false">Pro を購入</string>
+    <string name="restore" formatted="false">購入を復元</string>
+    <string name="storeerror" formatted="false">ストアに接続できません。再試行してください。</string>
+    <string name="pending" formatted="false">購入処理中</string>
+    <string name="notfound" formatted="false">購入履歴がありません</string>
+    <string name="fileerror" formatted="false">ファイルまたは音声設定を処理できません。</string>
+    <string name="app_name" formatted="false">LoopDeck</string>
+</resources>

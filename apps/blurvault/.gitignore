@@ -1,0 +1,12 @@
+**/build/
+.gradle/
+.idea/
+*.xcodeproj/
+*.xcresult/
+*.jks
+*.p12
+*.p8
+*.keystore
+local.properties
+key.properties
+.DS_Store

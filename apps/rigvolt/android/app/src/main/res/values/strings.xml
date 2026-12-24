@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RigVolt</string>
+    <string name="load_tab" formatted="false">Load &amp; Solar</string>
+    <string name="wire_tab" formatted="false">Wire &amp; Fuse</string>
+    <string name="flow_tab" formatted="false">Schematic</string>
+    <string name="system" formatted="false">System schematic</string>
+    <string name="live" formatted="false">LIVE DC FLOW</string>
+    <string name="solar" formatted="false">Solar array</string>
+    <string name="bank" formatted="false">Battery bank</string>
+    <string name="inverter" formatted="false">Inverter</string>
+    <string name="block" formatted="false">DC fuse block</string>
+    <string name="bus" formatted="false">DC BUSBAR</string>
+    <string name="circuits" formatted="false">circuits</string>
+    <string name="gauge" formatted="false">Wire gauge</string>
+    <string name="fuse" formatted="false">Fuse rating</string>
+    <string name="blocked" formatted="false">LiFePO₄ charging blocked</string>
+    <string name="cold" formatted="false">Below 0°C, heat the cells or use a BMS cutoff.</string>
+    <string name="protect" formatted="false">Fuse protects the wire, not the appliance!</string>
+    <string name="verify" formatted="false">Planning estimate. Verify DC voltage, interrupt rating, terminals, PV Isc and cold Voc with an installer.</string>
+    <string name="daily" formatted="false">Daily energy</string>
+    <string name="loads" formatted="false">Appliances</string>
+    <string name="fridge" formatted="false">12V fridge</string>
+    <string name="starlink" formatted="false">Starlink Mini</string>
+    <string name="heater" formatted="false">Diesel heater</string>
+    <string name="fan" formatted="false">Roof fan</string>
+    <string name="laptop" formatted="false">Laptop / USB</string>
+    <string name="cooktop" formatted="false">Induction cooktop</string>
+    <string name="cpap" formatted="false">CPAP</string>
+    <string name="pump" formatted="false">Water pump</string>
+    <string name="custom" formatted="false">Custom</string>
+    <string name="name_label" formatted="false">Name</string>
+    <string name="hours" formatted="false">Hours/day</string>
+    <string name="add" formatted="false">Add</string>
+    <string name="remove" formatted="false">Remove</string>
+    <string name="days" formatted="false">Days of autonomy</string>
+    <string name="temp" formatted="false">Coldest temperature</string>
+    <string name="capacity" formatted="false">Available capacity</string>
+    <string name="sun" formatted="false">Peak sun hours</string>
+    <string name="drive" formatted="false">Driving hours/day</string>
+    <string name="charger" formatted="false">Alternator DC-DC</string>
+    <string name="current" formatted="false">Current</string>
+    <string name="one_way" formatted="false">One-way length</string>
+    <string name="round_trip" formatted="false">Round-trip</string>
+    <string name="critical" formatted="false">3% Critical</string>
+    <string name="normal_run" formatted="false">10% Non-critical</string>
+    <string name="marine" formatted="false">105°C Marine</string>
+    <string name="auto_wire" formatted="false">75°C Auto</string>
+    <string name="bundle" formatted="false">Engine room + bundle (4–6)</string>
+    <string name="extra" formatted="false">Conservative +1 AWG</string>
+    <string name="drop" formatted="false">Voltage drop</string>
+    <string name="loss" formatted="false">Power loss</string>
+    <string name="limit" formatted="false">Ampacity</string>
+    <string name="unsafe_run" formatted="false">No suitable single cable or fuse. Review this run.</string>
+    <string name="save" formatted="false">Save circuit</string>
+    <string name="schedule" formatted="false">Wiring schedule</string>
+    <string name="parts" formatted="false">Shopping list</string>
+    <string name="settings" formatted="false">Settings</string>
+    <string name="language" formatted="false">Language</string>
+    <string name="privacy" formatted="false">Privacy policy</string>
+    <string name="length" formatted="false">Length</string>
+    <string name="temperature" formatted="false">Temperature</string>
+    <string name="voltage" formatted="false">System voltage</string>
+    <string name="restore" formatted="false">Restore purchases</string>
+    <string name="rate" formatted="false">Rate RigVolt</string>
+    <string name="share" formatted="false">Share rig card</string>
+    <string name="done" formatted="false">Done</string>
+    <string name="expand" formatted="false">Expand</string>
+    <string name="unlock" formatted="false">One-time purchase</string>
+    <string name="benefits" formatted="false">Save unlimited circuits and print wiring and shopping lists. No subscription or ads.</string>
+    <string name="forever" formatted="false">Pro unlocked</string>
+    <string name="storeerror" formatted="false">Store unavailable. Try again.</string>
+    <string name="notfound" formatted="false">No purchase found</string>
+    <string name="pending" formatted="false">Purchase pending</string>
+    <string name="fileerror" formatted="false">Could not complete the operation</string>
+    <string name="pv_run" formatted="false">Solar array → MPPT</string>
+    <string name="controller_run" formatted="false">MPPT → DC BUSBAR</string>
+    <string name="main_run" formatted="false">Battery bank → DC BUSBAR</string>
+    <string name="inverter_run" formatted="false">DC BUSBAR → Inverter</string>
+    <string name="block_run" formatted="false">DC BUSBAR → DC fuse block</string>
+    <string name="fridge_run" formatted="false">DC BUSBAR → 12V fridge</string>
+    <string name="charger_run" formatted="false">Alternator DC-DC → DC BUSBAR</string>
+</resources>

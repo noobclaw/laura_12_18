@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" formatted="false">RigVolt</string>
+    <string name="load_tab" formatted="false">부하와 태양광</string>
+    <string name="wire_tab" formatted="false">배선과 퓨즈</string>
+    <string name="flow_tab" formatted="false">회로도</string>
+    <string name="system" formatted="false">시스템 회로도</string>
+    <string name="live" formatted="false">실시간 DC 흐름</string>
+    <string name="solar" formatted="false">태양광 패널</string>
+    <string name="bank" formatted="false">배터리 뱅크</string>
+    <string name="inverter" formatted="false">인버터</string>
+    <string name="block" formatted="false">DC 퓨즈함</string>
+    <string name="bus" formatted="false">DC 버스바</string>
+    <string name="circuits" formatted="false">회로</string>
+    <string name="gauge" formatted="false">전선 굵기</string>
+    <string name="fuse" formatted="false">퓨즈 정격</string>
+    <string name="blocked" formatted="false">LiFePO₄ 충전 차단</string>
+    <string name="cold" formatted="false">0°C 미만에서는 셀 가열 또는 BMS 차단이 필요합니다.</string>
+    <string name="protect" formatted="false">퓨즈는 기기가 아닌 전선을 보호합니다!</string>
+    <string name="verify" formatted="false">예상치입니다. DC 전압, 차단 용량, 단자, PV Isc 및 저온 Voc를 전문가와 확인하세요.</string>
+    <string name="daily" formatted="false">일일 에너지</string>
+    <string name="loads" formatted="false">기기</string>
+    <string name="fridge" formatted="false">12V 냉장고</string>
+    <string name="starlink" formatted="false">Starlink Mini</string>
+    <string name="heater" formatted="false">디젤 히터</string>
+    <string name="fan" formatted="false">루프 팬</string>
+    <string name="laptop" formatted="false">노트북 / USB</string>
+    <string name="cooktop" formatted="false">인덕션</string>
+    <string name="cpap" formatted="false">CPAP</string>
+    <string name="pump" formatted="false">워터 펌프</string>
+    <string name="custom" formatted="false">사용자 설정</string>
+    <string name="name_label" formatted="false">이름</string>
+    <string name="hours" formatted="false">시간/일</string>
+    <string name="add" formatted="false">추가</string>
+    <string name="remove" formatted="false">삭제</string>
+    <string name="days" formatted="false">자립 일수</string>
+    <string name="temp" formatted="false">최저 온도</string>
+    <string name="capacity" formatted="false">가용 용량</string>
+    <string name="sun" formatted="false">최대 일조 시간</string>
+    <string name="drive" formatted="false">하루 주행 시간</string>
+    <string name="charger" formatted="false">발전기 DC-DC</string>
+    <string name="current" formatted="false">전류</string>
+    <string name="one_way" formatted="false">편도 길이</string>
+    <string name="round_trip" formatted="false">왕복</string>
+    <string name="critical" formatted="false">3% 중요</string>
+    <string name="normal_run" formatted="false">10% 일반</string>
+    <string name="marine" formatted="false">105°C 선박</string>
+    <string name="auto_wire" formatted="false">75°C 차량</string>
+    <string name="bundle" formatted="false">엔진룸 + 묶음 (4–6)</string>
+    <string name="extra" formatted="false">안전 여유 +1 AWG</string>
+    <string name="drop" formatted="false">전압 강하</string>
+    <string name="loss" formatted="false">전력 손실</string>
+    <string name="limit" formatted="false">허용 전류</string>
+    <string name="unsafe_run" formatted="false">적합한 단일 전선 또는 퓨즈가 없습니다. 확인하세요.</string>
+    <string name="save" formatted="false">회로 저장</string>
+    <string name="schedule" formatted="false">배선 목록</string>
+    <string name="parts" formatted="false">구매 목록</string>
+    <string name="settings" formatted="false">설정</string>
+    <string name="language" formatted="false">언어</string>
+    <string name="privacy" formatted="false">개인정보 처리방침</string>
+    <string name="length" formatted="false">길이</string>
+    <string name="temperature" formatted="false">온도</string>
+    <string name="voltage" formatted="false">시스템 전압</string>
+    <string name="restore" formatted="false">구매 복원</string>
+    <string name="rate" formatted="false">RigVolt 평가</string>
+    <string name="share" formatted="false">사양 공유</string>
+    <string name="done" formatted="false">완료</string>
+    <string name="expand" formatted="false">확대</string>
+    <string name="unlock" formatted="false">일회성 구매</string>
+    <string name="benefits" formatted="false">무제한 회로 저장 및 배선·구매 목록 인쇄. 구독과 광고 없음.</string>
+    <string name="forever" formatted="false">Pro 활성화됨</string>
+    <string name="storeerror" formatted="false">스토어를 사용할 수 없습니다. 다시 시도하세요.</string>
+    <string name="notfound" formatted="false">구매 내역 없음</string>
+    <string name="pending" formatted="false">구매 대기 중</string>
+    <string name="fileerror" formatted="false">작업 실패</string>
+    <string name="pv_run" formatted="false">태양광 패널 → MPPT</string>
+    <string name="controller_run" formatted="false">MPPT → DC 버스바</string>
+    <string name="main_run" formatted="false">배터리 뱅크 → DC 버스바</string>
+    <string name="inverter_run" formatted="false">DC 버스바 → 인버터</string>
+    <string name="block_run" formatted="false">DC 버스바 → DC 퓨즈함</string>
+    <string name="fridge_run" formatted="false">DC 버스바 → 12V 냉장고</string>
+    <string name="charger_run" formatted="false">발전기 DC-DC → DC 버스바</string>
+</resources>
