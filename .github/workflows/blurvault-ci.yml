@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   android:
-    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/blurvault'
+    if: github.repository == 'noobclaw/laura_app_1' && github.ref == 'refs/heads/app/blurvault'
     name: Android Build, Release AAB, Test & Permission Gate
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -85,7 +85,7 @@ jobs:
         run: rm -f upload-keystore.jks key.properties
 
   ios:
-    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/blurvault'
+    if: github.repository == 'noobclaw/laura_app_1' && github.ref == 'refs/heads/app/blurvault'
     name: iOS SwiftUI Build & XCTest
     runs-on: macos-15
     timeout-minutes: 30

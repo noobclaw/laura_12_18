@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   testflight:
-    if: github.ref == 'refs/heads/app/carbinder' && github.repository == 'noobclaw/laura_12_18'
+    if: github.ref == 'refs/heads/app/carbinder' && github.repository == 'noobclaw/laura_app_1'
     runs-on: macos-15
     defaults:
       run:

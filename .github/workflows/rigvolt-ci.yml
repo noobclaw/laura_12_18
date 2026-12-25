@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   android:
-    if: github.ref == 'refs/heads/app/rigvolt' && github.repository == 'noobclaw/laura_12_18'
+    if: github.ref == 'refs/heads/app/rigvolt' && github.repository == 'noobclaw/laura_app_1'
     name: Android Build, Release AAB, Test & Permission Gate
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -85,7 +85,7 @@ jobs:
         run: rm -f upload-keystore.jks key.properties
 
   ios:
-    if: github.ref == 'refs/heads/app/rigvolt' && github.repository == 'noobclaw/laura_12_18'
+    if: github.ref == 'refs/heads/app/rigvolt' && github.repository == 'noobclaw/laura_app_1'
     name: iOS SwiftUI Build & XCTest
     runs-on: macos-15
     timeout-minutes: 30

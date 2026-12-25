@@ -14,7 +14,7 @@ permissions:
 jobs:
   testflight:
     name: iOS Release Archive, Sign & TestFlight Upload
-    if: github.ref == 'refs/heads/app/rigvolt' && github.repository == 'noobclaw/laura_12_18'
+    if: github.ref == 'refs/heads/app/rigvolt' && github.repository == 'noobclaw/laura_app_1'
     runs-on: macos-15
     timeout-minutes: 90
     defaults:

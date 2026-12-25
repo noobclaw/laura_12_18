@@ -14,7 +14,7 @@ permissions:
 jobs:
   android:
     name: Android Build, Release AAB, Test & Permission Gate
-    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/ductspec'
+    if: github.repository == 'noobclaw/laura_app_1' && github.ref == 'refs/heads/app/ductspec'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -89,7 +89,7 @@ jobs:
 
   android-pdf:
     name: Android PDF generation and rendering on device
-    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/ductspec'
+    if: github.repository == 'noobclaw/laura_app_1' && github.ref == 'refs/heads/app/ductspec'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -115,7 +115,7 @@ jobs:
 
   ios:
     name: iOS SwiftUI Build & XCTest
-    if: github.repository == 'noobclaw/laura_12_18' && github.ref == 'refs/heads/app/ductspec'
+    if: github.repository == 'noobclaw/laura_app_1' && github.ref == 'refs/heads/app/ductspec'
     runs-on: macos-15
     timeout-minutes: 30
     defaults:
