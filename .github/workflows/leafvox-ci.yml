@@ -123,10 +123,10 @@ jobs:
       - name: Build & Run XCTest on iOS Simulator
         run: |
           set -euo pipefail
-          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in sorted(json.load(sys.stdin)["devices"].items(), reverse=True) if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
+          id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
           xcodebuild -project LeafVox.xcodeproj -scheme LeafVox -configuration Debug \
             -destination "platform=iOS Simulator,id=$id" -derivedDataPath Derived -resultBundlePath LeafVox.xcresult \
-            CODE_SIGNING_ALLOWED=NO test
+            CODE_SIGNING_ALLOWED=NO TARGETED_DEVICE_FAMILY=1 test
       - name: Verify compiled assets and app ID
         run: |
           app=Derived/Build/Products/Debug-iphonesimulator/LeafVox.app
