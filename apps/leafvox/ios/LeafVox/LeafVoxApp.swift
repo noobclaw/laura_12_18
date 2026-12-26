@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 let languages = ["en","zh-Hant","zh-Hans","ja","ko","de","fr","es","pt-BR","it"]
 let speechTags = ["en-US","zh-TW","zh-CN","ja-JP","ko-KR","de-DE","fr-FR","es-ES","pt-BR","it-IT"]
@@ -63,12 +64,13 @@ struct Wave: View {
             let count = mini ? 10 : 75
             let dx = size.width/CGFloat(count)
             for i in 0..<count {
-                let h = size.height*(0.17+0.82*abs(sin(Double(i)*1.73)*cos(Double(i)*0.21)))
+                let amplitude = abs(sin(Double(i)*1.73)*cos(Double(i)*0.21))
+                let h = size.height * CGFloat(0.17 + 0.82 * amplitude)
                 let rect = CGRect(x:CGFloat(i)*dx,y:(size.height-h)/2,width:dx*0.6,height:h)
                 let color: Color = mini ? .orange : (Double(i)/Double(count) < progress ? .pine : .secondary.opacity(0.22))
                 ctx.fill(Path(roundedRect:rect,cornerRadius:2),with:.color(color))
             }
-            if !mini { ctx.fill(Path(CGRect(x:size.width*progress,y:0,width:2,height:size.height)),with:.color(.amber)) }
+            if !mini { ctx.fill(Path(CGRect(x:size.width * CGFloat(progress),y:0,width:2,height:size.height)),with:.color(.amber)) }
         }
     }
 }
@@ -90,7 +92,7 @@ struct Wave: View {
                 .environmentObject(engine.studio).environmentObject(engine.store).environmentObject(engine.review)
                 .environment(\.locale,Locale(identifier:library.localeID))
                 .preferredColorScheme(night ? .dark : .light)
-                .font(.inter()).tint(.pine).foregroundStyle(Color.ink)
+                .font(.inter()).tint(Color.pine).foregroundStyle(Color.ink)
                 .task { await engine.store.observe() }
                 .onChange(of:phase) { _,p in if p != .active { library.save() } }
         }

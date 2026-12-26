@@ -1,5 +1,6 @@
-import SwiftUI
 import AVFoundation
+import Combine
+import Foundation
 import MediaPlayer
 
 @MainActor final class SystemSpeechEngine: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
@@ -37,9 +38,9 @@ import MediaPlayer
         command(commands.skipBackwardCommand) { $0.skip(-15) }
         NotificationCenter.default.addObserver(self,selector:#selector(interruption(_:)),name:AVAudioSession.interruptionNotification,object:nil)
     }
-    private func command(_ cmd: MPRemoteCommand, _ action: @escaping @MainActor (SystemSpeechEngine)->Void) {
-        cmd.addTarget { [weak self] _ in
-            Task { @MainActor in if let self { action(self) } }
+    private func command(_ cmd: MPRemoteCommand, _ action: @escaping @MainActor @Sendable (SystemSpeechEngine)->Void) {
+        cmd.addTarget { @Sendable [weak self] _ in
+            Task { @MainActor [weak self] in if let self { action(self) } }
             return .success
         }
     }

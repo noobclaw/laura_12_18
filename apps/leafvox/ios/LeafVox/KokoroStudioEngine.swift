@@ -1,5 +1,6 @@
-import SwiftUI
 import AVFoundation
+import Combine
+import Foundation
 #if canImport(FluidAudio)
 import FluidAudio
 #endif

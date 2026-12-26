@@ -1,12 +1,21 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import VisionKit
 
 struct LibraryView: View {
     @EnvironmentObject var lib: LibraryStore
     @EnvironmentObject var player: SystemSpeechEngine
     @EnvironmentObject var store: StoreManager
-    @State private var reader = false, importer = false, choose = false, share = false, scan = false, paste = false
-    @State private var upsell = false, sorting = false, busy = false, failed = false
+    @State private var reader = false
+    @State private var importer = false
+    @State private var choose = false
+    @State private var share = false
+    @State private var scan = false
+    @State private var paste = false
+    @State private var upsell = false
+    @State private var sorting = false
+    @State private var busy = false
+    @State private var failed = false
     @State private var pasted = ""
     @State private var pendingDelete: UUID?
     private var docs: [Document] {
@@ -54,7 +63,7 @@ struct LibraryView: View {
                     }
                 }.padding(20)
             }.background(Color.paper).safeAreaInset(edge:.bottom) { dock }
-            .navigationBarHidden(true)
+            .toolbar(.hidden,for:.navigationBar)
             .navigationDestination(isPresented:$reader) { ReaderPlayerView() }
             .confirmationDialog(lib.t("import_doc"),isPresented:$choose) {
                 Button(lib.t("files")) { importer = true }

@@ -5,7 +5,10 @@ struct ReaderPlayerView: View {
     @EnvironmentObject var player: SystemSpeechEngine
     @EnvironmentObject var store: StoreManager
     @Environment(\.dismiss) var dismiss
-    @State private var inspector = false, voices = false, share = false, bookmarks = false
+    @State private var inspector = false
+    @State private var voices = false
+    @State private var share = false
+    @State private var bookmarks = false
     @State private var page = 1
     var d: Document { lib.shelf.current }
     var body: some View {
@@ -193,7 +196,7 @@ struct BlockColumns: View {
             if let r = b.sentences.dropFirst(doc.position.sentenceIndex).first, let range = Range(r,in:s),
                let span = Range(range,in:a) { a[span].backgroundColor = Color.amber.opacity(0.22) }
             if player.playing, let range = Range(player.word,in:s), let span = Range(range,in:a) {
-                a[span].backgroundColor = Color.amber; a[span].foregroundColor = .black
+                a[span].backgroundColor = Color.amber; a[span].foregroundColor = Color.black
             }
         }
         return Text(a)

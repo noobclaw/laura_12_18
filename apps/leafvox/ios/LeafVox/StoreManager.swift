@@ -1,5 +1,5 @@
+import Combine
 import StoreKit
-import SwiftUI
 
 @MainActor final class StoreManager: ObservableObject {
     static let productID = "com.lauraco.leafvox.pro"

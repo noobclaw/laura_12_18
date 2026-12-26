@@ -1,3 +1,4 @@
+import Foundation
 import PDFKit
 import Vision
 import VisionKit
@@ -192,7 +193,7 @@ private final class Markup: NSObject, XMLParserDelegate {
     }
 }
 struct CameraScan: UIViewControllerRepresentable {
-    let finish: ([CGImage]) -> Void
+    let finish: @MainActor ([CGImage]) -> Void
     func makeCoordinator() -> Coordinator { Coordinator(finish) }
     func makeUIViewController(context: Context) -> VNDocumentCameraViewController {
         let vc = VNDocumentCameraViewController()
@@ -201,8 +202,11 @@ struct CameraScan: UIViewControllerRepresentable {
     }
     func updateUIViewController(_ vc: VNDocumentCameraViewController, context: Context) {}
     final class Coordinator: NSObject, VNDocumentCameraViewControllerDelegate {
-        let finish: ([CGImage]) -> Void
-        init(_ finish: @escaping ([CGImage]) -> Void) { self.finish = finish }
+        private let completion: @MainActor ([CGImage]) -> Void
+        init(_ finish: @escaping @MainActor ([CGImage]) -> Void) { completion = finish }
+        private func finish(_ images: [CGImage]) {
+            Task { @MainActor [completion] in completion(images) }
+        }
         func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) { finish([]) }
         func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFailWithError error: Error) { finish([]) }
         func documentCameraViewController(_ controller: VNDocumentCameraViewController, didFinishWith scan: VNDocumentCameraScan) {

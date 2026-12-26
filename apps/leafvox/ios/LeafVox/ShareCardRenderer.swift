@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 @MainActor enum ShareCardRenderer {
     static func png(_ doc: Document, hidden: Bool) -> Data? {

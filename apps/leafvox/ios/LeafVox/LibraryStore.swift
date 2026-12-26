@@ -1,4 +1,5 @@
-import SwiftUI
+import Combine
+import Foundation
 
 struct Position: Codable, Equatable {
     var blockIndex = 0, sentenceIndex = 0, charOffset = 0
