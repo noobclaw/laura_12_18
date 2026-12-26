@@ -131,6 +131,14 @@ jobs:
           brew install xcodegen
           command -v ffmpeg || brew install ffmpeg
           python3 ../shared/prepare_media.py
+      - name: Make rotated stereo clip for the export test
+        run: |
+          ffmpeg -loglevel error -y \
+            -f lavfi -i "color=blue:s=320x180:r=60:d=3,drawbox=x=0:y=0:w=80:h=180:color=red:t=fill" \
+            -f lavfi -i "sine=frequency=440:sample_rate=48000:duration=3" \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -ac 2 "$RUNNER_TEMP/landscape.mp4"
+          ffmpeg -loglevel error -y -display_rotation:v:0 -90 -i "$RUNNER_TEMP/landscape.mp4" \
+            -c copy CueWeaveTests/rotated-stereo.mp4
       - name: Generate Xcode project
         run: xcodegen generate
       - name: Build & Run XCTest on iOS Simulator
@@ -139,10 +147,11 @@ jobs:
           id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for k,v in json.load(sys.stdin)["devices"].items() if "iOS" in k for d in v if d["name"].startswith("iPhone")))')
           xcodebuild -project CueWeave.xcodeproj -scheme CueWeave -configuration Debug \
             -destination "platform=iOS Simulator,id=$id" -derivedDataPath Derived -resultBundlePath CueWeave.xcresult \
-            CODE_SIGNING_ALLOWED=NO test
+            CODE_SIGNING_ALLOWED=NO TARGETED_DEVICE_FAMILY=1 test
       - name: Verify compiled assets and app ID
         run: |
           app=Derived/Build/Products/Debug-iphonesimulator/CueWeave.app
+          test -s "$app/PlugIns/CueWeaveTests.xctest/rotated-stereo.mp4"
           python3 verify_app.py "$app"
       - uses: actions/upload-artifact@v4
         if: always()

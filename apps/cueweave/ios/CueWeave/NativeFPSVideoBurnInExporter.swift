@@ -1,12 +1,11 @@
 import AVFoundation
-import CoreText
 import UIKit
 
 enum CaptionArtwork {
     static let gold = UIColor(red: 245/255, green: 183/255, blue: 49/255, alpha: 1)
     static let coral = UIColor(red: 1, green: 77/255, blue: 46/255, alpha: 1)
 
-    // Shared metrics keep the player, PNGs and lazy Core Animation glyph layers aligned.
+    // Shared metrics keep the player, PNGs and exported frames aligned.
     struct Layout {
         let rows: [[TimedWord]]
         let font: UIFont
@@ -89,126 +88,260 @@ enum CaptionArtwork {
 }
 
 enum NativeFPSVideoBurnInExporter {
-    // A single group per cue and timed properties per token avoid retaining a full-width
-    // bitmap for every spoken word on long or high-resolution clips.
-    private static func add(_ cue: CaptionCue, style: CaptionStyle, to parent: CALayer) {
-        let width = parent.bounds.width
-        let plan = CaptionArtwork.layout(cue,style:style,width:width)
-        let point = plan.font.pointSize
-        let step = point * 1.43
-        let group = CALayer()
-        group.frame = CGRect(x:0,y:parent.bounds.height*(1-CGFloat(style.y)/100)-plan.height/2,
-                             width:width,height:plan.height)
-        parent.addSublayer(group)
-        func show(_ layer: CALayer, _ property: String, _ value: Any, _ from: Int, _ to: Int) {
-            let animation = CABasicAnimation(keyPath:property)
-            animation.fromValue = value
-            animation.toValue = value
-            animation.beginTime = AVCoreAnimationBeginTimeAtZero + Double(from)/1000
-            animation.duration = Double(to-from)/1000
-            animation.isRemovedOnCompletion = false
-            layer.add(animation,forKey:property)
-        }
-        group.opacity = 0
-        show(group,"opacity",1,cue.startMs,cue.endMs)
-        let typeface = CTFontCreateWithName(plan.font.fontName as CFString,point,nil)
-        for (i,row) in plan.rows.enumerated() {
-            let span = plan.span(row)
-            var x = style.preset == .third ? width*0.04 : (width-span)/2
-            let y = plan.height - CGFloat(i+1)*step - point*0.2
-            if style.preset == .box || style.preset == .third {
-                let band = CALayer()
-                band.frame = CGRect(x:x,y:y,width:span,height:step)
-                band.backgroundColor = (style.preset == .box ? UIColor.white : UIColor.black.withAlphaComponent(0.82)).cgColor
-                group.addSublayer(band)
-                if style.preset == .third {
-                    let marker = CALayer()
-                    marker.frame = CGRect(x:0,y:0,width:point*0.09,height:step)
-                    marker.backgroundColor = CaptionArtwork.coral.cgColor
-                    band.addSublayer(marker)
-                }
-            }
-            for w in row {
-                let cell = plan.cell(w)
-                if style.preset == .gold {
-                    let box = CALayer()
-                    box.frame = CGRect(x:x,y:y,width:cell,height:step)
-                    box.cornerRadius = point*0.23
-                    box.backgroundColor = CaptionArtwork.gold.cgColor
-                    box.opacity = w.isEmphasized ? 1 : 0
-                    show(box,"opacity",1,w.startMs,w.endMs)
-                    group.addSublayer(box)
-                }
-                let text = CATextLayer()
-                text.font = typeface
-                text.fontSize = point
-                text.string = plan.label(w)
-                text.alignmentMode = .center
-                text.frame = CGRect(x:x,y:y+(step-plan.font.lineHeight)/2,width:cell,height:ceil(plan.font.lineHeight))
-                let normal: UIColor = style.preset == .box ? .black : style.preset == .coral ? CaptionArtwork.coral : .white
-                let active: UIColor = style.preset == .box ? CaptionArtwork.coral : style.preset == .gold ? .black : CaptionArtwork.gold
-                text.foregroundColor = (w.isEmphasized ? active : normal).cgColor
-                show(text,"foregroundColor",active.cgColor,w.startMs,w.endMs)
-                if style.preset != .box {
-                    text.shadowOpacity = 0.9
-                    text.shadowRadius = point*0.1
-                    text.shadowOffset = CGSize(width:0,height:-point*0.05)
-                }
-                group.addSublayer(text)
-                x += cell
-            }
-        }
-    }
     static func export(source: URL, cues: [CaptionCue], style: CaptionStyle, fpsLimit: Int = 0) async throws -> URL {
         let asset = AVURLAsset(url: source)
-        let composition = AVMutableComposition()
-        let duration = try await asset.load(.duration)
-        let range = CMTimeRange(start: .zero, duration: duration)
-        guard let track = try await asset.loadTracks(withMediaType: .video).first,
-              let video = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid)
-        else { throw StudioError.invalid }
-        try video.insertTimeRange(range, of: track, at: .zero)
+        guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw StudioError.invalid }
         let audio = try await asset.loadTracks(withMediaType: .audio)
-        if let sound = audio.first {
-            guard let dest = composition.addMutableTrack(withMediaType: .audio, preferredTrackID: kCMPersistentTrackID_Invalid)
-            else { throw StudioError.invalid }
-            let clip = CMTimeRangeGetIntersection(range, otherRange: try await sound.load(.timeRange))
-            try dest.insertTimeRange(clip, of: sound, at: clip.start)
-        }
+        let duration = try await asset.load(.duration)
         let (raw, transform, nominal) = try await track.load(.naturalSize, .preferredTransform, .nominalFrameRate)
-        let bounds = CGRect(origin:.zero,size:raw).applying(transform).standardized
-        let size = CGSize(width: round(bounds.width), height: round(bounds.height))
-        let instruction = AVMutableVideoCompositionInstruction()
-        instruction.timeRange = range
-        let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: video)
-        layer.setTransform(transform.concatenating(.init(translationX: -bounds.minX, y: -bounds.minY)), at: .zero)
-        instruction.layerInstructions = [layer]
-        let config = AVMutableVideoComposition()
-        let original = nominal > 0 ? nominal : 30
-        let fps = fpsLimit > 0 ? min(Float(fpsLimit),original) : original
-        config.frameDuration = CMTime(value: 1000, timescale: CMTimeScale((fps*1000).rounded()))
-        config.renderSize = size
-        config.instructions = [instruction]
-        let parent = CALayer(), picture = CALayer()
-        parent.frame = CGRect(origin: .zero, size: size)
-        picture.frame = parent.bounds
-        parent.addSublayer(picture)
-        for cue in cues { add(cue,style:style,to:parent) }
-        config.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer:picture,in:parent)
-        guard let session = AVAssetExportSession(asset:composition,presetName:AVAssetExportPresetHighestQuality)
-        else { throw StudioError.exportFailed }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".mp4")
-        session.outputURL = url
-        session.outputFileType = .mp4
-        session.videoComposition = config
-        await session.export()
+        let timeScale = try await track.load(.naturalTimeScale)
+        let bounds = CGRect(origin: .zero, size: raw).applying(transform).standardized
+        guard duration.isNumeric, duration.seconds > 0, bounds.width.isFinite, bounds.height.isFinite,
+              bounds.width > 0, bounds.height > 0 else { throw StudioError.invalid }
+        func even(_ dimension: CGFloat) -> CGFloat { max(2, ceil(dimension / 2) * 2) }
+        let size = CGSize(width: even(bounds.width), height: even(bounds.height))
+        let sourceFPS = nominal > 0 ? nominal : 30
+        let minimumDelta = fpsLimit > 0 ? 1.0 / Double(fpsLimit) - 0.0005 : 0
+        // Keeping original timestamps limits a constant-rate source to whole frame steps.
+        let frameStep = max(1, ceil(Double(sourceFPS) * minimumDelta))
+        let fps = sourceFPS / Float(frameStep)
+
+        let reader = try AVAssetReader(asset: asset)
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".mp4")
+        let writer = try AVAssetWriter(outputURL: url, fileType: .mp4)
         do {
-            guard session.status == .completed else { throw session.error ?? StudioError.exportFailed }
-            _ = try await ExportIntegrityVerifier.verify(url,sourceHadAudio:!audio.isEmpty,expectedFPS:fps)
+            let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
+            ])
+            output.alwaysCopiesSampleData = false
+            let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
+                AVVideoCodecKey: AVVideoCodecType.h264,
+                AVVideoWidthKey: Int(size.width), AVVideoHeightKey: Int(size.height),
+                AVVideoCompressionPropertiesKey: [
+                    AVVideoExpectedSourceFrameRateKey: fps, AVVideoAllowFrameReorderingKey: false
+                ] as [String: Any]
+            ])
+            if timeScale > 0 { input.mediaTimeScale = timeScale }
+            let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
+                kCVPixelBufferWidthKey as String: Int(size.width), kCVPixelBufferHeightKey as String: Int(size.height),
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+                kCVPixelBufferCGBitmapContextCompatibilityKey as String: true
+            ])
+            var renderer = FrameRenderer(raw: raw, transform: transform, bounds: bounds, size: size,
+                                         cues: cues, style: style)
+            var lastPTS: CMTime?
+            let video = try TrackPump(reader: reader, output: output, writer: writer, input: input) { sample in
+                let pts = CMSampleBufferGetPresentationTimeStamp(sample)
+                guard pts.isNumeric else { throw StudioError.invalid }
+                if fpsLimit > 0, let lastPTS, CMTimeSubtract(pts, lastPTS).seconds < minimumDelta { return }
+                guard let source = CMSampleBufferGetImageBuffer(sample), let pool = adaptor.pixelBufferPool
+                else { throw StudioError.exportFailed }
+                let ptsMs = Int((pts.seconds * 1000).rounded())
+                let frame = try renderer.render(source, pool: pool, ptsMs: ptsMs)
+                guard adaptor.append(frame, withPresentationTime: pts) else { throw writer.error ?? StudioError.exportFailed }
+                lastPTS = pts
+            }
+            var pumps = [video]
+            if let sound = audio.first {
+                pumps.append(try await audioPump(track: sound, reader: reader, writer: writer))
+            }
+            guard reader.startReading() else { throw reader.error ?? StudioError.exportFailed }
+            guard writer.startWriting() else { throw writer.error ?? StudioError.exportFailed }
+            writer.startSession(atSourceTime: .zero)
+            try await withThrowingTaskGroup(of: Void.self) { group in
+                for pump in pumps { group.addTask { try await pump.run() } }
+                // Propagate the first failure immediately, cancelling any backpressured sibling.
+                while try await group.next() != nil {}
+            }
+            guard reader.status == .completed else { throw reader.error ?? StudioError.exportFailed }
+            guard writer.status == .writing else { throw writer.error ?? StudioError.exportFailed }
+            writer.endSession(atSourceTime: duration)
+            await writer.finishWriting()
+            guard writer.status == .completed else { throw writer.error ?? StudioError.exportFailed }
+            _ = try await ExportIntegrityVerifier.verify(url, sourceHadAudio: !audio.isEmpty, expectedFPS: fps)
             return url
         } catch {
-            try? FileManager.default.removeItem(at:url)
+            if reader.status == .reading { reader.cancelReading() }
+            if writer.status == .writing { writer.cancelWriting() }
+            try? FileManager.default.removeItem(at: url)
             throw error
+        }
+    }
+
+    private static func audioPump(track: AVAssetTrack, reader: AVAssetReader, writer: AVAssetWriter) async throws -> TrackPump {
+        let formats = try await track.load(.formatDescriptions)
+        guard let format = formats.first,
+              let stream = CMAudioFormatDescriptionGetStreamBasicDescription(format)?.pointee,
+              stream.mChannelsPerFrame > 0 else { throw StudioError.invalid }
+        let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
+            AVFormatIDKey: kAudioFormatLinearPCM, AVLinearPCMBitDepthKey: 16,
+            AVLinearPCMIsFloatKey: false, AVLinearPCMIsBigEndianKey: false,
+            AVLinearPCMIsNonInterleaved: false
+        ])
+        var settings: [String: Any] = [
+            AVFormatIDKey: kAudioFormatMPEG4AAC, AVEncoderBitRateKey: 128_000,
+            AVSampleRateKey: stream.mSampleRate == 48_000 ? 48_000 : 44_100,
+            AVNumberOfChannelsKey: Int(stream.mChannelsPerFrame)
+        ]
+        if stream.mChannelsPerFrame > 2 {
+            var length = 0
+            guard let layout = CMAudioFormatDescriptionGetChannelLayout(format, sizeOut: &length)
+            else { throw StudioError.invalid }
+            settings[AVChannelLayoutKey] = Data(bytes: layout, count: length)
+        }
+        let input = AVAssetWriterInput(mediaType: .audio, outputSettings: settings)
+        return try TrackPump(reader: reader, output: output, writer: writer, input: input) { sample in
+            guard input.append(sample) else { throw writer.error ?? StudioError.exportFailed }
+        }
+    }
+
+    // Each input, its append closure and all mutable state are confined to one serial queue.
+    private final class TrackPump: @unchecked Sendable {
+        private let queue: DispatchQueue
+        private let reader: AVAssetReader
+        private let output: AVAssetReaderTrackOutput
+        private let writer: AVAssetWriter
+        private let input: AVAssetWriterInput
+        private let append: (CMSampleBuffer) throws -> Void
+        private var continuation: CheckedContinuation<Void, Error>?
+        private var cancelled = false
+
+        init(reader: AVAssetReader, output: AVAssetReaderTrackOutput, writer: AVAssetWriter,
+             input: AVAssetWriterInput, append: @escaping (CMSampleBuffer) throws -> Void) throws {
+            guard reader.canAdd(output), writer.canAdd(input) else { throw StudioError.exportFailed }
+            reader.add(output)
+            writer.add(input)
+            self.reader = reader
+            self.output = output
+            self.writer = writer
+            self.input = input
+            self.append = append
+            queue = DispatchQueue(label: "CueWeave.export.\(input.mediaType.rawValue)")
+        }
+
+        func run() async throws {
+            try await withTaskCancellationHandler {
+                try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in
+                    queue.async {
+                        guard !self.cancelled else { done.resume(throwing: CancellationError()); return }
+                        self.continuation = done
+                        self.input.requestMediaDataWhenReady(on: self.queue) { [weak self] in self?.drain() }
+                    }
+                }
+            } onCancel: {
+                self.queue.async {
+                    self.cancelled = true
+                    self.finish(CancellationError())
+                }
+            }
+        }
+
+        private func drain() {
+            guard continuation != nil else { return }
+            do {
+                while input.isReadyForMoreMediaData {
+                    let hasSample = try autoreleasepool { () throws -> Bool in
+                        guard let sample = output.copyNextSampleBuffer() else { return false }
+                        try append(sample)
+                        return true
+                    }
+                    if !hasSample {
+                        guard reader.status == .reading || reader.status == .completed
+                        else { throw reader.error ?? StudioError.exportFailed }
+                        finish()
+                        return
+                    }
+                }
+                guard writer.status == .writing else { throw writer.error ?? StudioError.exportFailed }
+            } catch {
+                finish(error)
+            }
+        }
+
+        private func finish(_ error: Error? = nil) {
+            guard let done = continuation else { return }
+            continuation = nil
+            if writer.status == .writing { input.markAsFinished() }
+            if let error { done.resume(throwing: error) }
+            else { done.resume() }
+        }
+    }
+
+    private struct FrameRenderer {
+        let raw: CGSize
+        let transform: CGAffineTransform
+        let bounds: CGRect
+        let size: CGSize
+        let cues: [CaptionCue]
+        let style: CaptionStyle
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let bitmapInfo = CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.noneSkipFirst.rawValue
+        var cueIndex = 0
+        var artwork: [String: CGImage] = [:]
+
+        mutating func render(_ source: CVPixelBuffer, pool: CVPixelBufferPool, ptsMs: Int) throws -> CVPixelBuffer {
+            var value: CVPixelBuffer?
+            guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &value) == kCVReturnSuccess, let frame = value,
+                  CVPixelBufferLockBaseAddress(frame, []) == kCVReturnSuccess else { throw StudioError.exportFailed }
+            defer { CVPixelBufferUnlockBaseAddress(frame, []) }
+            guard let base = CVPixelBufferGetBaseAddress(frame),
+                  let context = CGContext(data: base, width: Int(size.width), height: Int(size.height),
+                                          bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(frame),
+                                          space: colorSpace, bitmapInfo: bitmapInfo) else { throw StudioError.exportFailed }
+            try drawVideo(source, in: context)
+            if let caption = try overlay(at: ptsMs) {
+                let height = CGFloat(caption.height)
+                // A bitmap CGContext measures y from the bottom. The editor measures the center from the top.
+                let y = size.height * (1 - CGFloat(style.y) / 100) - height / 2
+                context.draw(caption, in: CGRect(x: 0, y: y.rounded(), width: size.width, height: height))
+            }
+            return frame
+        }
+
+        private func drawVideo(_ source: CVPixelBuffer, in context: CGContext) throws {
+            guard CVPixelBufferLockBaseAddress(source, .readOnly) == kCVReturnSuccess else { throw StudioError.exportFailed }
+            defer { CVPixelBufferUnlockBaseAddress(source, .readOnly) }
+            let width = CVPixelBufferGetWidth(source), height = CVPixelBufferGetHeight(source)
+            let stride = CVPixelBufferGetBytesPerRow(source)
+            guard let base = CVPixelBufferGetBaseAddress(source),
+                  let provider = CGDataProvider(dataInfo: nil, data: base, size: stride * height, releaseData: { _, _, _ in }),
+                  let image = CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
+                                      bytesPerRow: stride, space: colorSpace, bitmapInfo: CGBitmapInfo(rawValue: bitmapInfo),
+                                      provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+            else { throw StudioError.exportFailed }
+
+            context.saveGState()
+            if (transform.a != 0 && transform.b != 0) || (transform.c != 0 && transform.d != 0) {
+                // Arbitrary rotations can leave corners of the reused buffer uncovered.
+                context.setFillColor(gray: 0, alpha: 1)
+                context.fill(CGRect(origin: .zero, size: size))
+            }
+            // Convert between Quartz and top-left video coordinates on both sides of the track transform.
+            context.translateBy(x: 0, y: size.height)
+            context.scaleBy(x: size.width / bounds.width, y: -size.height / bounds.height)
+            context.translateBy(x: -bounds.minX, y: -bounds.minY)
+            context.concatenate(transform)
+            context.translateBy(x: 0, y: raw.height)
+            context.scaleBy(x: 1, y: -1)
+            context.draw(image, in: CGRect(origin: .zero, size: raw))
+            context.restoreGState()
+        }
+
+        private mutating func overlay(at ptsMs: Int) throws -> CGImage? {
+            // The decoder emits presentation order. Retire bitmaps as soon as their cue ends.
+            while cueIndex < cues.count && cues[cueIndex].endMs <= ptsMs {
+                cueIndex += 1
+                artwork.removeAll(keepingCapacity: true)
+            }
+            guard cueIndex < cues.count, cues[cueIndex].startMs <= ptsMs else { return nil }
+            let cue = cues[cueIndex]
+            let activeWord = cue.words.first { $0.startMs <= ptsMs && ptsMs < $0.endMs }
+            let key = "\(cue.id)|\(activeWord?.id ?? "")"
+            if let cached = artwork[key] { return cached }
+            guard let image = CaptionArtwork.draw(cue, style: style, width: size.width, active: activeWord?.id).cgImage
+            else { throw StudioError.exportFailed }
+            artwork[key] = image
+            return image
         }
     }
 }

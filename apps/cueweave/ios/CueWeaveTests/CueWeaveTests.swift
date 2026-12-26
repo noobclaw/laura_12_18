@@ -136,7 +136,8 @@ final class CueWeaveTests: XCTestCase {
                                              space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue))
         bitmap.draw(image,in:CGRect(x:0,y:0,width:180,height:320))
         let pixels = try XCTUnwrap(bitmap.data).assumingMemoryBound(to:UInt8.self)
-        let hasHighlight = stride(from:0,to:180*320*4,by:4).contains { n in
+        // The default caption is centered at 72% from the top, around row 230.
+        let hasHighlight = stride(from:215*720,to:245*720,by:4).contains { n in
             pixels[n] > 180 && pixels[n+1] > 100 && pixels[n+2] < 110
         }
         XCTAssertTrue(hasHighlight,"Expected a visible gold caption on the blue source")
@@ -144,6 +145,53 @@ final class CueWeaveTests: XCTestCase {
             _ = try await ExportIntegrityVerifier.verify(url,sourceHadAudio:true)
             XCTFail("Missing audio should fail verification")
         } catch StudioError.exportFailed {}
+    }
+
+    func testTC05RotatedStereoExportAt30FPS() async throws {
+        guard let source = Bundle(for: CueWeaveTests.self).url(forResource: "rotated-stereo", withExtension: "mp4")
+        else { throw XCTSkip("Run the rotated stereo fixture step in cueweave-ci.yml before XcodeGen") }
+        let url = try await NativeFPSVideoBurnInExporter.export(source: source, cues: [], style: CaptionStyle(), fpsLimit: 30)
+        defer { try? FileManager.default.removeItem(at: url) }
+        let probe = try await ExportIntegrityVerifier.verify(url, sourceHadAudio: true, expectedFPS: 30)
+        XCTAssertEqual(probe.naturalSize, CGSize(width: 180, height: 320))
+        XCTAssertEqual(probe.duration, 3, accuracy: 0.05)
+
+        let asset = AVURLAsset(url: url)
+        let audio = try await asset.loadTracks(withMediaType: .audio)
+        let sound = try XCTUnwrap(audio.first)
+        let (formats, range) = try await sound.load(.formatDescriptions, .timeRange)
+        let format = try XCTUnwrap(formats.first)
+        let stream = try XCTUnwrap(CMAudioFormatDescriptionGetStreamBasicDescription(format)?.pointee)
+        XCTAssertEqual(stream.mFormatID, kAudioFormatMPEG4AAC)
+        XCTAssertEqual(stream.mSampleRate, 48_000)
+        XCTAssertEqual(stream.mChannelsPerFrame, 2)
+        XCTAssertEqual(range.duration.seconds, 3, accuracy: 0.05)
+
+        let video = try await asset.loadTracks(withMediaType: .video)
+        let reader = try AVAssetReader(asset: asset)
+        let output = AVAssetReaderTrackOutput(track: try XCTUnwrap(video.first), outputSettings: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
+        ])
+        reader.add(output)
+        XCTAssertTrue(reader.startReading())
+        var count = 0
+        while let sample = output.copyNextSampleBuffer() {
+            let pts = CMSampleBufferGetPresentationTimeStamp(sample)
+            XCTAssertEqual(CMTimeCompare(pts, CMTime(value: Int64(count), timescale: 30)), 0)
+            if count == 0 {
+                // The source's left red stripe must rotate to the top, with blue below it.
+                let frame = try XCTUnwrap(CMSampleBufferGetImageBuffer(sample))
+                CVPixelBufferLockBaseAddress(frame, .readOnly)
+                defer { CVPixelBufferUnlockBaseAddress(frame, .readOnly) }
+                let bytes = try XCTUnwrap(CVPixelBufferGetBaseAddress(frame)).assumingMemoryBound(to: UInt8.self)
+                let row = CVPixelBufferGetBytesPerRow(frame)
+                XCTAssertGreaterThan(bytes[40 * row + 90 * 4 + 2], 180)
+                XCTAssertGreaterThan(bytes[200 * row + 90 * 4], 180)
+            }
+            count += 1
+        }
+        XCTAssertEqual(reader.status, .completed)
+        XCTAssertEqual(count, 90)
     }
 
     func testTC06Access() throws {

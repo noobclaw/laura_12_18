@@ -1,7 +1,9 @@
 package com.lauraco.cueweave
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -100,6 +102,28 @@ fun MainActivity.StudioApp() {
     }
 }
 
+private fun MediaMetadataRetriever.projectThumbnail(): Bitmap? {
+    val maxWidth = 300
+    val maxHeight = 440
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+        return getScaledFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, maxWidth, maxHeight)
+    }
+
+    val source = getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC) ?: return null
+    if (source.width <= maxWidth && source.height <= maxHeight) return source
+
+    val scale = minOf(maxWidth.toDouble() / source.width, maxHeight.toDouble() / source.height)
+    val width = (source.width * scale).roundToInt().coerceAtLeast(1)
+    val height = (source.height * scale).roundToInt().coerceAtLeast(1)
+    var scaled: Bitmap? = null
+    try {
+        scaled = Bitmap.createScaledBitmap(source, width, height, true)
+        return scaled
+    } finally {
+        if (scaled !== source) source.recycle()
+    }
+}
+
 @Composable
 fun MainActivity.ProjectsDeckView() {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -129,7 +153,7 @@ fun MainActivity.ProjectsDeckView() {
                         val reader = MediaMetadataRetriever()
                         try {
                             reader.setDataSource(file(p).absolutePath)
-                            reader.getScaledFrameAtTime(0,MediaMetadataRetriever.OPTION_CLOSEST_SYNC,300,440)?.asImageBitmap()
+                            reader.projectThumbnail()?.asImageBitmap()
                         } catch (_: Exception) { null } finally { reader.release() }
                     }
                 }
