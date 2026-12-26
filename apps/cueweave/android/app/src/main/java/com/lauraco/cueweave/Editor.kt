@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.CallMerge
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -189,7 +190,7 @@ fun MainActivity.CaptionStudioEditorView() {
             HorizontalDivider(color=Edge)
             Row {
                 val controls = listOf(R.string.edit to Icons.Outlined.Edit,R.string.split to Icons.Outlined.ContentCut,
-                    R.string.merge to Icons.Outlined.CallMerge,R.string.emphasis to Icons.Outlined.FormatBold,
+                    R.string.merge to Icons.AutoMirrored.Outlined.CallMerge,R.string.emphasis to Icons.Outlined.FormatBold,
                     R.string.style to Icons.Outlined.TextFields,R.string.safe to Icons.Outlined.CropFree)
                 controls.forEachIndexed { idx,(label,icon) ->
                     val color = if (idx == 5 && safe || idx == 3 && word.isEmphasized) Gold else Muted

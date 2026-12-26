@@ -118,10 +118,18 @@ enum DualTranscriptionEngine {
             let kit = try await WhisperKit(config)
             let results: [TranscriptionResult] = try await kit.transcribe(
                 audioPath:url.path,decodeOptions:DecodingOptions(detectLanguage:true,skipSpecialTokens:true,wordTimestamps:true))
-            raw = results.flatMap(\.segments).flatMap { segment in segment.words ?? [] }.map { word in
-                TimedWord(text:word.word.trimmingCharacters(in:.whitespacesAndNewlines),
-                          startMs:Int((word.start*1000).rounded()),endMs:Int((word.end*1000).rounded()))
+            var words: [TimedWord] = []
+            for result in results {
+                for segment in result.segments {
+                    for word in segment.words ?? [] {
+                        let text: String = word.word.trimmingCharacters(in: .whitespacesAndNewlines)
+                        let startMs: Int = Int((word.start * 1000).rounded())
+                        let endMs: Int = Int((word.end * 1000).rounded())
+                        words.append(TimedWord(text: text, startMs: startMs, endMs: endMs))
+                    }
+                }
             }
+            raw = words
             #else
             throw StudioError.unavailable
             #endif
