@@ -79,14 +79,15 @@ final class CueWeaveTests: XCTestCase {
     }
 
     private func movie(_ url: URL) async throws {
+        let width = 270, height = 480
         let writer = try AVAssetWriter(outputURL:url,fileType:.mp4)
         let input = AVAssetWriterInput(mediaType:.video,outputSettings:[
-            AVVideoCodecKey:AVVideoCodecType.h264,AVVideoWidthKey:720,AVVideoHeightKey:1280,
+            AVVideoCodecKey:AVVideoCodecType.h264,AVVideoWidthKey:width,AVVideoHeightKey:height,
             AVVideoCompressionPropertiesKey:[AVVideoExpectedSourceFrameRateKey:60,AVVideoAllowFrameReorderingKey:false] as [String:Any]
         ])
         input.mediaTimeScale = 600
         let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput:input,sourcePixelBufferAttributes:[
-            kCVPixelBufferWidthKey as String:720,kCVPixelBufferHeightKey as String:1280,
+            kCVPixelBufferWidthKey as String:width,kCVPixelBufferHeightKey as String:height,
             kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA
         ])
         guard writer.canAdd(input) else { throw StudioError.invalid }
@@ -94,26 +95,44 @@ final class CueWeaveTests: XCTestCase {
         guard writer.startWriting() else { throw writer.error ?? StudioError.invalid }
         writer.startSession(atSourceTime:.zero)
         let pool = try XCTUnwrap(adaptor.pixelBufferPool)
-        for frame in 0..<60 {
-            var waits = 0
-            while !input.isReadyForMoreMediaData {
-                guard writer.status == .writing, waits < 5000 else { throw writer.error ?? StudioError.exportFailed }
-                waits += 1
-                try await Task.sleep(nanoseconds:2_000_000)
-            }
+        func blueFrame(_ frame: Int) throws -> CVPixelBuffer {
             var value: CVPixelBuffer?
             guard CVPixelBufferPoolCreatePixelBuffer(nil,pool,&value) == kCVReturnSuccess, let buffer = value
             else { throw StudioError.invalid }
-            CVPixelBufferLockBaseAddress(buffer,[])
+            guard CVPixelBufferLockBaseAddress(buffer,[]) == kCVReturnSuccess else { throw StudioError.invalid }
+            defer { CVPixelBufferUnlockBaseAddress(buffer,[]) }
             let base = try XCTUnwrap(CVPixelBufferGetBaseAddress(buffer))
-            base.initializeMemory(as:UInt32.self,repeating:0xff152234 + UInt32(frame)*256,
-                                  count:CVPixelBufferGetBytesPerRow(buffer)*1280/4)
-            CVPixelBufferUnlockBaseAddress(buffer,[])
-            guard adaptor.append(buffer,withPresentationTime:CMTime(value:Int64(frame),timescale:60))
-            else { throw writer.error ?? StudioError.exportFailed }
+            base.initializeMemory(as:UInt32.self,repeating:0xff1522cc + UInt32(frame)*256,
+                                  count:CVPixelBufferGetBytesPerRow(buffer)*height/4)
+            return buffer
         }
-        writer.endSession(atSourceTime:CMTime(value:1,timescale:1))
-        input.markAsFinished()
+
+        let queue = DispatchQueue(label:"CueWeaveTests.movie")
+        try await withCheckedThrowingContinuation { (done: CheckedContinuation<Void, Error>) in
+            var frame = 0
+            var finished = false
+            input.requestMediaDataWhenReady(on:queue) {
+                guard !finished else { return }
+                do {
+                    while frame < 60 {
+                        guard writer.status == .writing else { throw writer.error ?? StudioError.exportFailed }
+                        guard input.isReadyForMoreMediaData else { return }
+                        let buffer = try blueFrame(frame)
+                        guard adaptor.append(buffer,withPresentationTime:CMTime(value:Int64(frame),timescale:60))
+                        else { throw writer.error ?? StudioError.exportFailed }
+                        frame += 1
+                    }
+                    finished = true
+                    writer.endSession(atSourceTime:CMTime(value:1,timescale:1))
+                    input.markAsFinished()
+                    done.resume()
+                } catch {
+                    finished = true
+                    if writer.status == .writing { writer.cancelWriting() }
+                    done.resume(throwing:error)
+                }
+            }
+        }
         await writer.finishWriting()
         guard writer.status == .completed else { throw writer.error ?? StudioError.exportFailed }
     }
@@ -127,7 +146,7 @@ final class CueWeaveTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at:url) }
         let result = try await ExportIntegrityVerifier.verify(url,sourceHadAudio:false)
         XCTAssertGreaterThanOrEqual(result.videoTracks,1)
-        XCTAssertEqual(result.naturalSize,CGSize(width:720,height:1280))
+        XCTAssertEqual(result.naturalSize,CGSize(width:270,height:480))
         XCTAssertEqual(result.duration,1,accuracy:0.05)
         XCTAssertGreaterThanOrEqual(result.nominalFrameRate,55)
         let generator = AVAssetImageGenerator(asset:AVURLAsset(url:url))
