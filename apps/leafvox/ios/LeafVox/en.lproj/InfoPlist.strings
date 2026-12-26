@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "LeafVox";
+"NSCameraUsageDescription" = "Scan pages to read aloud on this device.";
+"NSPhotoLibraryAddUsageDescription" = "Save your reading card to Photos.";

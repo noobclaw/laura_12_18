@@ -1,0 +1,62 @@
+{
+    "images":  [
+                   {
+                       "scale":  "2x",
+                       "filename":  "folio-20@2x.png",
+                       "size":  "20x20",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "3x",
+                       "filename":  "folio-20@3x.png",
+                       "size":  "20x20",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "2x",
+                       "filename":  "folio-29@2x.png",
+                       "size":  "29x29",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "3x",
+                       "filename":  "folio-29@3x.png",
+                       "size":  "29x29",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "2x",
+                       "filename":  "folio-40@2x.png",
+                       "size":  "40x40",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "3x",
+                       "filename":  "folio-40@3x.png",
+                       "size":  "40x40",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "2x",
+                       "filename":  "folio-60@2x.png",
+                       "size":  "60x60",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "3x",
+                       "filename":  "folio-60@3x.png",
+                       "size":  "60x60",
+                       "idiom":  "iphone"
+                   },
+                   {
+                       "scale":  "1x",
+                       "filename":  "folio-1024@1x.png",
+                       "size":  "1024x1024",
+                       "idiom":  "ios-marketing"
+                   }
+               ],
+    "info":  {
+                 "version":  1,
+                 "author":  "xcode"
+             }
+}

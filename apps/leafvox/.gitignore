@@ -1,0 +1,12 @@
+android/.gradle/
+**/build/
+*.jks
+*.p12
+*.p8
+*.xcresult/
+*.xcodeproj/
+ios/Derived/
+local.properties
+.DS_Store
+codex_build_*.txt
+codex_build_report.md
