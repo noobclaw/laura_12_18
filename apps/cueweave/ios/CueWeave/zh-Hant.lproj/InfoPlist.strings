@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "CueWeave";
+"NSSpeechRecognitionUsageDescription" = "在此裝置上辨識語音，為影片加上字幕。";
+"NSPhotoLibraryUsageDescription" = "選擇要在此裝置上加上字幕的影片。";
+"NSPhotoLibraryAddUsageDescription" = "將已驗證的字幕影片儲存到「照片」。";

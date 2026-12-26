@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "CueWeave";
+"NSSpeechRecognitionUsageDescription" = "Recognize speech on this device to caption your video.";
+"NSPhotoLibraryUsageDescription" = "Choose a video to caption on this device.";
+"NSPhotoLibraryAddUsageDescription" = "Save your verified captioned video to Photos.";
