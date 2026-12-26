@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "LeafVox";
+"NSCameraUsageDescription" = "扫描页面，在本设备上朗读。";
+"NSPhotoLibraryAddUsageDescription" = "将阅读卡片保存到相册。";

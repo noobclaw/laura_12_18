@@ -1,0 +1,10 @@
+{
+  "primaryLocale": "en-US",
+  "title": "Text to Speech PDF: LeafVox",
+  "subtitle": "Offline Reader, Listen by Page",
+  "bundleIdentifier": "com.lauraco.leafvox",
+  "product": {
+    "id": "com.lauraco.leafvox.pro",
+    "type": "non-consumable"
+  }
+}

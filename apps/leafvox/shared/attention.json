@@ -1,0 +1,72 @@
+[
+  {
+    "page": 1,
+    "text": "Attention Is All You Need",
+    "x": 0.07,
+    "y": 0.05,
+    "width": 0.87
+  },
+  {
+    "page": 1,
+    "text": "Each word in a sentence can draw information from every other word. Attention assigns a weight to each connection. A larger weight gives the corresponding value more influence on the output.",
+    "x": 0.07,
+    "y": 0.16,
+    "width": 0.39
+  },
+  {
+    "page": 1,
+    "text": "The model runs several attention heads in parallel. Each learns its own projections of the queries, keys, and values.",
+    "x": 0.55,
+    "y": 0.16,
+    "width": 0.39
+  },
+  {
+    "page": 1,
+    "text": "A linear map combines the head outputs [12, 14].",
+    "x": 0.55,
+    "y": 0.63,
+    "width": 0.39
+  },
+  {
+    "page": 1,
+    "text": "1",
+    "x": 0.88,
+    "y": 0.95,
+    "width": 0.06
+  },
+  {
+    "page": 2,
+    "text": "Attention Is All You Need",
+    "x": 0.07,
+    "y": 0.05,
+    "width": 0.87
+  },
+  {
+    "page": 2,
+    "text": "“Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions.”",
+    "x": 0.07,
+    "y": 0.16,
+    "width": 0.39
+  },
+  {
+    "page": 2,
+    "text": "Vaswani et al., Attention Is All You Need, section 3.2.2 (2017).",
+    "x": 0.07,
+    "y": 0.65,
+    "width": 0.39
+  },
+  {
+    "page": 2,
+    "text": "Reading note. Imagine two heads following the sentence “The leaf turned as it fell.” One could link “it” to “leaf” while another tracks the order of events.",
+    "x": 0.55,
+    "y": 0.16,
+    "width": 0.39
+  },
+  {
+    "page": 2,
+    "text": "2",
+    "x": 0.88,
+    "y": 0.95,
+    "width": 0.06
+  }
+]
