@@ -1,0 +1,12 @@
+{
+  "primaryLocale": "en-US",
+  "title": "Auto Captions Video: CueWeave",
+  "subtitle": "AI Subtitles, SRT & 60fps MP4",
+  "applicationId": "com.lauraco.cueweave",
+  "privacyPolicy": "https://256btc.com/privacy/",
+  "version": "1.0",
+  "product": {
+    "id": "com.lauraco.cueweave.pro",
+    "type": "non-consumable"
+  }
+}

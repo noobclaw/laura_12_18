@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "CueWeave";
+"NSSpeechRecognitionUsageDescription" = "Die Spracherkennung erstellt Untertitel auf diesem Gerät.";
+"NSPhotoLibraryUsageDescription" = "Wähle ein Video für lokale Untertitel aus.";
+"NSPhotoLibraryAddUsageDescription" = "Speichere dein geprüftes Video mit Untertiteln in Fotos.";

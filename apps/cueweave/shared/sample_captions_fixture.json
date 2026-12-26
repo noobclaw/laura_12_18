@@ -1,0 +1,299 @@
+{
+  "cues": [
+    {
+      "id": "c0",
+      "words": [
+        {
+          "id": "w0-0",
+          "text": "Welcome",
+          "startMs": 0,
+          "endMs": 1200,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w0-1",
+          "text": "to",
+          "startMs": 1200,
+          "endMs": 1800,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w0-2",
+          "text": "CueWeave",
+          "startMs": 1800,
+          "endMs": 4000,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c1",
+      "words": [
+        {
+          "id": "w1-0",
+          "text": "Tap",
+          "startMs": 4500,
+          "endMs": 5500,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w1-1",
+          "text": "any",
+          "startMs": 5500,
+          "endMs": 6100,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w1-2",
+          "text": "word",
+          "startMs": 6100,
+          "endMs": 7400,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w1-3",
+          "text": "to",
+          "startMs": 7400,
+          "endMs": 8100,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w1-4",
+          "text": "edit",
+          "startMs": 8100,
+          "endMs": 10800,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "words": [
+        {
+          "id": "w2-0",
+          "text": "Edit",
+          "startMs": 11000,
+          "endMs": 11500,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w2-1",
+          "text": "words",
+          "startMs": 11500,
+          "endMs": 12100,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w2-2",
+          "text": "WITHOUT",
+          "startMs": 12100,
+          "endMs": 12900,
+          "isEmphasized": true,
+          "breakBefore": true
+        },
+        {
+          "id": "w2-3",
+          "text": "breaking",
+          "startMs": 12900,
+          "endMs": 13500,
+          "isEmphasized": false,
+          "breakBefore": true
+        },
+        {
+          "id": "w2-4",
+          "text": "timing",
+          "startMs": 13500,
+          "endMs": 14500,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "words": [
+        {
+          "id": "w3-0",
+          "text": "Split",
+          "startMs": 15000,
+          "endMs": 15700,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w3-1",
+          "text": "and",
+          "startMs": 15700,
+          "endMs": 16300,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w3-2",
+          "text": "merge",
+          "startMs": 16300,
+          "endMs": 17500,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w3-3",
+          "text": "captions",
+          "startMs": 17500,
+          "endMs": 19300,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "words": [
+        {
+          "id": "w4-0",
+          "text": "Highlight",
+          "startMs": 20000,
+          "endMs": 21800,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w4-1",
+          "text": "the",
+          "startMs": 21800,
+          "endMs": 22500,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w4-2",
+          "text": "moment",
+          "startMs": 22500,
+          "endMs": 24100,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "words": [
+        {
+          "id": "w5-0",
+          "text": "Choose",
+          "startMs": 25000,
+          "endMs": 26300,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w5-1",
+          "text": "your",
+          "startMs": 26300,
+          "endMs": 26900,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w5-2",
+          "text": "style",
+          "startMs": 26900,
+          "endMs": 29500,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "words": [
+        {
+          "id": "w6-0",
+          "text": "Keep",
+          "startMs": 30000,
+          "endMs": 31500,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w6-1",
+          "text": "every",
+          "startMs": 31500,
+          "endMs": 32600,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w6-2",
+          "text": "frame",
+          "startMs": 32600,
+          "endMs": 34700,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "words": [
+        {
+          "id": "w7-0",
+          "text": "Export",
+          "startMs": 35000,
+          "endMs": 36400,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w7-1",
+          "text": "with",
+          "startMs": 36400,
+          "endMs": 37400,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w7-2",
+          "text": "confidence",
+          "startMs": 37400,
+          "endMs": 39600,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    },
+    {
+      "id": "c8",
+      "words": [
+        {
+          "id": "w8-0",
+          "text": "Keep",
+          "startMs": 40000,
+          "endMs": 41900,
+          "isEmphasized": false,
+          "breakBefore": false
+        },
+        {
+          "id": "w8-1",
+          "text": "going",
+          "startMs": 41900,
+          "endMs": 45000,
+          "isEmphasized": false,
+          "breakBefore": false
+        }
+      ]
+    }
+  ],
+  "srt": "1\n00:00:01,250 --> 00:00:03,800\nCafé 東京\n你好 세계\n\n2\n00:00:04,100 --> 00:00:05,005\nOlá déjà vu\n",
+  "vtt": "WEBVTT\n\n1\n00:00:01.250 --> 00:00:03.800\nCafé 東京\n你好 세계\n\n2\n00:00:04.100 --> 00:00:05.005\nOlá déjà vu\n"
+}

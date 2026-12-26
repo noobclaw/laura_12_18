@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "CueWeave";
+"NSSpeechRecognitionUsageDescription" = "O reconhecimento de fala cria legendas neste dispositivo.";
+"NSPhotoLibraryUsageDescription" = "Escolha um vídeo para legendar neste dispositivo.";
+"NSPhotoLibraryAddUsageDescription" = "Salve o vídeo legendado e verificado em Fotos.";

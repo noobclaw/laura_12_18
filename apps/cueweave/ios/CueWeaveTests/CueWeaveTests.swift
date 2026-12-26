@@ -1,0 +1,201 @@
+import XCTest
+import AVFoundation
+import UIKit
+import Speech
+@testable import CueWeave
+
+final class CueWeaveTests: XCTestCase {
+    struct Corpus: Decodable {
+        let cues: [CaptionCue]
+        let srt: String
+        let vtt: String
+    }
+    private func fixture() throws -> Corpus {
+        let url = try XCTUnwrap(Bundle.main.url(forResource:"sample_captions_fixture",withExtension:"json"))
+        return try JSONDecoder().decode(Corpus.self,from:Data(contentsOf:url))
+    }
+
+    @MainActor
+    func testTC01ColdLaunchDemo() throws {
+        let studio = Studio()
+        XCTAssertTrue(studio.path.isEmpty)
+        let demo = try XCTUnwrap(studio.projects.first(where:\.demo))
+        XCTAssertTrue(FileManager.default.fileExists(atPath:demo.url.path))
+        XCTAssertEqual(demo.timeline.cues,try fixture().cues)
+        studio.path.append(.editor(demo.id))
+        XCTAssertEqual(studio.path,[.editor(demo.id)])
+    }
+
+    func testTC02ZeroDrift() throws {
+        let project = try CaptionProject.demoProject()
+        for replacement in ["Without!", "with no further"] {
+            var timeline = project.timeline
+            let before = timeline.words
+            let old = timeline.cues[2].words[2]
+            try timeline.editWordText(cueId:"c2",wordId:old.id,newText:replacement)
+            let outside = timeline.words.filter { $0.endMs <= old.startMs || $0.startMs >= old.endMs }
+            XCTAssertEqual(outside,before.filter { $0.id != old.id })
+            let inside = timeline.words.filter { $0.startMs >= old.startMs && $0.endMs <= old.endMs }
+            XCTAssertEqual(inside.first?.startMs,old.startMs)
+            XCTAssertEqual(inside.last?.endMs,old.endMs)
+            XCTAssertEqual(inside.map(\.text).joined(separator:" "),replacement)
+            XCTAssertTrue(inside.allSatisfy { $0.startMs < $0.endMs && $0.isEmphasized })
+        }
+        XCTAssertThrowsError(try WordLockedTimelineEngine.distribute("a b",from:5,to:6))
+    }
+
+    func testTC03SplitMergeWrapShift() throws {
+        var timeline = try CaptionProject.demoProject().timeline
+        let before = timeline
+        timeline.splitCue(cueId:"c2",atWordIndex:2)
+        XCTAssertEqual(timeline.cues.count,before.cues.count+1)
+        XCTAssertTrue(zip(timeline.cues,timeline.cues.dropFirst()).allSatisfy { $0.endMs <= $1.startMs })
+        timeline.mergeCues(firstCueId:"c2",secondCueId:timeline.cues[3].id)
+        XCTAssertEqual(timeline,before)
+        timeline.autoRewrap(maxCharsPerLine:18,maxLines:1)
+        XCTAssertEqual(timeline.words.map(\.id),before.words.map(\.id))
+        XCTAssertEqual(timeline.words.map(\.startMs),before.words.map(\.startMs))
+        XCTAssertEqual(timeline.words.map(\.endMs),before.words.map(\.endMs))
+        let id = timeline.cues[1].id
+        timeline.shiftCue(cueId:id,deltaMs:100000)
+        XCTAssertEqual(timeline.cues[1].endMs,timeline.cues[2].startMs)
+        timeline.shiftCue(cueId:id,deltaMs:-100000)
+        XCTAssertEqual(timeline.cues[1].startMs,timeline.cues[0].endMs)
+        XCTAssertTrue(zip(timeline.words,timeline.words.dropFirst()).allSatisfy { $0.endMs <= $1.startMs })
+    }
+
+    func testTC04RoundTrip() throws {
+        let data = try fixture()
+        for vtt in [true,false] {
+            let source = vtt ? data.vtt : data.srt
+            let parsed = try SrtVttCodec.parse(source.replacingOccurrences(of:"\n",with:"\r\n"))
+            XCTAssertEqual(parsed[0].startMs,1250)
+            XCTAssertEqual(parsed[0].endMs,3800)
+            XCTAssertEqual(parsed[0].text,"Café 東京\n你好 세계")
+            XCTAssertEqual(SrtVttCodec.serialize(parsed,vtt:vtt),source)
+        }
+        XCTAssertThrowsError(try SrtVttCodec.parse("1\n00:00:01.250 --> 00:00:02.000\na"))
+        XCTAssertThrowsError(try SrtVttCodec.parse(data.srt+"\n"+data.srt))
+    }
+
+    private func movie(_ url: URL) async throws {
+        let writer = try AVAssetWriter(outputURL:url,fileType:.mp4)
+        let input = AVAssetWriterInput(mediaType:.video,outputSettings:[
+            AVVideoCodecKey:AVVideoCodecType.h264,AVVideoWidthKey:720,AVVideoHeightKey:1280,
+            AVVideoCompressionPropertiesKey:[AVVideoExpectedSourceFrameRateKey:60,AVVideoAllowFrameReorderingKey:false] as [String:Any]
+        ])
+        input.mediaTimeScale = 600
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput:input,sourcePixelBufferAttributes:[
+            kCVPixelBufferWidthKey as String:720,kCVPixelBufferHeightKey as String:1280,
+            kCVPixelBufferPixelFormatTypeKey as String:kCVPixelFormatType_32BGRA
+        ])
+        guard writer.canAdd(input) else { throw StudioError.invalid }
+        writer.add(input)
+        guard writer.startWriting() else { throw writer.error ?? StudioError.invalid }
+        writer.startSession(atSourceTime:.zero)
+        let pool = try XCTUnwrap(adaptor.pixelBufferPool)
+        for frame in 0..<60 {
+            var waits = 0
+            while !input.isReadyForMoreMediaData {
+                guard writer.status == .writing, waits < 5000 else { throw writer.error ?? StudioError.exportFailed }
+                waits += 1
+                try await Task.sleep(nanoseconds:2_000_000)
+            }
+            var value: CVPixelBuffer?
+            guard CVPixelBufferPoolCreatePixelBuffer(nil,pool,&value) == kCVReturnSuccess, let buffer = value
+            else { throw StudioError.invalid }
+            CVPixelBufferLockBaseAddress(buffer,[])
+            let base = try XCTUnwrap(CVPixelBufferGetBaseAddress(buffer))
+            base.initializeMemory(as:UInt32.self,repeating:0xff152234 + UInt32(frame)*256,
+                                  count:CVPixelBufferGetBytesPerRow(buffer)*1280/4)
+            CVPixelBufferUnlockBaseAddress(buffer,[])
+            guard adaptor.append(buffer,withPresentationTime:CMTime(value:Int64(frame),timescale:60))
+            else { throw writer.error ?? StudioError.exportFailed }
+        }
+        writer.endSession(atSourceTime:CMTime(value:1,timescale:1))
+        input.markAsFinished()
+        await writer.finishWriting()
+        guard writer.status == .completed else { throw writer.error ?? StudioError.exportFailed }
+    }
+
+    func testTC05Real60FPSBurnInAndAudioGate() async throws {
+        let input = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString+".mp4")
+        defer { try? FileManager.default.removeItem(at:input) }
+        try await movie(input)
+        let cue = CaptionCue(words:try WordLockedTimelineEngine.distribute("Keep going",from:0,to:1000))
+        let url = try await NativeFPSVideoBurnInExporter.export(source:input,cues:[cue],style:CaptionStyle())
+        defer { try? FileManager.default.removeItem(at:url) }
+        let result = try await ExportIntegrityVerifier.verify(url,sourceHadAudio:false)
+        XCTAssertGreaterThanOrEqual(result.videoTracks,1)
+        XCTAssertEqual(result.naturalSize,CGSize(width:720,height:1280))
+        XCTAssertEqual(result.duration,1,accuracy:0.05)
+        XCTAssertGreaterThanOrEqual(result.nominalFrameRate,55)
+        let generator = AVAssetImageGenerator(asset:AVURLAsset(url:url))
+        let image = try await generator.image(at:CMTime(value:1,timescale:4)).image
+        let bitmap = try XCTUnwrap(CGContext(data:nil,width:180,height:320,bitsPerComponent:8,bytesPerRow:720,
+                                             space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue))
+        bitmap.draw(image,in:CGRect(x:0,y:0,width:180,height:320))
+        let pixels = try XCTUnwrap(bitmap.data).assumingMemoryBound(to:UInt8.self)
+        let hasHighlight = stride(from:0,to:180*320*4,by:4).contains { n in
+            pixels[n] > 180 && pixels[n+1] > 100 && pixels[n+2] < 110
+        }
+        XCTAssertTrue(hasHighlight,"Expected a visible gold caption on the blue source")
+        do {
+            _ = try await ExportIntegrityVerifier.verify(url,sourceHadAudio:true)
+            XCTFail("Missing audio should fail verification")
+        } catch StudioError.exportFailed {}
+    }
+
+    func testTC06Access() throws {
+        var p = try CaptionProject.demoProject()
+        p.durationMs = 60000
+        XCTAssertTrue(p.allowsVideo(pro:false,used:false))
+        XCTAssertFalse(p.allowsVideo(pro:false,used:true))
+        p.durationMs += 1
+        XCTAssertFalse(p.allowsVideo(pro:false,used:false))
+        XCTAssertTrue(p.allowsVideo(pro:true,used:true))
+        XCTAssertTrue(ReviewPromptManager.eligible(last:0,now:1))
+        XCTAssertFalse(ReviewPromptManager.eligible(last:1,now:29*86400))
+        XCTAssertTrue(ReviewPromptManager.eligible(last:1,now:31*86400))
+    }
+    func testTC07OfflineGuards() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("local.m4a")
+        XCTAssertTrue(DualTranscriptionEngine.request(file).requiresOnDeviceRecognition)
+        XCTAssertEqual(WhisperVariant.allCases.map(\.modelId),["openai_whisper-tiny","openai_whisper-base"])
+        for variant in WhisperVariant.allCases where variant.cached == nil {
+            XCTAssertFalse(FileManager.default.fileExists(atPath:variant.marker.path))
+        }
+        let demo = try CaptionProject.demoProject()
+        do {
+            _ = try await DualTranscriptionEngine.transcribe(demo.url,variant:nil,locale:Locale(identifier:"en"))
+            XCTFail("Silent media should offer subtitle import")
+        } catch StudioError.unavailable {}
+    }
+    @MainActor
+    func testTC08Card() throws {
+        let bytes = try ShareCardRenderer.png(CaptionProject.demoProject(),at:12480)
+        XCTAssertEqual(Array(bytes.prefix(4)),[137,80,78,71])
+        let image = try XCTUnwrap(UIImage(data:bytes)?.cgImage)
+        XCTAssertEqual(image.width,1080)
+        XCTAssertEqual(image.height,1350)
+    }
+    @MainActor
+    func testTC09Languages() throws {
+        let studio = Studio()
+        let initial = studio.language
+        defer { studio.language = initial }
+        XCTAssertEqual(locales.count,10)
+        var keys: Set<String>?
+        for code in locales {
+            let folder = Bundle.main.bundleURL.appendingPathComponent(code+".lproj")
+            let data = try Data(contentsOf:folder.appendingPathComponent("Localizable.strings"))
+            let table = try XCTUnwrap(PropertyListSerialization.propertyList(from:data,format:nil) as? [String:String])
+            if let keys { XCTAssertEqual(Set(table.keys),keys) }
+            keys = Set(table.keys)
+            XCTAssertGreaterThan(table.count,70)
+            studio.language = code
+            XCTAssertEqual(studio.t("projects"),table["projects"])
+            XCTAssertTrue(FileManager.default.fileExists(atPath:folder.appendingPathComponent("InfoPlist.strings").path))
+        }
+    }
+}

@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "CueWeave";
+"NSSpeechRecognitionUsageDescription" = "La reconnaissance vocale crée les sous-titres sur cet appareil.";
+"NSPhotoLibraryUsageDescription" = "Choisissez une vidéo à sous-titrer sur cet appareil.";
+"NSPhotoLibraryAddUsageDescription" = "Enregistrez la vidéo sous-titrée vérifiée dans Photos.";
